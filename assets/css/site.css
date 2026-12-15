@@ -930,7 +930,22 @@ html.dark .syd-D { fill: #010818; stroke: rgba(128,192,255,.28); } /* darker vis
 .chat-hint b { font-weight: 700; }
 .chat-hint.is-say, .chat-fab:hover .chat-hint, .chat-fab:focus-visible .chat-hint { opacity: 1; transform: none; }
 /* walking: chat.js moves --sx one block (18px) per step; each step is a little hop, eyes facing the way it goes */
-.chat-fab { transform: translateX(var(--sx, 0px)); transition: transform .17s linear; }
+.chat-fab { z-index: 1; transform: translate(var(--sx, 0px), var(--sy, 0px)); transition: transform .17s linear; }
+.chat-fab.is-run { transition-duration: .075s; }
+.chat-fab.is-run.is-step .syd.is-built .syd-body { animation-duration: .075s; }
+.chat-fab.is-climb { transition-duration: .12s; }
+.chat-fab.is-climb.is-step .syd.is-built .syd-body { animation: syd-shimmy .12s ease-out; }
+.chat-fab.is-climb .syd.is-built .syd-E { animation: none; transform: translateY(-2px); }
+@keyframes syd-shimmy { 50% { transform: translateX(2px) rotate(3deg); } }
+.chat-fab.is-fall { transition: transform .4s cubic-bezier(.55, 0, 1, .45); }
+/* Syd's Tetris ladder (chat.js climb): rows drop in bottom-up, then clear */
+.syd-ladder { position: fixed; z-index: 0; width: 26px; display: flex; flex-direction: column-reverse; pointer-events: none; }
+.syd-ladder i { position: relative; display: block; flex: none; height: 14px; animation: ld-drop .26s cubic-bezier(.3, 1.4, .6, 1) both; animation-delay: calc(var(--i) * 28ms); }
+.syd-ladder i::before { content: ""; position: absolute; inset: 1px 0; border-left: 5px solid #4d9fff; border-right: 5px solid #4d9fff; border-radius: 2px; filter: drop-shadow(0 0 3px rgba(77, 159, 255, .5)); }
+.syd-ladder i::after { content: ""; position: absolute; left: 5px; right: 5px; top: 5px; height: 4px; border-radius: 1px; background: #80c0ff; }
+@keyframes ld-drop { from { opacity: 0; transform: translateY(-22px); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+.syd-ladder.is-clear i { animation: ld-clear .38s ease-in forwards; }
+@keyframes ld-clear { from { opacity: 1; } to { opacity: 0; transform: scaleX(1.5); } }
 .chat-fab.is-step .syd.is-built .syd-body { animation: syd-hop .17s ease-out; }
 @keyframes syd-hop { 50% { transform: translateY(-6px); } }
 .chat-fab.face-left .syd.is-built .syd-E { animation: none; transform: translateX(-3px); }

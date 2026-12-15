@@ -318,36 +318,143 @@
   // 2. Walking (wide screens only): Syd walks along the bottom of the window one block-step at a time, with a
   // little hop per step and its eyes facing the way it's going, pauses, and wanders again; every few trips it
   // goes home to the corner. It stops while hovered, while the chat is open and when the tab is hidden.
-  var wide = window.matchMedia('(min-width: 1024px)'), sx = 0, walking = false, trips = 0, roamT = null, hovering = false;
+  // 3. Climbing (Daphne, 15 Dec 2026): sometimes Syd walks under a card, drops in a Tetris ladder block by block,
+  // climbs onto the card's top edge, says what it's sitting on, then climbs down and the ladder clears.
+  // Scrolling while it's up there makes it fall off ("whoa!").
+  // 4. Tag: while Syd is out walking, a cursor that comes close makes it run away. After three escapes it gives
+  // up and lets itself be caught (clicked); it never runs from its home corner, so the chat is always easy to open.
+  var wide = window.matchMedia('(min-width: 1024px)'), sx = 0, sy = 0, walking = false, trips = 0, roamT = null, hovering = false;
+  var mode = 'idle', walkT = null, climbT = null, dodges = 3, dodgeRest = null;
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function minX() {
     var side = document.querySelector('.side, aside'); var left = 0;
     if (side) { var b = side.getBoundingClientRect(); if (b.width && b.right < window.innerWidth / 2) left = b.right; }
     return -Math.max(0, window.innerWidth - left - 20 - fab.offsetWidth - 40);
   }
+  function home() { return window.innerWidth - 20 - fab.offsetWidth; } // Syd's screen left at sx = 0
   function setX(x) { sx = x; fab.style.setProperty('--sx', x + 'px'); }
-  function walkTo(target, done) {
-    walking = true; fab.classList.toggle('face-left', target < sx); fab.classList.toggle('face-right', target > sx);
-    var stepT = setInterval(function () {
-      if (hovering || root.classList.contains('is-open') || document.hidden) { return; }
+  function setY(y) { sy = y; fab.style.setProperty('--sy', y + 'px'); }
+  function hop() { fab.classList.remove('is-step'); void fab.offsetWidth; fab.classList.add('is-step'); }
+  function stopWalk() { clearInterval(walkT); walkT = null; walking = false; fab.classList.remove('face-left', 'face-right', 'is-run'); }
+  function walkTo(target, done, fast) {
+    stopWalk(); walking = true;
+    fab.classList.toggle('face-left', target < sx); fab.classList.toggle('face-right', target > sx); fab.classList.toggle('is-run', !!fast);
+    walkT = setInterval(function () {
+      if (!fast && (hovering || root.classList.contains('is-open') || document.hidden)) { return; }
       var d = target - sx;
-      if (Math.abs(d) <= 1) { clearInterval(stepT); walking = false; fab.classList.remove('face-left', 'face-right'); if (done) done(); return; }
-      setX(sx + Math.max(-18, Math.min(18, d)));
-      fab.classList.remove('is-step'); void fab.offsetWidth; fab.classList.add('is-step');
-    }, 170);
+      if (Math.abs(d) <= 1) { stopWalk(); if (done) done(); return; }
+      setX(sx + Math.max(-18, Math.min(18, d))); hop();
+    }, fast ? 75 : 170);
   }
+  function next(ms) { clearTimeout(roamT); roamT = setTimeout(roam, ms || 6000 + Math.random() * 7000); }
+
+  // the ladder: rows of blocks that drop in from the bottom up, like Syd's own build
+  var ladder = document.createElement('div'); ladder.className = 'syd-ladder'; ladder.setAttribute('aria-hidden', 'true'); root.appendChild(ladder);
+  function buildLadder(f, h) {
+    var n = Math.ceil(h / 14), rows = '';
+    for (var i = 0; i < n; i++) rows += '<i style="--i:' + i + '"></i>';
+    ladder.className = 'syd-ladder'; ladder.innerHTML = rows;
+    ladder.style.left = Math.round(f.left + f.width / 2 - 13) + 'px';
+    ladder.style.bottom = Math.round(window.innerHeight - f.bottom + 2) + 'px';
+    return n * 28 + 320; // time for the last row to land
+  }
+  function clearLadder() {
+    if (!ladder.firstChild) return;
+    ladder.classList.add('is-clear');
+    setTimeout(function () { ladder.innerHTML = ''; ladder.className = 'syd-ladder'; }, 420);
+  }
+  function stepY(target, done) {
+    clearInterval(walkT); fab.classList.add('is-climb');
+    walkT = setInterval(function () {
+      var d = target - sy;
+      if (Math.abs(d) <= 1) { clearInterval(walkT); walkT = null; fab.classList.remove('is-climb'); done(); return; }
+      setY(sy + Math.max(-14, Math.min(14, d))); hop();
+    }, 120);
+  }
+  var PERCH = '.proj-cards > li, li.pj, .ev-card, .event, .cert, .card, .row, .cells, .talk-form';
+  function perch() { // a card whose top edge sits mid-screen, right above somewhere Syd can walk to
+    var vh = window.innerHeight, w = fab.offsetWidth, right = home(), left = right + minX(), found = [];
+    document.querySelectorAll(PERCH).forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width < 140 || r.top < vh * 0.3 || r.top > vh * 0.7) return;
+      var a = Math.max(r.left + 12, left), b = Math.min(r.right - w - 12, right);
+      if (b > a) found.push({ el: el, x: Math.round(a + Math.random() * (b - a) - right) });
+    });
+    return found.length ? pick(found) : null;
+  }
+  function cardName(el) {
+    var n = el.querySelector('h2, h3, h4, .pj-name, .ev-name, .cert-name, strong');
+    var s = n ? n.textContent.replace(/\s+/g, ' ').trim() : '';
+    return s.length > 2 && s.length < 40 ? s.replace(/[<>&]/g, '') : '';
+  }
+  function spot() { // where Syd will be once its last step lands (the CSS transition lags a step behind)
+    var w = fab.offsetWidth, l = home() + sx, b = window.innerHeight - parseFloat(getComputedStyle(root).bottom || 20);
+    return { left: l, right: l + w, width: w, bottom: b };
+  }
+  function climb(p) {
+    mode = 'approach';
+    walkTo(p.x, function () {
+      var r = p.el.getBoundingClientRect(), f = spot(), h = Math.round(f.bottom - r.top);
+      if (h < 70 || r.top < 40 || r.top > window.innerHeight * 0.8 || r.left > f.left || r.right < f.right) { mode = 'idle'; return next(); } // the page moved under us
+      mode = 'climb';
+      var wait = buildLadder(f, h);
+      sayHint(pick(['ooh, a <b>ladder</b>!', 'going up!', 'hold on, climbing…']));
+      climbT = setTimeout(function () {
+        stepY(-h, function () {
+          mode = 'top'; var name = cardName(p.el);
+          sayHint(name ? 'Up here on <b>' + name + '</b>. Ask me about it!' : pick(['Nice view from up here!', 'I can see the whole portfolio!']));
+          climbT = setTimeout(function () {
+            mode = 'climb';
+            stepY(0, function () { clearLadder(); mode = 'idle'; next(); });
+          }, 5500);
+        });
+      }, wait);
+    });
+  }
+  function fall() { // scrolled while climbing: Syd drops back to the ground
+    clearInterval(walkT); walkT = null; clearTimeout(climbT);
+    fab.classList.remove('is-climb'); fab.classList.add('is-fall'); setY(0); clearLadder();
+    sayHint(pick(['whoa!', 'hey, I was up there!'])); mode = 'idle';
+    setTimeout(function () { fab.classList.remove('is-fall'); }, 420); next();
+  }
+  window.addEventListener('scroll', function () { if (mode === 'climb' || mode === 'top') fall(); }, { passive: true });
+
   function roam() {
     clearTimeout(roamT);
     if (!wide.matches || still.matches) { setX(0); roamT = setTimeout(roam, 8000); return; }
-    if (walking || hovering || root.classList.contains('is-open') || document.hidden) { roamT = setTimeout(roam, 3000); return; }
+    if (mode !== 'idle' || walking || hovering || root.classList.contains('is-open') || document.hidden) { roamT = setTimeout(roam, 3000); return; }
     trips++;
+    if (trips % 4 !== 0 && Math.random() < 0.55) { var p = perch(); if (p) return climb(p); }
     var lo = minX(), target = (trips % 4 === 0) ? 0 : Math.round(lo * (0.15 + Math.random() * 0.85) / 18) * 18;
     if (Math.abs(target - sx) < 90) target = sx < lo / 2 ? 0 : Math.round(lo * 0.6 / 18) * 18;
-    walkTo(target, function () { roamT = setTimeout(roam, 7000 + Math.random() * 8000); });
+    mode = 'walk';
+    walkTo(target, function () { mode = 'idle'; next(7000 + Math.random() * 8000); });
   }
+
+  // tag: run from a cursor that gets close while Syd is out walking
+  document.addEventListener('mousemove', function (e) {
+    if (!wide.matches || still.matches || root.classList.contains('is-open') || dodges <= 0) return;
+    if (mode === 'dodge' || mode === 'climb' || mode === 'top') return;
+    if (!walking && sx > -30) return; // home corner: stay put so the chat is easy to open
+    var r = fab.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    if (Math.hypot(e.clientX - cx, e.clientY - cy) > 115) return;
+    var dir = e.clientX < cx ? 1 : -1, lo = minX(), target = Math.max(lo, Math.min(0, sx + dir * 144));
+    if (Math.abs(target - sx) < 40) { dodges = 0; stopWalk(); mode = 'idle'; sayHint('ok ok, you <b>caught</b> me!'); rest(); return; } // cornered
+    dodges--; mode = 'dodge'; clearTimeout(roamT);
+    sayHint(pick(['can’t catch me!', 'hehe, too slow!', 'nope!', 'catch me if you can!']));
+    walkTo(target, function () {
+      mode = 'idle';
+      if (dodges <= 0) { sayHint('Fine, you win! <b>Click me</b>.'); rest(); }
+      next(6000);
+    }, true);
+  });
+  function rest() { clearTimeout(dodgeRest); dodgeRest = setTimeout(function () { dodges = 3; }, 30000); }
+
   fab.addEventListener('mouseenter', function () { hovering = true; });
   fab.addEventListener('mouseleave', function () { hovering = false; });
-  fab.addEventListener('click', function () { setX(0); hint.classList.remove('is-say'); }, true); // the chat opens from the corner
-  window.addEventListener('resize', function () { if (sx < minX()) setX(minX()); if (!wide.matches) setX(0); });
+  fab.addEventListener('click', function () { // the chat opens from the corner
+    stopWalk(); clearTimeout(climbT); clearLadder(); fab.classList.remove('is-climb'); setX(0); setY(0); mode = 'idle'; hint.classList.remove('is-say');
+  }, true);
+  window.addEventListener('resize', function () { if (sx < minX()) setX(minX()); if (!wide.matches) { setX(0); setY(0); } });
   // start talking and walking once Syd is built
-  var builtCheck = setInterval(function () { if (fabSyd.classList.contains('is-built')) { clearInterval(builtCheck); hello(); } }, 300);
-})();
+  var builtCheck = setInterval(function () { if (fabSyd.classList.contains('is-built')) { clearInterval(builtCheck); hello(); } }, 300);})();
