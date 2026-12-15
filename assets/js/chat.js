@@ -472,14 +472,76 @@
   }
   window.addEventListener('scroll', function () { if (mode === 'climb' || mode === 'top') fall(); }, { passive: true });
 
+  // 5. The skills globe (Daphne, 15 Dec 2026): when the globe is on screen Syd hops on top of it and balances while
+  // it spins, riding it as the page scrolls; dragging the globe fast makes Syd wobble and go dizzy. Scrolled away,
+  // it hops down. Otherwise Syd's walks never cross in front of the globe.
+  var gEl = document.getElementById('globe-container'), dragG = false, lastGX = 0, lastGT = 0, calmT = null;
+  function sphere() { // the drawn ball: radius 1 at z 2.8 with a 45° camera fills about 92% of the box height
+    if (!gEl) return null;
+    var r = gEl.getBoundingClientRect(); if (!r.width || !r.height) return null;
+    var R = r.height / 2 * 0.923;
+    return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, R: R, top: r.top + r.height / 2 - R };
+  }
+  function globeReady() {
+    var g = sphere(), vh = window.innerHeight; if (!g) return null;
+    if (g.top < vh * 0.12 || g.top > vh * 0.6) return null;
+    var w = fab.offsetWidth, x = Math.round(g.cx - w / 2 - home());
+    return (x >= minX() && x <= 0) ? { g: g, x: x } : null;
+  }
+  function avoidGlobe(target) { // keep a walk from ending on, or crossing, the front of the globe
+    var g = sphere(), vh = window.innerHeight, w = fab.offsetWidth; if (!g) return target;
+    if (g.cy + g.R < vh - 95 || g.top > vh - 20) return target; // the ball isn't down where Syd walks
+    var a = g.cx - g.R - w - 8 - home(), b = g.cx + g.R + 8 - home(), lo = minX();
+    var nowLeft = sx < a + 1;
+    if (target > a && target < b || (nowLeft !== (target <= a))) target = nowLeft ? Math.min(target, a) : Math.max(target, b);
+    target = Math.max(lo, Math.min(0, target));
+    return (target > a && target < b) ? sx : Math.round(target);
+  }
+  function rideY() { var g = sphere(), f = spot(); return g ? Math.round(g.top - f.bottom + 3) : 0; }
+  function balance(p) {
+    mode = 'approach';
+    walkTo(p.x, function () {
+      var q = globeReady(); if (!q || Math.abs(q.x - sx) > 24) { mode = 'idle'; return next(); }
+      mode = 'globe'; fab.classList.add('is-jump'); setY(rideY());
+      sayHint(pick(['Drag the globe, <b>I’ll hold on</b>!', 'Wheee, her whole <b>stack</b>!', 'Spin it! I can balance.']), 'happy');
+      setTimeout(function () { fab.classList.remove('is-jump'); if (mode === 'globe') fab.classList.add('is-balance'); }, 480);
+    });
+  }
+  function hopDown() {
+    fab.classList.remove('is-balance', 'is-wobble'); fab.classList.add('is-jump'); setY(0); mode = 'idle';
+    setTimeout(function () { fab.classList.remove('is-jump'); }, 480); next();
+  }
+  window.addEventListener('scroll', function () {
+    if (!wide.matches || still.matches) return;
+    if (mode === 'globe') { // ride the ball as it scrolls, hop off once it leaves
+      var g = sphere(), vh = window.innerHeight;
+      if (!g || g.top < 50 || g.top > vh - 140) return hopDown();
+      fab.classList.add('is-ride'); setY(rideY());
+      clearTimeout(calmT); calmT = setTimeout(function () { fab.classList.remove('is-ride'); }, 120);
+    } else if (mode === 'idle' && !walking && globeReady()) { clearTimeout(roamT); roamT = setTimeout(roam, 900); }
+  }, { passive: true });
+  if (gEl) {
+    gEl.addEventListener('mousedown', function (e) { dragG = true; lastGX = e.clientX; lastGT = performance.now(); });
+    window.addEventListener('mouseup', function () {
+      if (!dragG) return; dragG = false;
+      if (mode === 'globe' && fab.classList.contains('is-wobble')) { fab.classList.remove('is-wobble'); sayHint(pick(['phew!', 'that was close!']), 'happy'); }
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!dragG || mode !== 'globe') return;
+      var now = performance.now(), v = Math.abs(e.clientX - lastGX) / Math.max(16, now - lastGT); lastGX = e.clientX; lastGT = now;
+      if (v > 0.9 && !fab.classList.contains('is-wobble')) { fab.classList.add('is-wobble'); sayHint(pick(['whoa whoa whoa!', 'too fast!', 'I’m getting dizzy…']), 'dizzy'); }
+    });
+  }
   function roam() {
     clearTimeout(roamT);
     if (!wide.matches || still.matches) { setX(0); roamT = setTimeout(roam, 8000); return; }
     if (mode !== 'idle' || walking || hovering || root.classList.contains('is-open') || document.hidden) { roamT = setTimeout(roam, 3000); return; }
+    var gq = globeReady(); if (gq) return balance(gq);
     trips++;
     if (trips % 4 !== 0 && Math.random() < 0.55) { var p = perch(); if (p) return climb(p); }
     var lo = minX(), target = (trips % 4 === 0) ? 0 : Math.round(lo * (0.15 + Math.random() * 0.85) / 18) * 18;
     if (Math.abs(target - sx) < 90) target = sx < lo / 2 ? 0 : Math.round(lo * 0.6 / 18) * 18;
+    target = avoidGlobe(target);
     mode = 'walk';
     walkTo(target, function () { mode = 'idle'; next(7000 + Math.random() * 8000); });
   }
@@ -487,7 +549,7 @@
   // tag: run from a cursor that gets close while Syd is out walking
   document.addEventListener('mousemove', function (e) {
     if (!wide.matches || still.matches || root.classList.contains('is-open') || dodges <= 0) return;
-    if (mode === 'dodge' || mode === 'climb' || mode === 'top') return;
+    if (mode === 'dodge' || mode === 'climb' || mode === 'top' || mode === 'globe') return;
     if (!walking && sx > -30) return; // home corner: stay put so the chat is easy to open
     var r = fab.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     if (Math.hypot(e.clientX - cx, e.clientY - cy) > 115) return;
@@ -506,7 +568,7 @@
   fab.addEventListener('mouseenter', function () { hovering = true; hold('happy'); });
   fab.addEventListener('mouseleave', function () { hovering = false; hold(null); });
   fab.addEventListener('click', function () { // the chat opens from the corner
-    stopWalk(); clearTimeout(climbT); clearLadder(); fab.classList.remove('is-climb'); setX(0); setY(0); mode = 'idle'; hint.classList.remove('is-say');
+    stopWalk(); clearTimeout(climbT); clearLadder(); fab.classList.remove('is-climb', 'is-balance', 'is-wobble', 'is-ride'); setX(0); setY(0); mode = 'idle'; hint.classList.remove('is-say');
   }, true);
   window.addEventListener('resize', function () { if (sx < minX()) setX(minX()); if (!wide.matches) { setX(0); setY(0); } });
   // start talking and walking once Syd is built

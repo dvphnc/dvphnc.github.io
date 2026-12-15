@@ -1027,3 +1027,13 @@ html.dark .syd-px { fill: #7fe7ff; }
 .chat-fab.face-left .syd-face { transform: translateX(-3px); }
 .chat-fab.face-right .syd-face { transform: translateX(3px); }
 .chat-fab.is-climb .syd-face, .chat-ava .syd.is-thinking .syd-face { transform: translateY(-2px); }
+/* light mode: a thin navy outline and soft shadow so white Syd stands out on pale cards and the globe */
+html:not(.dark) .syd { filter: drop-shadow(0 0 .6px rgba(0, 48, 135, .9)) drop-shadow(0 0 .6px rgba(0, 48, 135, .6)) drop-shadow(0 3px 5px rgba(0, 48, 135, .16)); }
+/* Syd on the skills globe (chat.js balance): a springy hop up and down, rocking while it balances, riding the
+   scroll without lag, and a wild wobble when the globe is dragged fast */
+.chat-fab.is-jump { transition: transform .46s cubic-bezier(.3, 1.5, .5, 1); }
+.chat-fab.is-ride { transition: none; }
+.chat-fab.is-balance .syd.is-built .syd-body { animation: syd-balance 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.chat-fab.is-wobble .syd.is-built .syd-body { animation: syd-wobble .32s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes syd-balance { 0%, 100% { transform: rotate(-6deg) translateX(-2px); } 50% { transform: rotate(6deg) translateX(2px); } }
+@keyframes syd-wobble { 0%, 100% { transform: rotate(-16deg) translateX(-5px); } 50% { transform: rotate(16deg) translateX(5px); } }
