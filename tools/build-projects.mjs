@@ -47,7 +47,7 @@ const P = [
     slug: 'barangay-management-system', name: 'Barangay Management System', type: 'web app', year: '2026', role: 'scrum master · full-stack developer',
     sub: 'Taking Barangay New Era from paper folders to one system',
     stack: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Laravel Breeze', 'Blade', 'Vanilla CSS/JS', 'Yajra DataTables', 'DomPDF', 'PhpSpreadsheet', 'Simple QrCode'],
-    visit: '', code: 'https://github.com/dvphnc/anakco-bms-newera', shot: '',
+    visit: '', code: 'https://github.com/dvphnc/anakco-bms-newera', shot: 'barangay',
     sections: [
       ['Overview', ['A full-stack Barangay Management System for Barangay New Era: filing blotter cases, issuing clearances, tracking business permits, and letting residents request documents online. A group project for Integrative Programming and Technologies at New Era University, with every feature grounded in real barangay workflows.']],
       ['The problem', ['Barangay offices still run on paper folders, physical logbooks and manual signatures. This system replaces all of that: one place for resident records, case management, document issuance and real-time status tracking, built for the staff who use it every day.']],
@@ -90,6 +90,7 @@ const MOCK = {
   maildrop: '--c1:#0b0b0b;--c2:#1db954;--c3:#0d3b22;--win:#161616',
   travia: '--c1:#efe7da;--c2:#8b6f4e;--c3:#9aa7b0;--win:#ffffff',
   smartcare: '--c1:#1e3a8a;--c2:#dbe7fb;--c3:#60a5fa;--win:#ffffff',
+  barangay: '--c1:#0f1d3d;--c2:#e2a019;--c3:#2b4c8c;--win:#ffffff',
 };
 
 const id = (t) => 'sec-' + t.toLowerCase().replace(/’/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
