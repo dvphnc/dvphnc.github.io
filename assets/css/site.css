@@ -409,6 +409,58 @@ a.pj-shot:hover img { transform: scale(1.03); }
 a.pj-shot.mock:hover img { transform: none; }
 a.pj-shot.mock:hover .mock-win { --sc: 1.04; box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 28px 50px -16px rgba(0,0,0,.6), 0 8px 18px -8px rgba(0,0,0,.35); }
 @media (prefers-reduced-motion: reduce) { .pj-shot img, .mock-win { transition: none; } a.pj-shot:hover img { transform: none; } }
+/* project covers (covers.js; Joana, 15 Dec 2026, after fabwaseem.com's blog thumbnails): pastel wash, text left,
+   tilted window right, two floating tech badges, footer. Sizes are in container units, so the same cover scales
+   from a phone card to the case-study header. The wash stays light in both themes, like the reference. */
+.pj-shot.cv { container-type: size; display: block; border-color: var(--g200);
+  background-color: #f7f6fb;
+  background-image:
+    radial-gradient(70% 90% at 0% 0%, color-mix(in srgb, var(--p2) 90%, transparent), transparent 70%),
+    radial-gradient(65% 85% at 100% 100%, color-mix(in srgb, var(--p3) 95%, transparent), transparent 72%),
+    radial-gradient(50% 60% at 85% 10%, rgba(255,255,255,.9), transparent 70%); }
+.pj-shot.cv::after { background: linear-gradient(to bottom, rgba(255,255,255,.25), transparent 35%); }
+.cv-text { position: absolute; left: 6.5cqw; top: 10cqw; width: 37cqw; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 2.6cqw; color: #14161c; text-align: left; }
+.cv-tag { display: inline-flex; align-items: center; gap: .9cqw; font: 600 1.75cqw/1 var(--sans); letter-spacing: 0; padding: .9cqw 1.6cqw; border-radius: 99px;
+  background: rgba(255,255,255,.75); box-shadow: 0 1px 3px rgba(20,22,28,.08); color: #3a3d46; }
+.cv-tag::before { content: ''; width: 1cqw; height: 1cqw; border-radius: 50%; background: var(--acc); }
+.cv-title { font: 700 5.4cqw/1.04 var(--sans); letter-spacing: -.045em; }
+.cv-title em { display: block; font-style: normal; color: var(--acc); }
+.cv-sub { font: 400 1.9cqw/1.35 var(--sans); color: #4b4f5a; max-width: 34cqw; }
+.cv-foot { position: absolute; left: 6.5cqw; bottom: 5cqw; z-index: 2; display: flex; align-items: center; gap: 1.2cqw;
+  font: 500 1.45cqw/1 var(--mono); letter-spacing: .25em; text-transform: uppercase; color: #6b6f7a; }
+.cv-foot b { font: 700 1.5cqw/1 var(--mono); letter-spacing: 0; color: #14161c; }
+.pj-shot.cv .mock-win { position: absolute; z-index: 1; width: 48cqw; right: 3.5cqw; top: 17cqw; border-radius: 1.2cqw; }
+.pj-shot.cv .mock-bar { height: 2.2cqw; background-size: auto; }
+.cv-badge { position: absolute; z-index: 3; width: 8cqw; height: 8cqw; padding: 1.9cqw; border-radius: 2.2cqw; background: #fff;
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 22px -8px rgba(20,22,28,.35), 0 2px 6px -2px rgba(20,22,28,.18);
+  transform: rotate(var(--br, 0deg)); transition: transform .6s var(--ease); }
+.cv-badge svg { display: block; width: 100%; height: 100%; }
+.cv-b1 { right: 2.5cqw; top: 6cqw; --br: 8deg; }
+.cv-b2 { right: 44cqw; bottom: 9cqw; --br: -9deg; }
+a.pj-shot.cv:hover .cv-b1 { transform: rotate(0deg) translateY(-1cqw); }
+a.pj-shot.cv:hover .cv-b2 { transform: rotate(0deg) translateY(-1cqw); }
+@media (prefers-reduced-motion: reduce) { .cv-badge { transition: none; } }
+/* the same cover as a square fan tile: text on top, window lower right */
+.pf-card.cv { container-type: size; overflow: hidden; display: block; border-color: rgba(20,22,28,.08);
+  background-color: #f7f6fb;
+  background-image:
+    radial-gradient(80% 80% at 0% 0%, color-mix(in srgb, var(--p2) 90%, transparent), transparent 70%),
+    radial-gradient(80% 80% at 100% 100%, color-mix(in srgb, var(--p3) 95%, transparent), transparent 72%); }
+.pf-card.cv .cv-text { left: 8cqw; top: 8cqw; width: 84cqw; gap: 3.5cqw; }
+.pf-card.cv .cv-tag { font-size: 3.2cqw; padding: 1.5cqw 2.6cqw; gap: 1.5cqw; }
+.pf-card.cv .cv-tag::before { width: 1.8cqw; height: 1.8cqw; }
+.pf-card.cv .cv-title { font-size: 8cqw; }
+.pf-card.cv .cv-sub { display: none; }
+.pf-card.cv .cv-foot { left: 8cqw; bottom: 7cqw; font-size: 2.6cqw; }
+.pf-card.cv .cv-foot b { font-size: 2.8cqw; }
+.pf-card.cv .mock-win { position: absolute; width: 62cqw; right: -5cqw; bottom: 19cqw; border-radius: 2cqw; overflow: hidden; display: block;
+  background: var(--win, #fff); transform: rotate(-3deg); box-shadow: 0 18px 30px -14px rgba(20,22,28,.45); }
+.pf-card.cv .mock-bar { display: block; height: 4cqw; background: #f1f1f3;
+  background-image: radial-gradient(circle at 4cqw 2cqw, #ff5f57 .9cqw, transparent 1.1cqw), radial-gradient(circle at 7.2cqw 2cqw, #febc2e .9cqw, transparent 1.1cqw), radial-gradient(circle at 10.4cqw 2cqw, #28c840 .9cqw, transparent 1.1cqw); }
+.pf-card.cv img { width: 100%; height: auto; aspect-ratio: 16 / 10; border: 0; border-radius: 0; object-fit: cover; object-position: top left; }
+.pf-card.cv .cv-badge { width: 14cqw; height: 14cqw; padding: 3.2cqw; border-radius: 3.6cqw; }
+.pf-card.cv .cv-b1 { right: 7cqw; top: 7cqw; }
+.pf-card.cv .cv-b2 { right: auto; left: 24cqw; bottom: 22cqw; }
 /* stacked card with its screenshot: text left, picture right; picture on top on phones */
 .stack-card { display: grid; grid-template-columns: 1fr 15rem; gap: 1.4rem; align-items: center; }
 .stack-text { display: flex; flex-direction: column; min-width: 0; height: 100%; }
@@ -650,9 +702,6 @@ a.fan-card:hover { transform: translateX(-50%) translateX(var(--dx, 0px)) rotate
 }
 
 /* ── Contact ────────────────────────────────────────────── */
-.contact-card { padding: 1.5rem; }
-.contact-lead { font-size: 15.5px; color: var(--g500); max-width: 32rem; }
-.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.1rem; }
 .btn {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 9px 14px; border-radius: 8px;
@@ -664,15 +713,39 @@ a.fan-card:hover { transform: translateX(-50%) translateX(var(--dx, 0px)) rotate
 .btn.primary { background: var(--ink); color: var(--bg); border-color: transparent; }
 .btn.primary:hover { opacity: .88; background: var(--ink); }
 .btn .arr { margin-left: -3px; }
-/* phones: primary action full width, the other two share the next row evenly */
-@media (max-width: 519px) {
-  .contact-actions { display: grid; grid-template-columns: 1fr 1fr; }
-  .contact-actions .btn { justify-content: center; }
-  .contact-actions .btn.primary { grid-column: 1 / -1; }
-}
-.contact-meta { display: grid; gap: .5rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--g200); font-family: var(--mono); font-size: 12px; color: var(--g500); }
-@media (min-width: 640px) { .contact-meta { grid-template-columns: repeat(3, auto); justify-content: start; gap: 1.5rem; } }
-.contact-meta a:hover { color: var(--ink); }
+/* let's talk (Joana, 15 Dec 2026, after fabwaseem.com/contact): pitch and details left, form right; stacked on phones */
+.talk { display: grid; gap: 2.25rem; }
+@media (min-width: 900px) { .talk { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; align-items: start; } }
+.talk-title { font-family: var(--pixel); font-size: clamp(2.6rem, 8vw, 4.2rem); line-height: .95; letter-spacing: -.01em; color: var(--ink); }
+.talk-lead { margin-top: 1.1rem; font-size: 16px; line-height: 1.65; color: var(--g500); max-width: 30rem; }
+.talk-status { display: inline-flex; align-items: center; gap: 9px; margin-top: 1.4rem; font-size: 14px; font-weight: 500; color: var(--ink); }
+.talk-meta { margin-top: 1.4rem; display: grid; gap: 1.05rem; }
+.talk-meta dt { font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--g400); }
+.talk-meta dd { margin: .3rem 0 0; font-size: 15px; color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.talk-copy { font-family: var(--mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--g500); background: none;
+  border: 1px solid var(--g200); border-radius: 99px; padding: 6px 10px; cursor: pointer; transition: border-color .2s, color .2s; }
+.talk-copy:hover { color: var(--ink); border-color: var(--g300); }
+.talk-form { display: grid; gap: 1.15rem; }
+.talk-row { display: grid; gap: 1.15rem; }
+@media (min-width: 520px) { .talk-row { grid-template-columns: 1fr 1fr; } }
+.talk-field { display: grid; gap: .5rem; min-width: 0; }
+.talk-field > span { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.talk-field input, .talk-field select, .talk-field textarea { width: 100%; box-sizing: border-box; font: 15px/1.5 var(--sans); color: var(--ink);
+  background: var(--g50); border: 1px solid var(--g200); border-radius: 10px; padding: 12px 14px; transition: border-color .2s, background-color .2s; }
+.talk-field textarea { resize: vertical; min-height: 9.5rem; }
+.talk-field select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--g500) 50%), linear-gradient(135deg, var(--g500) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+.talk-field select:invalid { color: var(--g400); }
+.talk-field select option { color: #14161c; }
+.talk-field textarea::placeholder { color: var(--g400); }
+.talk-field input:hover, .talk-field select:hover, .talk-field textarea:hover { border-color: var(--g300); }
+.talk-field input:focus, .talk-field select:focus, .talk-field textarea:focus { outline: none; border-color: var(--accent); background-color: var(--bg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.talk-field.is-bad input, .talk-field.is-bad select, .talk-field.is-bad textarea { border-color: var(--red); }
+.talk-send { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; margin-top: .2rem; }
+.talk-btn { padding: 14px 22px; border-radius: 12px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.talk-note { font-size: 13px; color: var(--g500); }
+@media (max-width: 519px) { .talk-btn { width: 100%; justify-content: center; } }
 
 footer.foot { position: relative; margin-top: 5rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--g200); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 

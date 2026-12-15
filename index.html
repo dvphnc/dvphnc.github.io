@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"/>
-  <link rel="stylesheet" href="assets/css/site.css?v=202611238"/>
+  <link rel="stylesheet" href="assets/css/site.css?v=202612151"/>
 </head>
 <body>
 
@@ -131,8 +131,8 @@
           <div class="portrait enter" style="--d:50ms">
             <!-- Blue duotone: one copy per theme, cross-faded by .dark (filters defined below) -->
             <!-- fine-grain dithered portrait with a transparent backdrop (one file for both themes, identical dots): 1-bit dither made at 2x the display size, scaled smoothly so the grain stays fine -->
-            <picture><source media="(min-width: 720px)" srcset="assets/img/headshot-cutout-480.png?v=202611238"/><img class="duo duo-light" src="assets/img/headshot-cutout-576.png?v=202611238" alt="Portrait of Joana Daphne Sy" width="240" height="240" fetchpriority="high"/></picture>
-            <picture><source media="(min-width: 720px)" srcset="assets/img/headshot-cutout-480.png?v=202611238"/><img class="duo duo-dark" src="assets/img/headshot-cutout-576.png?v=202611238" alt="" aria-hidden="true" width="240" height="240"/></picture>
+            <picture><source media="(min-width: 720px)" srcset="assets/img/headshot-cutout-480.png?v=202612151"/><img class="duo duo-light" src="assets/img/headshot-cutout-576.png?v=202612151" alt="Portrait of Joana Daphne Sy" width="240" height="240" fetchpriority="high"/></picture>
+            <picture><source media="(min-width: 720px)" srcset="assets/img/headshot-cutout-480.png?v=202612151"/><img class="duo duo-dark" src="assets/img/headshot-cutout-576.png?v=202612151" alt="" aria-hidden="true" width="240" height="240"/></picture>
             <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
               <!-- light theme: shadows #002a78 → highlights #e8f1ff -->
               <filter id="duo-light" color-interpolation-filters="sRGB">
@@ -471,18 +471,41 @@
       <!-- ═══ 07 · contact ═══ -->
       <section class="sec" id="contact" aria-labelledby="h-contact">
         <div class="sec-head"><h2 class="sec-num" id="h-contact">07 · contact</h2></div>
-        <div class="card contact-card">
-          <p class="contact-lead">Looking for an AI &amp; data science intern, or organizing an AI conference or student summit? I'd love to help, attend or speak. Email is the fastest way to reach me.</p>
-          <div class="contact-actions">
-            <a class="btn primary" href="mailto:dvphnc@gmail.com">dvphnc@gmail.com <span class="arr">↗</span></a>
-            <button class="btn" type="button" data-copy="dvphnc@gmail.com">copy email</button>
-            <a class="btn" href="https://linkedin.com/in/dvphnc" target="_blank" rel="noopener">linkedin <span class="arr">↗</span></a>
+        <!-- let's talk (Joana, 15 Dec 2026, after fabwaseem.com/contact): the pitch and details on the left, a short
+             form on the right. The site has no server, so sending opens the visitor's email app with the message
+             filled in (main.js); nothing is stored. -->
+        <div class="talk">
+          <div class="talk-side">
+            <p class="talk-title">let's talk</p>
+            <p class="talk-lead">Looking for an AI &amp; data science intern, need an automation or web app built, or organizing an AI conference or student summit? Send what you need and a rough timeline.</p>
+            <p class="talk-status"><span class="pulse" aria-hidden="true"></span>Open to internships</p>
+            <dl class="talk-meta">
+              <div><dt>email</dt><dd><a class="tl" href="mailto:dvphnc@gmail.com">dvphnc@gmail.com</a> <button class="talk-copy" type="button" data-copy="dvphnc@gmail.com">copy</button></dd></div>
+              <div><dt>based in</dt><dd>Quezon City, PH · GMT+8</dd></div>
+              <div><dt>elsewhere</dt><dd><a class="tl" href="https://linkedin.com/in/dvphnc" target="_blank" rel="noopener">linkedin <span class="arr">↗</span></a> · <a class="tl" href="https://github.com/dvphnc" target="_blank" rel="noopener">github <span class="arr">↗</span></a></dd></div>
+            </dl>
           </div>
-          <div class="contact-meta">
-            <span>quezon city, philippines</span>
-            <span>gmt+8</span>
-            <a class="tl" href="https://github.com/dvphnc" target="_blank" rel="noopener">github.com/dvphnc <span class="arr">↗</span></a>
-          </div>
+          <form class="talk-form" id="talk-form" novalidate>
+            <div class="talk-row">
+              <label class="talk-field"><span>Name</span><input name="name" type="text" autocomplete="name" required/></label>
+              <label class="talk-field"><span>Email</span><input name="email" type="email" autocomplete="email" required/></label>
+            </div>
+            <label class="talk-field"><span>What do you need?</span>
+              <select name="need" required>
+                <option value="" selected disabled>Choose one</option>
+                <option>Internship or OJT</option>
+                <option>AI or automation project</option>
+                <option>Web app or website</option>
+                <option>Event, talk or summit</option>
+                <option>Something else</option>
+              </select>
+            </label>
+            <label class="talk-field"><span>Message</span><textarea name="message" rows="6" placeholder="What you're working on, where it stands, and when you need it." required></textarea></label>
+            <div class="talk-send">
+              <button class="btn primary talk-btn" type="submit">send message <span class="arr">→</span></button>
+              <p class="talk-note" id="talk-note">Opens your email app with this filled in. Nothing is stored here.</p>
+            </div>
+          </form>
         </div>
       </section>
 
@@ -503,13 +526,14 @@
     <p class="lb-count micro"></p>
   </div>
 
-  <script src="assets/js/boot.js?v=202611238"></script>
-  <script src="assets/js/theme.js?v=202611238"></script>
-  <script src="assets/js/main.js?v=202611238"></script>
-  <script src="assets/js/deck.js?v=202611238"></script>
-  <script src="assets/js/mock.js?v=202611238"></script>
+  <script src="assets/js/boot.js?v=202612151"></script>
+  <script src="assets/js/theme.js?v=202612151"></script>
+  <script src="assets/js/covers.js?v=202612151"></script>
+  <script src="assets/js/main.js?v=202612151"></script>
+  <script src="assets/js/deck.js?v=202612151"></script>
+  <script src="assets/js/mock.js?v=202612151"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="assets/js/globe.js?v=202611238"></script>
-  <script src="assets/js/gallery.js?v=202611238"></script>
+  <script src="assets/js/globe.js?v=202612151"></script>
+  <script src="assets/js/gallery.js?v=202612151"></script>
 </body>
 </html>

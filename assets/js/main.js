@@ -45,6 +45,25 @@
     });
   });
 
+  /* ── Contact form: no server, so it opens the visitor's email app with the message filled in ── */
+  var talk = document.getElementById('talk-form');
+  if (talk) talk.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = talk.elements, bad = null;
+    ['name', 'email', 'need', 'message'].forEach(function (k) {
+      var ok = f[k].value.trim() !== '' && (k !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f[k].value.trim()));
+      f[k].closest('.talk-field').classList.toggle('is-bad', !ok);
+      f[k].setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (!ok && !bad) bad = f[k];
+    });
+    var note = document.getElementById('talk-note');
+    if (bad) { note.textContent = 'Please fill in every field (with a valid email).'; bad.focus(); return; }
+    var subject = f.need.value + ' · from ' + f.name.value.trim();
+    var body = f.message.value.trim() + '\n\n' + f.name.value.trim() + '\n' + f.email.value.trim();
+    window.location.href = 'mailto:dvphnc@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    note.textContent = 'Your email app should open with the message ready to send.';
+  });
+
   /* ── Sidebar / top-bar brand types "dvphnc" in step with the hero name ── */
   var brands = Array.prototype.slice.call(document.querySelectorAll('[data-brand]'));
   var navSync = (function () {
@@ -165,9 +184,17 @@
       var src = fanShots[fi % fanShots.length], tile = document.createElement('div');
       tile.className = 'pf-card';
       tile.setAttribute('style', src.getAttribute('style'));
-      var im = document.createElement('img');
-      im.src = src.querySelector('img').getAttribute('src'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
-      tile.appendChild(im); fPlane.appendChild(tile); fCards.push(tile);
+      if (src.classList.contains('cv')) {
+        // the full cover (covers.js): tag, title, window, badges; the tile's motion is unchanged
+        tile.classList.add('cv');
+        Array.prototype.forEach.call(src.children, function (ch) { tile.appendChild(ch.cloneNode(true)); });
+        Array.prototype.forEach.call(tile.querySelectorAll('img'), function (ti) { ti.loading = 'lazy'; ti.decoding = 'async'; });
+      } else {
+        var im = document.createElement('img');
+        im.src = src.querySelector('img').getAttribute('src'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+        tile.appendChild(im);
+      }
+      fPlane.appendChild(tile); fCards.push(tile);
     }
     fan.classList.add('is-on');
     var fClamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
