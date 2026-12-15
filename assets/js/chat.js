@@ -169,7 +169,7 @@
     '<button class="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Chat with Syd, Daphne’s portfolio guide">' +
       '<span class="chat-hint" aria-hidden="true">hi, I’m <b>Syd</b></span>' + syd('sydf') + '</button>' +
     '<section class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with Syd" hidden>' +
-      '<header class="chat-head"><div class="chat-who"><span class="chat-ava">' + syd('sydh') + '</span><div><p class="chat-title">syd</p><p class="chat-sub">daphne’s portfolio guide · answers from this site</p></div></div>' +
+      '<header class="chat-head"><div class="chat-who"><span class="chat-ava">' + syd('sydh') + '</span><div><p class="chat-title">syd</p><p class="chat-sub">daphne’s portfolio guide</p></div></div>' +
         '<button class="chat-x" type="button" aria-label="Close chat">×</button></header>' +
       '<div class="chat-log" role="log" aria-live="polite"></div>' +
       '<div class="chat-chips"></div>' +
