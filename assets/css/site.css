@@ -745,7 +745,9 @@ a.fan-card:hover { transform: translateX(-50%) translateX(var(--dx, 0px)) rotate
 .talk-send { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; margin-top: .2rem; }
 .talk-btn { padding: 14px 22px; border-radius: 12px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
 .talk-note { font-size: 13px; color: var(--g500); }
-@media (max-width: 519px) { .talk-btn { width: 100%; justify-content: center; } }
+.talk-note.is-bad { color: var(--red); }
+/* phones: 16px fields so iOS Safari does not zoom the page when one is tapped; full-width send button */
+@media (max-width: 519px) { .talk-btn { width: 100%; justify-content: center; } .talk-field input, .talk-field select, .talk-field textarea { font-size: 16px; } .talk-note { text-align: center; width: 100%; } }
 
 footer.foot { position: relative; margin-top: 5rem; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--g200); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 

@@ -57,11 +57,17 @@
       if (!ok && !bad) bad = f[k];
     });
     var note = document.getElementById('talk-note');
+    note.classList.toggle('is-bad', !!bad);
     if (bad) { note.textContent = 'Please fill in every field (with a valid email).'; bad.focus(); return; }
     var subject = f.need.value + ' · from ' + f.name.value.trim();
     var body = f.message.value.trim() + '\n\n' + f.name.value.trim() + '\n' + f.email.value.trim();
     window.location.href = 'mailto:dvphnc@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     note.textContent = 'Your email app should open with the message ready to send.';
+  });
+  // a field stops showing red as soon as it's filled in
+  if (talk) talk.addEventListener('input', function (e) {
+    var fld = e.target.closest && e.target.closest('.talk-field');
+    if (fld && e.target.value.trim() !== '') { fld.classList.remove('is-bad'); e.target.setAttribute('aria-invalid', 'false'); }
   });
 
   /* ── Sidebar / top-bar brand types "dvphnc" in step with the hero name ── */
