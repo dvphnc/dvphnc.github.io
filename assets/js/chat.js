@@ -203,20 +203,67 @@
   }
   function textOf(html) { var d = document.createElement('div'); d.innerHTML = html; return d.textContent; }
 
+  // Syd "thinks" (three bouncing dots), then types the answer out. Tapping a bubble that is still typing shows
+  // all of it at once. Under reduced motion answers appear right away.
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var ava = root.querySelector('.chat-ava .syd');
+  function thinking() {
+    var m = add('bot', '<span class="chat-dots" aria-label="Syd is typing"><i></i><i></i><i></i></span>');
+    m.classList.add('is-thinking'); if (ava) ava.classList.add('is-thinking');
+    return m;
+  }
+  function typeOut(m, html, done) {
+    m.classList.remove('is-thinking'); if (ava) ava.classList.remove('is-thinking');
+    m.innerHTML = html;
+    if (still.matches) { done(); return; }
+    var w = document.createTreeWalker(m, NodeFilter.SHOW_TEXT), nodes = [], full = [], total = 0, n;
+    while ((n = w.nextNode())) { nodes.push(n); full.push(n.nodeValue); total += n.nodeValue.length; n.nodeValue = ''; }
+    // hide links and list bullets until their text arrives
+    m.classList.add('is-typing'); log.setAttribute('aria-busy', 'true');
+    var shown = 0, per = Math.max(1, Math.round(total / 110)), timer;
+    function finish() {
+      clearInterval(timer); nodes.forEach(function (nd, i) { nd.nodeValue = full[i]; });
+      m.classList.remove('is-typing'); log.setAttribute('aria-busy', 'false'); m.removeEventListener('click', finish);
+      log.scrollTop = log.scrollHeight; done();
+    }
+    m.addEventListener('click', finish);
+    timer = setInterval(function () {
+      shown += per; var left = shown;
+      for (var i = 0; i < nodes.length; i++) {
+        var len = full[i].length;
+        if (left >= len) { nodes[i].nodeValue = full[i]; left -= len; }
+        else { nodes[i].nodeValue = full[i].slice(0, Math.max(0, left)); left = 0; }
+        if (nodes[i].nodeValue) { var li = nodes[i].parentNode.closest && nodes[i].parentNode.closest('li'); if (li) li.classList.add('is-in'); }
+      }
+      log.scrollTop = log.scrollHeight;
+      if (shown >= total) finish();
+    }, 16);
+  }
+  function think(textLen) { return still.matches ? 0 : 550 + Math.min(900, textLen * 3); }
+
   function ask(q) {
     q = q.trim(); if (!q || busy) return;
     add('user', q); history.push({ role: 'user', content: q }); input.value = '';
-    var local = match(q);
-    if (!ENDPOINT) { reply(local.html, local.next); return; }
-    busy = true; var wait = add('bot', '<span class="chat-typing">thinking…</span>'); setChips([]);
+    busy = true; setChips([]);
+    var local = match(q), wait = thinking(), started = Date.now();
+    function say(html, next) {
+      var delay = Math.max(0, think(textOf(html).length) - (Date.now() - started));
+      setTimeout(function () {
+        typeOut(wait, html, function () { history.push({ role: 'assistant', content: textOf(html) }); setChips(next); busy = false; });
+      }, delay);
+    }
+    if (!ENDPOINT) { say(local.html, local.next); return; }
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-12) }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { wait.remove(); if (!d || !d.reply) throw new Error('empty'); var esc = document.createElement('div'); esc.textContent = d.reply; reply(esc.innerHTML.replace(/\n/g, '<br>'), local.next); })
-      .catch(function () { if (wait.parentNode) wait.remove(); reply(local.html, local.next); })
-      .then(function () { busy = false; });
+      .then(function (d) { if (!d || !d.reply) throw new Error('empty'); var esc = document.createElement('div'); esc.textContent = d.reply; say(esc.innerHTML.replace(/\n/g, '<br>'), local.next); })
+      .catch(function () { say(local.html, local.next); });
   }
   function reply(html, next) {
-    add('bot', html); history.push({ role: 'assistant', content: textOf(html) }); setChips(next);
+    busy = true; setChips([]);
+    var wait = thinking();
+    setTimeout(function () {
+      typeOut(wait, html, function () { history.push({ role: 'assistant', content: textOf(html) }); setChips(next); busy = false; });
+    }, still.matches ? 0 : 650);
   }
 
   function open() {
@@ -229,4 +276,78 @@
   root.querySelector('.chat-x').addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
   form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
+
+  // ── Syd gets around (Daphne, 15 Dec 2026: "syd moving across the portfolio") ──
+  // 1. Speech: Syd greets once it's built, then says one line about each section as it scrolls into view.
+  var hint = root.querySelector('.chat-hint'), sayT = null, saidHello = false;
+  function sayHint(html) {
+    if (root.classList.contains('is-open')) return;
+    hint.innerHTML = html;
+    var r = fab.getBoundingClientRect();
+    hint.classList.toggle('is-left', r.left < 260); // near the left edge the bubble opens to the right
+    hint.classList.add('is-say'); clearTimeout(sayT);
+    sayT = setTimeout(function () { hint.classList.remove('is-say'); }, 4200);
+  }
+  var LINES = {
+    events: 'Daphne has been to <b>8 events</b>. Ask me about them!',
+    experience: 'She’s an AI trainee at <b>U-Tokyo GCI World</b>.',
+    projects: 'Want the story behind a <b>project</b>?',
+    stack: 'Ask me what she <b>builds</b> with.',
+    certifications: '<b>4 certs</b> and <b>5 trainings</b>, all verifiable.',
+    contact: 'Say hi to Daphne. I can help!'
+  };
+  var PAGE = { 'projects.html': 'Ask me about <b>any project</b>.', 'events.html': 'Ask me what she <b>won</b>!',
+    'experience.html': 'Ask me about <b>GCI World</b>.', 'certifications.html': 'Ask me which certs she <b>has</b>.' };
+  var spoken = {};
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var id = e.target.id;
+        if (e.isIntersecting && saidHello && !spoken[id] && LINES[id]) { spoken[id] = true; sayHint(LINES[id]); }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    Object.keys(LINES).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+  function hello() {
+    if (saidHello) return; saidHello = true;
+    var page = location.pathname.split('/').pop();
+    sayHint(PAGE[page] || 'hi, I’m <b>Syd</b>! Tap me to ask about Daphne.');
+    setTimeout(roam, 9000);
+  }
+
+  // 2. Walking (wide screens only): Syd walks along the bottom of the window one block-step at a time, with a
+  // little hop per step and its eyes facing the way it's going, pauses, and wanders again; every few trips it
+  // goes home to the corner. It stops while hovered, while the chat is open and when the tab is hidden.
+  var wide = window.matchMedia('(min-width: 1024px)'), sx = 0, walking = false, trips = 0, roamT = null, hovering = false;
+  function minX() {
+    var side = document.querySelector('.side, aside'); var left = 0;
+    if (side) { var b = side.getBoundingClientRect(); if (b.width && b.right < window.innerWidth / 2) left = b.right; }
+    return -Math.max(0, window.innerWidth - left - 20 - fab.offsetWidth - 40);
+  }
+  function setX(x) { sx = x; fab.style.setProperty('--sx', x + 'px'); }
+  function walkTo(target, done) {
+    walking = true; fab.classList.toggle('face-left', target < sx); fab.classList.toggle('face-right', target > sx);
+    var stepT = setInterval(function () {
+      if (hovering || root.classList.contains('is-open') || document.hidden) { return; }
+      var d = target - sx;
+      if (Math.abs(d) <= 1) { clearInterval(stepT); walking = false; fab.classList.remove('face-left', 'face-right'); if (done) done(); return; }
+      setX(sx + Math.max(-18, Math.min(18, d)));
+      fab.classList.remove('is-step'); void fab.offsetWidth; fab.classList.add('is-step');
+    }, 170);
+  }
+  function roam() {
+    clearTimeout(roamT);
+    if (!wide.matches || still.matches) { setX(0); roamT = setTimeout(roam, 8000); return; }
+    if (walking || hovering || root.classList.contains('is-open') || document.hidden) { roamT = setTimeout(roam, 3000); return; }
+    trips++;
+    var lo = minX(), target = (trips % 4 === 0) ? 0 : Math.round(lo * (0.15 + Math.random() * 0.85) / 18) * 18;
+    if (Math.abs(target - sx) < 90) target = sx < lo / 2 ? 0 : Math.round(lo * 0.6 / 18) * 18;
+    walkTo(target, function () { roamT = setTimeout(roam, 7000 + Math.random() * 8000); });
+  }
+  fab.addEventListener('mouseenter', function () { hovering = true; });
+  fab.addEventListener('mouseleave', function () { hovering = false; });
+  fab.addEventListener('click', function () { setX(0); hint.classList.remove('is-say'); }, true); // the chat opens from the corner
+  window.addEventListener('resize', function () { if (sx < minX()) setX(minX()); if (!wide.matches) setX(0); });
+  // start talking and walking once Syd is built
+  var builtCheck = setInterval(function () { if (fabSyd.classList.contains('is-built')) { clearInterval(builtCheck); hello(); } }, 300);
 })();
