@@ -431,15 +431,6 @@ a.pj-shot.mock:hover .mock-win { --sc: 1.04; box-shadow: 0 1px 0 rgba(255,255,25
 .cv-foot b { font: 700 1.5cqw/1 var(--mono); letter-spacing: 0; color: #14161c; }
 .pj-shot.cv .mock-win { position: absolute; z-index: 1; width: 48cqw; right: 3.5cqw; top: 17cqw; border-radius: 1.2cqw; }
 .pj-shot.cv .mock-bar { height: 2.2cqw; background-size: auto; }
-.cv-badge { position: absolute; z-index: 3; width: 8cqw; height: 8cqw; padding: 1.9cqw; border-radius: 2.2cqw; background: #fff;
-  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 22px -8px rgba(20,22,28,.35), 0 2px 6px -2px rgba(20,22,28,.18);
-  transform: rotate(var(--br, 0deg)); transition: transform .6s var(--ease); }
-.cv-badge svg { display: block; width: 100%; height: 100%; }
-.cv-b1 { right: 2.5cqw; top: 6cqw; --br: 8deg; }
-.cv-b2 { right: 44cqw; bottom: 9cqw; --br: -9deg; }
-a.pj-shot.cv:hover .cv-b1 { transform: rotate(0deg) translateY(-1cqw); }
-a.pj-shot.cv:hover .cv-b2 { transform: rotate(0deg) translateY(-1cqw); }
-@media (prefers-reduced-motion: reduce) { .cv-badge { transition: none; } }
 /* stacked card with its screenshot: text left, picture right; picture on top on phones */
 .stack-card { display: grid; grid-template-columns: 1fr 15rem; gap: 1.4rem; align-items: center; }
 .stack-text { display: flex; flex-direction: column; min-width: 0; height: 100%; }
