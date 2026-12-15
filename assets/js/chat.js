@@ -107,31 +107,42 @@
     return best || FALLBACK;
   }
 
-  // ── Syd, the mascot (Daphne, 15 Dec 2026): a seed-shaped glossy shell with a dark visor, two glowing eyes and a
-  // small sprout on top, floating over its shadow. Original artwork, drawn here as SVG. p = unique id prefix. ──
+  // ── Syd, the mascot (Daphne, 15 Dec 2026): a seed with a sprout, built from Tetris blocks in the boot screen's
+  // blues (#4d9fff, #80c0ff, #2255dd) with its glow and white landing flash. Each letter of the map is one block:
+  // G leaf, S stem, H shell highlight, L shell, B shell shade, D visor, E eye. On first show the blocks drop in row
+  // by row from the bottom up, like pieces stacking; then Syd floats, blinks and sways its sprout. ──
+  var SYD_MAP = [
+    '...GG...GG...',
+    '....GGSGG....',
+    '......S......',
+    '......L......',
+    '.....HLL.....',
+    '....HLLLB....',
+    '...HLLLLLB...',
+    '..HLLLLLLLB..',
+    '.HLLDDDDDLLB.',
+    'HLDDEDDDEDDLB',
+    'HLDDEDDDEDDLB',
+    'HLDDDDDDDDDLB',
+    '.LLDDDDDDDLB.',
+    '..LLLLLLLLB..',
+    '....BBBBB....'
+  ];
+  var SYD_FILL = { G: '#4fd98e', S: '#2fae6a', H: '#d6ebff', L: '#80c0ff', B: '#4d9fff', D: '#0a1f5c', E: '#5fe1ff' };
+  var SYD_U = 9, SYD_N = SYD_MAP.length;
   function syd(p) {
-    return '<svg class="syd" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><defs>' +
-      '<radialGradient id="' + p + 'sh" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e9eef6"/><stop offset="1" stop-color="#b9c4d6"/></radialGradient>' +
-      '<radialGradient id="' + p + 'vi" cx="40%" cy="30%" r="85%"><stop offset="0" stop-color="#16304f"/><stop offset=".6" stop-color="#0a1628"/><stop offset="1" stop-color="#04080f"/></radialGradient>' +
-      '<linearGradient id="' + p + 'ey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fdcff"/><stop offset="1" stop-color="#2b8cff"/></linearGradient>' +
-      '<linearGradient id="' + p + 'lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ee6a8"/><stop offset="1" stop-color="#2fae6a"/></linearGradient>' +
-      '<filter id="' + p + 'gl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
-      '</defs>' +
-      '<ellipse class="syd-shadow" cx="60" cy="132" rx="30" ry="5" fill="#001a5e" opacity=".18"/>' +
-      '<g class="syd-body">' +
-        '<g class="syd-sprout"><path d="M60 22 C60 16 60 12 61 7" stroke="#2fae6a" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-          '<path d="M61 9 C66 1 77 1 80 4 C76 11 67 13 61 9 Z" fill="url(#' + p + 'lf)"/>' +
-          '<path d="M60 13 C55 7 46 7 43 10 C47 16 55 17 60 13 Z" fill="url(#' + p + 'lf)" opacity=".9"/></g>' +
-        '<path d="M60 18 C84 30 104 58 102 86 C100 110 82 124 60 124 C38 124 20 110 18 86 C16 58 36 30 60 18 Z" fill="url(#' + p + 'sh)"/>' +
-        '<path d="M60 18 C84 30 104 58 102 86 C100 110 82 124 60 124 C38 124 20 110 18 86 C16 58 36 30 60 18 Z" fill="none" stroke="#9fadc4" stroke-opacity=".55" stroke-width="1"/>' +
-        '<path d="M33 52 C39 38 49 29 57 25" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>' +
-        '<ellipse cx="60" cy="86" rx="31" ry="27" fill="#0d1726"/>' +
-        '<ellipse cx="60" cy="86" rx="28.5" ry="24.5" fill="url(#' + p + 'vi)"/>' +
-        '<path d="M40 74 C46 66 56 63 64 63" stroke="#ffffff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round" fill="none"/>' +
-        '<g class="syd-eyes" filter="url(#' + p + 'gl)">' +
-          '<rect x="45" y="75" width="9" height="17" rx="4.5" fill="url(#' + p + 'ey)" transform="rotate(-12 49.5 83.5)"/>' +
-          '<rect x="64" y="78" width="9" height="17" rx="4.5" fill="url(#' + p + 'ey)" transform="rotate(-12 68.5 86.5)"/></g>' +
-      '</g></svg>';
+    var w = SYD_MAP[0].length * SYD_U, h = SYD_N * SYD_U, out = '';
+    SYD_MAP.forEach(function (row, r) {
+      for (var c = 0; c < row.length; c++) {
+        var k = row[c]; if (k === '.') continue;
+        out += '<rect class="syd-c syd-' + k + '" style="--r:' + r + ';--c:' + c + ';--rb:' + (SYD_N - 1 - r) + '" x="' + (c * SYD_U + .5) + '" y="' + (r * SYD_U + .5) +
+          '" width="' + (SYD_U - 1) + '" height="' + (SYD_U - 1) + '" rx="1.8" fill="' + SYD_FILL[k] + '"/>';
+      }
+    });
+    return '<svg class="syd" viewBox="-4 -6 ' + (w + 8) + ' ' + (h + 22) + '" aria-hidden="true" focusable="false"><defs>' +
+      '<filter id="' + p + 'gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '</defs><ellipse class="syd-shadow" cx="' + (w / 2) + '" cy="' + (h + 9) + '" rx="' + (w * .32) + '" ry="3.4" fill="#001a5e" opacity=".2"/>' +
+      '<g class="syd-body" filter="url(#' + p + 'gl)">' + out + '</g></svg>';
   }
 
   // ── UI ──
@@ -150,6 +161,16 @@
         '<button type="submit" aria-label="Send">→</button></form>' +
     '</section>';
   document.body.appendChild(root);
+
+  // Syd's blocks drop in once: after the boot screen on the homepage, shortly after load elsewhere
+  var fabSyd = root.querySelector('.chat-fab .syd');
+  fabSyd.classList.add('is-wait');
+  function buildSyd() { fabSyd.classList.remove('is-wait'); fabSyd.classList.add('is-build'); setTimeout(function () { fabSyd.classList.remove('is-build'); fabSyd.classList.add('is-built'); }, 2600); }
+  var bootEl = document.getElementById('boot-screen');
+  if (bootEl && !bootEl.classList.contains('fade-out') && !bootEl.hidden && getComputedStyle(bootEl).display !== 'none') {
+    document.addEventListener('bootDone', function () { setTimeout(buildSyd, 500); }, { once: true });
+    setTimeout(function () { if (fabSyd.classList.contains('is-wait')) buildSyd(); }, 15000); // safety net
+  } else setTimeout(buildSyd, 500);
 
   var fab = root.querySelector('.chat-fab'), panel = root.querySelector('.chat-panel'), log = root.querySelector('.chat-log'),
       chips = root.querySelector('.chat-chips'), form = root.querySelector('.chat-form'), input = root.querySelector('#chat-q'),

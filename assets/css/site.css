@@ -897,18 +897,34 @@ html.dark .lightbox { background: rgb(0 0 0 / .45); }
    once after load and on hover (desktop) */
 .chat-fab { position: relative; display: block; width: 76px; height: 88px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .syd { display: block; width: 100%; height: 100%; overflow: visible; }
-.syd-body { animation: syd-float 3.6s ease-in-out infinite; transform-origin: 60px 120px; transform-box: view-box; }
-.syd-shadow { animation: syd-shadow 3.6s ease-in-out infinite; transform-origin: 60px 132px; transform-box: view-box; }
-.syd-eyes { animation: syd-blink 5.5s infinite; transform-origin: 60px 85px; transform-box: view-box; }
-.syd-sprout { animation: syd-sway 4.2s ease-in-out infinite; transform-origin: 60px 22px; transform-box: view-box; }
-@keyframes syd-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
-@keyframes syd-shadow { 0%, 100% { transform: scale(1); opacity: .18; } 50% { transform: scale(.78); opacity: .1; } }
-@keyframes syd-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
-@keyframes syd-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(7deg); } }
-.chat-fab:hover .syd-body { animation-duration: 1.4s; }
-.chat-fab:hover .syd-eyes { transform: scaleY(1.12); animation: none; }
+/* Tetris Syd: every block is a .syd-c rect (--r row, --rb rows from the bottom, --c column) */
+.syd-c { transform-box: fill-box; transform-origin: 50% 50%; stroke: rgba(255,255,255,.38); stroke-width: .7; }
+.syd-D { stroke: rgba(77,159,255,.25); }
+.syd-E { stroke: #e9fdff; stroke-width: 1.4; }
+.syd.is-wait .syd-c, .syd.is-wait .syd-shadow { opacity: 0; }
+/* assembly: rows land bottom first, left to right, each with the boot screen's white flash */
+.syd.is-build .syd-c { animation: syd-drop .42s cubic-bezier(.25,1.1,.5,1) both, syd-flash .5s ease-out both;
+  animation-delay: calc(var(--rb) * 95ms + var(--c) * 12ms), calc(var(--rb) * 95ms + var(--c) * 12ms + 330ms); }
+.syd.is-build .syd-shadow { animation: syd-shadow-in .6s ease-out both; }
+@keyframes syd-drop { from { transform: translateY(-170px); opacity: 0; } 15% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes syd-flash { 0% { filter: brightness(2.6) saturate(.3); } 100% { filter: none; } }
+@keyframes syd-shadow-in { from { opacity: 0; transform: scale(.4); } }
+/* idle (also the header avatar): float, blink, the sprout ticking left and right one block like a falling piece */
+.syd.is-built .syd-body, .chat-ava .syd-body { animation: syd-float 3.6s ease-in-out infinite; }
+.syd.is-built .syd-shadow { animation: syd-shadow 3.6s ease-in-out infinite; }
+.syd.is-built .syd-E, .chat-ava .syd-E { animation: syd-blink 5.5s infinite; }
+.syd.is-built .syd-G, .chat-ava .syd-G { animation: syd-tick 2.4s steps(1) infinite; }
+.syd-body, .syd-shadow { transform-box: view-box; transform-origin: 50% 100%; }
+@keyframes syd-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes syd-shadow { 0%, 100% { transform: scale(1); opacity: .2; } 50% { transform: scale(.8); opacity: .1; } }
+@keyframes syd-blink { 0%, 90%, 100% { transform: scaleY(1); } 93%, 96% { transform: scaleY(.15); } }
+@keyframes syd-tick { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+/* hover: the eyes look toward the page and the visor row flashes like a line clear */
+.chat-fab:hover .syd.is-built .syd-E { animation: none; transform: translateX(-3px); }
+.chat-fab:hover .syd.is-built .syd-D[style*="--r:11;"] { animation: syd-clear .6s ease-out; }
+@keyframes syd-clear { 30% { fill: #ffffff; } }
 html.dark .syd-shadow { fill: #000; }
-.chat-hint { position: absolute; right: calc(100% + 4px); top: 18px; white-space: nowrap; padding: 8px 12px; border-radius: 14px 14px 4px 14px;
+html.dark .syd-D { fill: #010818; stroke: rgba(128,192,255,.28); } /* darker visor so it does not melt into the navy page */.chat-hint { position: absolute; right: calc(100% + 4px); top: 18px; white-space: nowrap; padding: 8px 12px; border-radius: 14px 14px 4px 14px;
   font: 500 13px/1 var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--g200); box-shadow: 0 10px 24px -14px rgba(0, 26, 94, .45);
   opacity: 0; transform: translateX(6px); transition: opacity .3s, transform .3s var(--ease); pointer-events: none;
   animation: syd-hello 6s 2.5s both; }
@@ -964,5 +980,5 @@ html.dark .syd-shadow { fill: #000; }
   .chat-form { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
   .chat-form input { font-size: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .chat-panel, .syd-body, .syd-shadow, .syd-eyes, .syd-sprout, .chat-hint { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .chat-panel, .chat-hint, .syd .syd-c, .syd .syd-body, .syd .syd-shadow { animation: none !important; } .syd.is-wait .syd-c, .syd.is-wait .syd-shadow { opacity: 1; } }
 @media print { .chat { display: none; } }
