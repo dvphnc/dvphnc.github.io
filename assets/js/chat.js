@@ -166,6 +166,16 @@
   var fabSyd = root.querySelector('.chat-fab .syd');
   fabSyd.classList.add('is-wait');
   function buildSyd() { fabSyd.classList.remove('is-wait'); fabSyd.classList.add('is-build'); setTimeout(function () { fabSyd.classList.remove('is-build'); fabSyd.classList.add('is-built'); }, 2600); }
+  // phones: Syd slides out of the way while the page scrolls down (so it never sits on a link you're reaching
+  // for) and comes back on scroll up or once scrolling stops
+  var lastY = window.scrollY, hideT = null, phone = window.matchMedia('(max-width: 640px)');
+  window.addEventListener('scroll', function () {
+    if (!phone.matches || root.classList.contains('is-open')) return;
+    var y = window.scrollY;
+    if (y > lastY + 4) root.classList.add('is-tucked'); else if (y < lastY - 4) root.classList.remove('is-tucked');
+    lastY = y;
+    clearTimeout(hideT); hideT = setTimeout(function () { root.classList.remove('is-tucked'); }, 1200);
+  }, { passive: true });
   var bootEl = document.getElementById('boot-screen');
   if (bootEl && !bootEl.classList.contains('fade-out') && !bootEl.hidden && getComputedStyle(bootEl).display !== 'none') {
     document.addEventListener('bootDone', function () { setTimeout(buildSyd, 500); }, { once: true });

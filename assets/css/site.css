@@ -973,7 +973,9 @@ html.dark .syd-D { fill: #010818; stroke: rgba(128,192,255,.28); } /* darker vis
 /* phones: a smaller round button, the panel as a bottom sheet; 16px input so iOS doesn't zoom */
 @media (max-width: 640px) {
   .chat { right: 14px; bottom: 14px; }
-  .chat-fab { width: 62px; height: 72px; }
+  .chat-fab { width: 54px; height: 63px; transition: transform .35s var(--ease), opacity .25s; }
+  .chat.is-tucked .chat-fab { transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; }
+  body { padding-bottom: 72px; } /* room so the last links can scroll clear of Syd */
   .chat-hint { top: 12px; font-size: 12px; }
   .chat.is-open { left: 0; right: 0; bottom: 0; }
   .chat-panel { width: 100%; max-height: min(80svh, 40rem); border-radius: 18px 18px 0 0; border-bottom: 0; }
