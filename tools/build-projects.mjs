@@ -10,7 +10,7 @@ const P = [
   {
     slug: 'neu-information-system', name: 'NEU Information System', type: 'web app', year: '2026', role: 'solo build',
     sub: 'A school system for employees, students and admins, built on my own',
-    stack: ['Laravel'], code: 'https://github.com/dvphnc/neu-information-system', visit: '', shot: '',
+    stack: ['Laravel'], code: 'https://github.com/dvphnc/neu-information-system', visit: '', shot: 'neu',
     sections: [
       ['Overview', ['A school information system that automates employee and student records, with a dashboard for admins.']],
       ['What it does', [['Employee side for staff records', 'Student side for student records', 'Admin dashboard to manage both']]],
@@ -91,6 +91,7 @@ const MOCK = {
   travia: '--c1:#efe7da;--c2:#8b6f4e;--c3:#9aa7b0;--win:#ffffff',
   smartcare: '--c1:#1e3a8a;--c2:#dbe7fb;--c3:#60a5fa;--win:#ffffff',
   barangay: '--c1:#0f1d3d;--c2:#e2a019;--c3:#2b4c8c;--win:#ffffff',
+  neu: '--c1:#0a1660;--c2:#d4a72c;--c3:#1f3a9e;--win:#ffffff',
 };
 
 const id = (t) => 'sec-' + t.toLowerCase().replace(/’/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
