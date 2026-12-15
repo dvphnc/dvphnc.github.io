@@ -893,12 +893,33 @@ html.dark .lightbox { background: rgb(0 0 0 / .45); }
    menu overlay (60), the toast (90) and the lightbox (200). */
 .chat { position: fixed; right: 20px; bottom: 20px; z-index: 55; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; pointer-events: none; }
 .chat > * { pointer-events: auto; }
-.chat-fab { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px 11px 14px; border-radius: 999px; cursor: pointer;
-  font-family: var(--mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
-  background: var(--ink); color: var(--bg); border: 1px solid transparent; box-shadow: 0 10px 28px -10px rgba(0, 26, 94, .55);
-  transition: transform .35s var(--ease), box-shadow .35s var(--ease), opacity .2s; }
-.chat-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 32px -10px rgba(0, 26, 94, .6); }
-.chat-fab:focus-visible, .chat-x:focus-visible, .chat-chip:focus-visible, .chat-form button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Syd: the button is the mascot itself, floating over its shadow and blinking; a "hi, I'm Syd" bubble shows
+   once after load and on hover (desktop) */
+.chat-fab { position: relative; display: block; width: 76px; height: 88px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.syd { display: block; width: 100%; height: 100%; overflow: visible; }
+.syd-body { animation: syd-float 3.6s ease-in-out infinite; transform-origin: 60px 120px; transform-box: view-box; }
+.syd-shadow { animation: syd-shadow 3.6s ease-in-out infinite; transform-origin: 60px 132px; transform-box: view-box; }
+.syd-eyes { animation: syd-blink 5.5s infinite; transform-origin: 60px 85px; transform-box: view-box; }
+.syd-sprout { animation: syd-sway 4.2s ease-in-out infinite; transform-origin: 60px 22px; transform-box: view-box; }
+@keyframes syd-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+@keyframes syd-shadow { 0%, 100% { transform: scale(1); opacity: .18; } 50% { transform: scale(.78); opacity: .1; } }
+@keyframes syd-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.12); } }
+@keyframes syd-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(7deg); } }
+.chat-fab:hover .syd-body { animation-duration: 1.4s; }
+.chat-fab:hover .syd-eyes { transform: scaleY(1.12); animation: none; }
+html.dark .syd-shadow { fill: #000; }
+.chat-hint { position: absolute; right: calc(100% + 4px); top: 18px; white-space: nowrap; padding: 8px 12px; border-radius: 14px 14px 4px 14px;
+  font: 500 13px/1 var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--g200); box-shadow: 0 10px 24px -14px rgba(0, 26, 94, .45);
+  opacity: 0; transform: translateX(6px); transition: opacity .3s, transform .3s var(--ease); pointer-events: none;
+  animation: syd-hello 6s 2.5s both; }
+.chat-hint b { font-weight: 700; }
+@keyframes syd-hello { 0% { opacity: 0; transform: translateX(6px); } 8%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(6px); } }
+.chat-fab:hover .chat-hint, .chat-fab:focus-visible .chat-hint { opacity: 1; transform: none; animation: none; }
+.chat-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.chat-ava { width: 40px; height: 46px; flex-shrink: 0; margin: -4px 0 -6px -6px; }
+.chat-ava .syd-shadow { display: none; }
+.chat-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 50%; }
+.chat-x:focus-visible, .chat-chip:focus-visible, .chat-form button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .chat.is-open .chat-fab { display: none; } /* the panel takes its place, so the sheet sits flush at the bottom on phones */
 .chat-panel { order: -1; width: min(23rem, calc(100vw - 40px)); max-height: min(36rem, calc(100svh - 110px)); display: flex; flex-direction: column;
   background: var(--bg); border: 1px solid var(--g200); border-radius: 18px; overflow: hidden;
@@ -936,13 +957,12 @@ html.dark .lightbox { background: rgb(0 0 0 / .45); }
 /* phones: a smaller round button, the panel as a bottom sheet; 16px input so iOS doesn't zoom */
 @media (max-width: 640px) {
   .chat { right: 14px; bottom: 14px; }
-  .chat-fab span { display: none; }
-  .chat-fab { width: 52px; height: 52px; padding: 0; justify-content: center; }
-  .chat-fab svg { width: 22px; height: 22px; }
+  .chat-fab { width: 62px; height: 72px; }
+  .chat-hint { top: 12px; font-size: 12px; }
   .chat.is-open { left: 0; right: 0; bottom: 0; }
   .chat-panel { width: 100%; max-height: min(80svh, 40rem); border-radius: 18px 18px 0 0; border-bottom: 0; }
   .chat-form { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
   .chat-form input { font-size: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .chat-panel { animation: none; } .chat-fab { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .chat-panel, .syd-body, .syd-shadow, .syd-eyes, .syd-sprout, .chat-hint { animation: none; } }
 @media print { .chat { display: none; } }

@@ -18,6 +18,9 @@
     { id: 'hello', k: ['hi', 'hello', 'hey', 'good morning', 'good afternoon', 'good evening', 'kumusta', 'yo'],
       html: 'Hi! I can tell you about Joana’s projects, events, certifications, skills and how to reach her. What would you like to know?',
       next: ['Who is Joana?', 'Is she open to internships?', 'Show her projects'] },
+    { id: 'syd', k: ['syd', 'you', 'bot', 'chatbot', 'are you', 'your name', 'who are you', 'what are you'], w: 0.6,
+      html: 'I’m <b>Syd</b>, a small guide to Joana’s portfolio. I answer from what’s written on this site, so I won’t make things up; for anything else, email Joana at ' + a('mailto:' + MAIL, MAIL) + '.',
+      next: ['Who is Joana?', 'Show her projects'] },
     { id: 'about', w: 0.5, k: ['who', 'about', 'joana', 'yourself', 'introduce', 'background', 'dvphnc'],
       html: 'Joana Daphne Sy is an AI &amp; data science trainee at U-Tokyo GCI World and a senior BS Information Technology student at New Era University. She cleans, explores and models data in Python, builds on Laravel and the cloud, keeps a security notebook on the side, and leads teams that ship on time.',
       next: ['What did she win?', 'Show her projects', 'What is GCI World?'] },
@@ -62,7 +65,7 @@
     { id: 'skills', k: ['skill', 'skills', 'stack', 'tech', 'technologies', 'languages', 'tools', 'know', 'python', 'laravel', 'react', 'php', 'javascript', 'framework', 'frameworks', 'programming'],
       html: '<ul><li><b>Frontend:</b> HTML, CSS, JavaScript, TypeScript, Vue, React, Next.js</li><li><b>Backend &amp; data:</b> Python, Laravel, PHP, Node.js, MySQL, SQLite, Supabase</li><li><b>Cloud &amp; deploy:</b> Oracle Cloud, Docker, Vercel</li><li><b>Tools:</b> Git, GitHub, VS Code, Canva</li><li><b>Learning:</b> NumPy, Pandas, Matplotlib (GCI World)</li></ul>',
       next: ['What is GCI World?', 'Show her projects'] },
-    { id: 'ai', k: ['ai', 'data science', 'machine learning', 'ml', 'gci', 'tokyo', 'u-tokyo', 'utokyo', 'matsuo', 'trainee', 'data', 'numpy', 'pandas'],
+    { id: 'ai', w: 1.2, k: ['ai', 'data science', 'machine learning', 'ml', 'gci', 'tokyo', 'u-tokyo', 'utokyo', 'matsuo', 'trainee', 'data', 'numpy', 'pandas'],
       html: 'Since September 2026 Joana has been an AI &amp; Data Science Trainee in <b>GCI World 2026</b>, a 3-month program by the Matsuo-Iwasawa Laboratory at The University of Tokyo. She builds end-to-end data workflows in Python (NumPy, Pandas, Matplotlib), trains and evaluates supervised and unsupervised models, and is working on a final business data project. ' + a('/experience.html', 'Full experience') + '.',
       next: ['What did she win?', 'What certifications does she have?'] },
     { id: 'award', k: ['win', 'won', 'winner', 'award', 'awards', 'challenge', 'vision', 'aivf', 'achievement', 'achievements', 'prize'], w: 2,
@@ -104,15 +107,41 @@
     return best || FALLBACK;
   }
 
+  // ── Syd, the mascot (Joana, 15 Dec 2026): a seed-shaped glossy shell with a dark visor, two glowing eyes and a
+  // small sprout on top, floating over its shadow. Original artwork, drawn here as SVG. p = unique id prefix. ──
+  function syd(p) {
+    return '<svg class="syd" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><defs>' +
+      '<radialGradient id="' + p + 'sh" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e9eef6"/><stop offset="1" stop-color="#b9c4d6"/></radialGradient>' +
+      '<radialGradient id="' + p + 'vi" cx="40%" cy="30%" r="85%"><stop offset="0" stop-color="#16304f"/><stop offset=".6" stop-color="#0a1628"/><stop offset="1" stop-color="#04080f"/></radialGradient>' +
+      '<linearGradient id="' + p + 'ey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fdcff"/><stop offset="1" stop-color="#2b8cff"/></linearGradient>' +
+      '<linearGradient id="' + p + 'lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ee6a8"/><stop offset="1" stop-color="#2fae6a"/></linearGradient>' +
+      '<filter id="' + p + 'gl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+      '</defs>' +
+      '<ellipse class="syd-shadow" cx="60" cy="132" rx="30" ry="5" fill="#001a5e" opacity=".18"/>' +
+      '<g class="syd-body">' +
+        '<g class="syd-sprout"><path d="M60 22 C60 16 60 12 61 7" stroke="#2fae6a" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+          '<path d="M61 9 C66 1 77 1 80 4 C76 11 67 13 61 9 Z" fill="url(#' + p + 'lf)"/>' +
+          '<path d="M60 13 C55 7 46 7 43 10 C47 16 55 17 60 13 Z" fill="url(#' + p + 'lf)" opacity=".9"/></g>' +
+        '<path d="M60 18 C84 30 104 58 102 86 C100 110 82 124 60 124 C38 124 20 110 18 86 C16 58 36 30 60 18 Z" fill="url(#' + p + 'sh)"/>' +
+        '<path d="M60 18 C84 30 104 58 102 86 C100 110 82 124 60 124 C38 124 20 110 18 86 C16 58 36 30 60 18 Z" fill="none" stroke="#9fadc4" stroke-opacity=".55" stroke-width="1"/>' +
+        '<path d="M33 52 C39 38 49 29 57 25" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>' +
+        '<ellipse cx="60" cy="86" rx="31" ry="27" fill="#0d1726"/>' +
+        '<ellipse cx="60" cy="86" rx="28.5" ry="24.5" fill="url(#' + p + 'vi)"/>' +
+        '<path d="M40 74 C46 66 56 63 64 63" stroke="#ffffff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+        '<g class="syd-eyes" filter="url(#' + p + 'gl)">' +
+          '<rect x="45" y="75" width="9" height="17" rx="4.5" fill="url(#' + p + 'ey)" transform="rotate(-12 49.5 83.5)"/>' +
+          '<rect x="64" y="78" width="9" height="17" rx="4.5" fill="url(#' + p + 'ey)" transform="rotate(-12 68.5 86.5)"/></g>' +
+      '</g></svg>';
+  }
+
   // ── UI ──
   var root = document.createElement('div');
   root.className = 'chat';
   root.innerHTML =
-    '<button class="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel">' +
-      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12Z"/></svg>' +
-      '<span>ask about joana</span></button>' +
-    '<section class="chat-panel" id="chat-panel" role="dialog" aria-label="Ask about Joana" hidden>' +
-      '<header class="chat-head"><div><p class="chat-title">ask about joana</p><p class="chat-sub">answers come from this site</p></div>' +
+    '<button class="chat-fab" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Chat with Syd, Joana’s portfolio guide">' +
+      '<span class="chat-hint" aria-hidden="true">hi, I’m <b>Syd</b></span>' + syd('sydf') + '</button>' +
+    '<section class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with Syd" hidden>' +
+      '<header class="chat-head"><div class="chat-who"><span class="chat-ava">' + syd('sydh') + '</span><div><p class="chat-title">syd</p><p class="chat-sub">joana’s portfolio guide · answers from this site</p></div></div>' +
         '<button class="chat-x" type="button" aria-label="Close chat">×</button></header>' +
       '<div class="chat-log" role="log" aria-live="polite"></div>' +
       '<div class="chat-chips"></div>' +
@@ -161,7 +190,7 @@
 
   function open() {
     panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); root.classList.add('is-open');
-    if (!started) { started = true; reply('Hi! I’m a quick guide to Joana’s portfolio. Ask about her projects, events, certifications or skills, or pick a question below.', ['Who is Joana?', 'Show her projects', 'What did she win?', 'Is she open to internships?']); }
+    if (!started) { started = true; reply('Hi, I’m <b>Syd</b>, Joana’s little portfolio guide. Ask about her projects, events, certifications or skills, or pick a question below.', ['Who is Joana?', 'Show her projects', 'What did she win?', 'Is she open to internships?']); }
     setTimeout(function () { input.focus({ preventScroll: true }); }, 30);
   }
   function close() { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); root.classList.remove('is-open'); fab.focus({ preventScroll: true }); }
