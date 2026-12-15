@@ -112,26 +112,25 @@
   // G leaf, S stem, H shell highlight, L shell, B shell shade, D visor, E eye. On first show the blocks drop in row
   // by row from the bottom up, like pieces stacking; then Syd floats, blinks and sways its sprout. ──
   var SYD_MAP = [
-    '...GG...GG...',
-    '....GGSGG....',
-    '......S......',
-    '......L......',
-    '.....HLL.....',
-    '....HLLLB....',
-    '...HLLLLLB...',
-    '..HLLLLLLLB..',
-    '.HLLDDDDDLLB.',
-    'RLDDDDDDDDDLR',
-    'RLDDDDDDDDDLR',
-    'RLDDDDDDDDDLR',
-    '.LLDDDDDDDLB.',
-    '..LLLLLLLLB..',
-    '....BBBBB....'
-  ];
-  // colours follow Daphne's robot reference (white shell, royal-blue visor and ear cups R, glowing face); the real
+    '....GG...GG....',
+    '.....GGSGG.....',
+    '.......S.......',
+    '......HLL......',
+    '.....HLLLB.....',
+    '...HHLLLLLBB...',
+    '..HLDDDDDDDLB..',
+    '.HLDDDDDDDDDLB.',
+    'RHDDDDDDDDDDDBR',
+    'RLDDDDDDDDDDDBR',
+    'RLDDDDDDDDDDDBR',
+    'RLDDDDDDDDDDDBR',
+    '.LLDDDDDDDDDLB.',
+    '..LLLLLLLLLLB..',
+    '....BBBBBBB....'
+  ];  // colours follow Daphne's robot reference (white shell, royal-blue visor and ear cups R, glowing face); the real
   // fills live in site.css so they swap with light and dark mode. These are only a no-CSS fallback.
   var SYD_FILL = { G: '#4fd98e', S: '#2fae6a', H: '#ffffff', L: '#eef2fc', B: '#c3d0f2', D: '#2457e6', R: '#2a55e0' };
-  // Syd's faces: drawn in half-size glowing pixels on the visor (16 x 8). One is shown at a time.
+  // Syd's faces: drawn in small glowing pixels on the big visor (16 x 8). One is shown at a time.
   var FACES = {
     smile: ['', '...##......##...', '...##......##...', '...##......##...', '', '.....#....#.....', '......####......', ''],
     blink: ['', '', '', '..####....####..', '', '.....#....#.....', '......####......', ''],
@@ -154,7 +153,7 @@
     var face = '';
     Object.keys(FACES).forEach(function (n) {
       var g = '';
-      FACES[n].forEach(function (row, r) { for (var c = 0; c < row.length; c++) if (row[c] === '#') g += '<rect class="syd-px" x="' + (22.7 + c * 4.5) + '" y="' + (81.2 + r * 4.5) + '" width="4.1" height="4.1" rx="1.1" fill="#f4fdff"/>'; });
+      FACES[n].forEach(function (row, r) { for (var c = 0; c < row.length; c++) if (row[c] === '#') g += '<rect class="syd-px" x="' + (27.8 + c * 5) + '" y="' + (65.8 + r * 5) + '" width="4.4" height="4.4" rx="1.2" fill="#f4fdff"/>'; });
       face += '<g class="syd-f' + (n === 'smile' ? ' is-on' : '') + '" data-f="' + n + '">' + g + '</g>';
     });
     return '<svg class="syd" viewBox="-4 -6 ' + (w + 8) + ' ' + (h + 22) + '" aria-hidden="true" focusable="false"><defs>' +
@@ -356,8 +355,9 @@
   // 2. Walking (wide screens only): Syd walks along the bottom of the window one block-step at a time, with a
   // little hop per step and its eyes facing the way it's going, pauses, and wanders again; every few trips it
   // goes home to the corner. It stops while hovered, while the chat is open and when the tab is hidden.
-  // 3. Climbing (Daphne, 15 Dec 2026): sometimes Syd walks under a card, drops in a Tetris ladder block by block,
-  // climbs onto the card's top edge, says what it's sitting on, then climbs down and the ladder clears.
+  // 3. Climbing (Daphne, 15 Dec 2026): sometimes Syd walks to the side of a card, drops in a Tetris ladder block by
+  // block up the card's left or right edge (never over its content), climbs, steps onto the card's top corner,
+  // says what it's sitting on, then climbs down and the ladder clears.
   // Scrolling while it's up there makes it fall off ("whoa!").
   // 4. Tag: while Syd is out walking, a cursor that comes close makes it run away. After three escapes it gives
   // up and lets itself be caught (clicked); it never runs from its home corner, so the chat is always easy to open.
@@ -410,19 +410,29 @@
       setY(sy + Math.max(-14, Math.min(14, d))); hop();
     }, 120);
   }
-  var PERCH = '.proj-cards > li, li.pj, .ev-card, .event, .cert, .card, .row, .cells, .talk-form';
-  function perch() { // a card whose top edge sits mid-screen, right above somewhere Syd can walk to
+  var PERCH = '.proj-cards > li, li.pj, .ev-card, .ev-row, .event, .cert, .card, .row, .cells, .talk-form';
+  function clearPath(el, r, edge, side, cx) { // the card's top corner is really on top, and the ladder column is free of other cards
+    var c = document.elementFromPoint(edge - side * 8, r.top + 6);
+    if (!c || !el.contains(c)) return false;
+    for (var y = r.top + 4; y < window.innerHeight - 100; y += 36) {
+      var hit = document.elementFromPoint(cx, y);
+      if (hit && !root.contains(hit) && hit.closest(PERCH + ', img, .cert-fan, button, a')) return false;
+    }
+    return true;
+  }  function perch() { // a card whose top edge sits mid-screen; the ladder goes up its left or right side, outside the card
     var vh = window.innerHeight, w = fab.offsetWidth, right = home(), left = right + minX(), found = [];
     document.querySelectorAll(PERCH).forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.width < 140 || r.top < vh * 0.3 || r.top > vh * 0.7) return;
-      var a = Math.max(r.left + 12, left), b = Math.min(r.right - w - 12, right);
-      if (b > a) found.push({ el: el, x: Math.round(a + Math.random() * (b - a) - right) });
+      if (el.closest('.ev-strip, .cert-fan')) return; // sliding carousels and the fanned deck move under Syd
+      [1, -1].forEach(function (side) { // 1 = right edge, -1 = left edge
+        var edge = side > 0 ? r.right : r.left, cx = edge + side * 14, l = cx - w / 2;
+        if (l >= left && l <= right && cx < window.innerWidth - 8 && clearPath(el, r, edge, side, cx)) found.push({ el: el, side: side, x: Math.round(l - right) });
+      });
     });
     return found.length ? pick(found) : null;
-  }
-  function cardName(el) {
-    var n = el.querySelector('h2, h3, h4, .pj-name, .ev-name, .cert-name, strong');
+  }  function cardName(el) {
+    var n = el.querySelector('h2, h3, h4, .pj-name, .ev-name, .cert-name, [class*="title"], [class*="name"], strong');
     var s = n ? n.textContent.replace(/\s+/g, ' ').trim() : '';
     return s.length > 2 && s.length < 40 ? s.replace(/[<>&]/g, '') : '';
   }
@@ -434,23 +444,27 @@
     mode = 'approach';
     walkTo(p.x, function () {
       var r = p.el.getBoundingClientRect(), f = spot(), h = Math.round(f.bottom - r.top);
-      if (h < 70 || r.top < 40 || r.top > window.innerHeight * 0.8 || r.left > f.left || r.right < f.right) { mode = 'idle'; return next(); } // the page moved under us
+      var edge = p.side > 0 ? r.right : r.left, cx = f.left + f.width / 2;
+      if (h < 70 || r.top < 40 || r.top > window.innerHeight * 0.8 || Math.abs(cx - (edge + p.side * 14)) > 24) { mode = 'idle'; return next(); } // the page moved under us
       mode = 'climb';
-      var wait = buildLadder(f, h);
+      var wait = buildLadder(f, h), base = sx;
       sayHint(pick(['ooh, a <b>ladder</b>!', 'going up!', 'hold on, climbing…']), 'wow');
       climbT = setTimeout(function () {
         stepY(-h, function () {
-          mode = 'top'; var name = cardName(p.el);
-          sayHint(name ? 'Up here on <b>' + name + '</b>. Ask me about it!' : pick(['Nice view from up here!', 'I can see the whole portfolio!']));
-          climbT = setTimeout(function () {
-            mode = 'climb';
-            stepY(0, function () { clearLadder(); mode = 'idle'; next(); });
-          }, 5500);
+          // step off the ladder onto the card's top corner
+          var onCard = Math.round(base - p.side * (f.width / 2 + 16));
+          walkTo(onCard, function () {
+            mode = 'top'; var name = cardName(p.el);
+            sayHint(name ? 'Up here on <b>' + name + '</b>. Ask me about it!' : pick(['Nice view from up here!', 'I can see the whole portfolio!']));
+            climbT = setTimeout(function () {
+              mode = 'climb';
+              walkTo(base, function () { stepY(0, function () { clearLadder(); mode = 'idle'; next(); }); });
+            }, 5500);
+          });
         });
       }, wait);
     });
-  }
-  function fall() { // scrolled while climbing: Syd drops back to the ground
+  }  function fall() { // scrolled while climbing: Syd drops back to the ground
     clearInterval(walkT); walkT = null; clearTimeout(climbT);
     fab.classList.remove('is-climb'); fab.classList.add('is-fall'); setY(0); clearLadder();
     sayHint(pick(['whoa!', 'hey, I was up there!']), 'dizzy'); mode = 'idle';
