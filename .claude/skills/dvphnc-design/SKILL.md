@@ -145,6 +145,10 @@ Semantic landmarks (`aside`/`header`/`main`/`nav`/`article`), alt text on photos
 - **Project covers** (`assets/js/covers.js` + `.pj-shot.cv` in site.css), after fabwaseem.com's blog thumbnails: a pastel wash, tech tag, two-tone title and one line on the left, the tilted screenshot window on the right and a dvphnc.github.io footer. **No tech-logo badges** (Joana removed them, 15 Dec 2026). Keyed by the screenshot file name in the `P` map; a new project needs an entry there (cover text must come from the project's own description). The projects fan keeps its plain screenshot tiles, not the covers (Joana: "retain the old design"). Without JS the plain mockup shows.
 - **Contact** is a two-column `let's talk` block: pitch, status and details left, a form right. The site has no server, so submitting opens the visitor's email app (mailto to dvphnc@gmail.com) with the message filled in; nothing is stored. Don't claim a reply time unless Joana gives one.
 
-## Ask-about-Joana chat (15 Dec 2026)
+## Her name (15 Dec 2026)
+
+She goes by **Daphne** ("i don't want to be called joana, call me by daphne"). Keep the full name **Joana Daphne Sy** wherever the full name is used (titles, hero, footer, resume file, credentials). Anywhere the site or Syd calls her by first name alone (chat answers, photo alt text, copy), write **Daphne**, never Joana.
+
+## Ask-about-Daphne chat (15 Dec 2026)
 
 `assets/js/chat.js` (+ the `.chat` block at the end of site.css), loaded on every page. The chatbot is **Syd** (Joana, 15 Dec 2026): an original seed-shaped mascot drawn as SVG in `syd()` (glossy white shell, dark visor, two glowing blue eyes, a green sprout), floating and blinking bottom right; it is the button, says "hi, I'm Syd" once after load and on hover, and sits in the panel header. Clicking it opens a panel (a bottom sheet on phones). It answers from the `KB` list in chat.js by keyword matching, fully in the browser: no AI service, no keys, nothing sent. **When a project, event, certification or count changes, update its answer in `KB` too.** Every answer must come from the site or a credential page. Joana chose "FAQ now, AI later": setting `ENDPOINT` to her own server (e.g. a Cloudflare Worker holding an Anthropic key and calling Claude) switches it to free-form answers, falling back to `KB` on errors. Never put an API key in the page.
