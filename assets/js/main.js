@@ -190,17 +190,10 @@
       var src = fanShots[fi % fanShots.length], tile = document.createElement('div');
       tile.className = 'pf-card';
       tile.setAttribute('style', src.getAttribute('style'));
-      if (src.classList.contains('cv')) {
-        // the full cover (covers.js): tag, title, window, badges; the tile's motion is unchanged
-        tile.classList.add('cv');
-        Array.prototype.forEach.call(src.children, function (ch) { tile.appendChild(ch.cloneNode(true)); });
-        Array.prototype.forEach.call(tile.querySelectorAll('img'), function (ti) { ti.loading = 'lazy'; ti.decoding = 'async'; });
-      } else {
-        var im = document.createElement('img');
-        im.src = src.querySelector('img').getAttribute('src'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
-        tile.appendChild(im);
-      }
-      fPlane.appendChild(tile); fCards.push(tile);
+      // the fan keeps its plain screenshot tiles (Joana, 15 Dec 2026: "retain the old design"), not the pastel covers
+      var im = document.createElement('img');
+      im.src = src.querySelector('img').getAttribute('src'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+      tile.appendChild(im); fPlane.appendChild(tile); fCards.push(tile);
     }
     fan.classList.add('is-on');
     var fClamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
