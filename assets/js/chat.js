@@ -121,15 +121,27 @@
     '...HLLLLLB...',
     '..HLLLLLLLB..',
     '.HLLDDDDDLLB.',
-    'HLDDEDDDEDDLB',
-    'HLDDEDDDEDDLB',
-    'HLDDDDDDDDDLB',
+    'RLDDDDDDDDDLR',
+    'RLDDDDDDDDDLR',
+    'RLDDDDDDDDDLR',
     '.LLDDDDDDDLB.',
     '..LLLLLLLLB..',
     '....BBBBB....'
   ];
-  var SYD_FILL = { G: '#4fd98e', S: '#2fae6a', H: '#d6ebff', L: '#80c0ff', B: '#4d9fff', D: '#0a1f5c', E: '#5fe1ff' };
-  var SYD_U = 9, SYD_N = SYD_MAP.length;
+  // colours follow Daphne's robot reference (white shell, royal-blue visor and ear cups R, glowing face); the real
+  // fills live in site.css so they swap with light and dark mode. These are only a no-CSS fallback.
+  var SYD_FILL = { G: '#4fd98e', S: '#2fae6a', H: '#ffffff', L: '#eef2fc', B: '#c3d0f2', D: '#2457e6', R: '#2a55e0' };
+  // Syd's faces: drawn in half-size glowing pixels on the visor (16 x 8). One is shown at a time.
+  var FACES = {
+    smile: ['', '...##......##...', '...##......##...', '...##......##...', '', '.....#....#.....', '......####......', ''],
+    blink: ['', '', '', '..####....####..', '', '.....#....#.....', '......####......', ''],
+    wink:  ['..#.........##..', '...#.......####.', '....#......####.', '...#.........##.', '..#.............', '.....#....#.....', '......####......', ''],
+    happy: ['', '...##......##...', '..#..#....#..#..', '.#....#..#....#.', '', '....#......#....', '.....######.....', ''],
+    wow:   ['...##......##...', '..#..#....#..#..', '..#..#....#..#..', '...##......##...', '', '.......##.......', '......#..#......', '.......##.......'],
+    love:  ['.##.##....##.##.', '.#####....#####.', '..###......###..', '...#........#...', '', '.....#....#.....', '......####......', ''],
+    think: ['....##......##..', '....##......##..', '', '', '', '', '......#####.....', ''],
+    dizzy: ['..#.#......#.#..', '...#........#...', '..#.#......#.#..', '', '', '......####......', '.....#....#.....', '']
+  };  var SYD_U = 9, SYD_N = SYD_MAP.length;
   function syd(p) {
     var w = SYD_MAP[0].length * SYD_U, h = SYD_N * SYD_U, out = '';
     SYD_MAP.forEach(function (row, r) {
@@ -139,10 +151,16 @@
           '" width="' + (SYD_U - 1) + '" height="' + (SYD_U - 1) + '" rx="1.8" fill="' + SYD_FILL[k] + '"/>';
       }
     });
+    var face = '';
+    Object.keys(FACES).forEach(function (n) {
+      var g = '';
+      FACES[n].forEach(function (row, r) { for (var c = 0; c < row.length; c++) if (row[c] === '#') g += '<rect class="syd-px" x="' + (22.7 + c * 4.5) + '" y="' + (81.2 + r * 4.5) + '" width="4.1" height="4.1" rx="1.1" fill="#f4fdff"/>'; });
+      face += '<g class="syd-f' + (n === 'smile' ? ' is-on' : '') + '" data-f="' + n + '">' + g + '</g>';
+    });
     return '<svg class="syd" viewBox="-4 -6 ' + (w + 8) + ' ' + (h + 22) + '" aria-hidden="true" focusable="false"><defs>' +
       '<filter id="' + p + 'gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
       '</defs><ellipse class="syd-shadow" cx="' + (w / 2) + '" cy="' + (h + 9) + '" rx="' + (w * .32) + '" ry="3.4" fill="#001a5e" opacity=".2"/>' +
-      '<g class="syd-body" filter="url(#' + p + 'gl)">' + out + '</g></svg>';
+      '<g class="syd-body" filter="url(#' + p + 'gl)">' + out + '<g class="syd-face">' + face + '</g></g></svg>';
   }
 
   // ── UI ──
@@ -166,7 +184,26 @@
   var fabSyd = root.querySelector('.chat-fab .syd');
   fabSyd.classList.add('is-wait');
   function buildSyd() { fabSyd.classList.remove('is-wait'); fabSyd.classList.add('is-build'); setTimeout(function () { fabSyd.classList.remove('is-build'); fabSyd.classList.add('is-built'); }, 2600); }
-  // phones: Syd slides out of the way while the page scrolls down (so it never sits on a link you're reaching
+  // Syd's moods: one face at a time on the visor. mood() shows a face for a while, then Syd goes back to smiling;
+  // it blinks now and then while it's just smiling.
+  function showFace(svg, n) {
+    if (!svg) return;
+    svg.querySelectorAll('.syd-f').forEach(function (g) { g.classList.toggle('is-on', g.getAttribute('data-f') === n); });
+    svg.setAttribute('data-face', n);
+  }
+  var moodT = null, held = null;
+  function mood(n, ms) {
+    clearTimeout(moodT); showFace(fabSyd, n);
+    if (ms) moodT = setTimeout(function () { showFace(fabSyd, held || 'smile'); }, ms);
+  }
+  function hold(n) { held = n; clearTimeout(moodT); showFace(fabSyd, n || 'smile'); }
+  (function blinkLoop() {
+    setTimeout(function () {
+      if (fabSyd.getAttribute('data-face') === 'smile' || !fabSyd.getAttribute('data-face')) { showFace(fabSyd, 'blink'); setTimeout(function () { if (fabSyd.getAttribute('data-face') === 'blink') showFace(fabSyd, 'smile'); }, 150); }
+      if (Math.random() < 0.15 && fabSyd.getAttribute('data-face') === 'smile') mood('wink', 1200);
+      blinkLoop();
+    }, 3500 + Math.random() * 3000);
+  })();  // phones: Syd slides out of the way while the page scrolls down (so it never sits on a link you're reaching
   // for) and comes back on scroll up or once scrolling stops
   var lastY = window.scrollY, hideT = null, phone = window.matchMedia('(max-width: 640px)');
   window.addEventListener('scroll', function () {
@@ -209,11 +246,11 @@
   var ava = root.querySelector('.chat-ava .syd');
   function thinking() {
     var m = add('bot', '<span class="chat-dots" aria-label="Syd is typing"><i></i><i></i><i></i></span>');
-    m.classList.add('is-thinking'); if (ava) ava.classList.add('is-thinking');
+    m.classList.add('is-thinking'); if (ava) { ava.classList.add('is-thinking'); showFace(ava, 'think'); }
     return m;
   }
   function typeOut(m, html, done) {
-    m.classList.remove('is-thinking'); if (ava) ava.classList.remove('is-thinking');
+    m.classList.remove('is-thinking'); if (ava) { ava.classList.remove('is-thinking'); showFace(ava, Math.random() < 0.3 ? 'wink' : 'happy'); setTimeout(function () { showFace(ava, 'smile'); }, 1600); }
     m.innerHTML = html;
     if (still.matches) { done(); return; }
     var w = document.createTreeWalker(m, NodeFilter.SHOW_TEXT), nodes = [], full = [], total = 0, n;
@@ -280,8 +317,9 @@
   // ── Syd gets around (Daphne, 15 Dec 2026: "syd moving across the portfolio") ──
   // 1. Speech: Syd greets once it's built, then says one line about each section as it scrolls into view.
   var hint = root.querySelector('.chat-hint'), sayT = null, saidHello = false;
-  function sayHint(html) {
+  function sayHint(html, f) {
     if (root.classList.contains('is-open')) return;
+    mood(f || pickFace(), 2600);
     hint.innerHTML = html;
     var r = fab.getBoundingClientRect();
     hint.classList.toggle('is-left', r.left < 260); // near the left edge the bubble opens to the right
@@ -311,7 +349,7 @@
   function hello() {
     if (saidHello) return; saidHello = true;
     var page = location.pathname.split('/').pop();
-    sayHint(PAGE[page] || 'hi, I’m <b>Syd</b>! Tap me to ask about Daphne.');
+    sayHint(PAGE[page] || 'hi, I’m <b>Syd</b>! Tap me to ask about Daphne.', 'wink');
     setTimeout(roam, 9000);
   }
 
@@ -325,6 +363,7 @@
   // up and lets itself be caught (clicked); it never runs from its home corner, so the chat is always easy to open.
   var wide = window.matchMedia('(min-width: 1024px)'), sx = 0, sy = 0, walking = false, trips = 0, roamT = null, hovering = false;
   var mode = 'idle', walkT = null, climbT = null, dodges = 3, dodgeRest = null;
+  function pickFace() { return pick(['happy', 'wink', 'smile']); }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function minX() {
     var side = document.querySelector('.side, aside'); var left = 0;
@@ -398,7 +437,7 @@
       if (h < 70 || r.top < 40 || r.top > window.innerHeight * 0.8 || r.left > f.left || r.right < f.right) { mode = 'idle'; return next(); } // the page moved under us
       mode = 'climb';
       var wait = buildLadder(f, h);
-      sayHint(pick(['ooh, a <b>ladder</b>!', 'going up!', 'hold on, climbing…']));
+      sayHint(pick(['ooh, a <b>ladder</b>!', 'going up!', 'hold on, climbing…']), 'wow');
       climbT = setTimeout(function () {
         stepY(-h, function () {
           mode = 'top'; var name = cardName(p.el);
@@ -414,7 +453,7 @@
   function fall() { // scrolled while climbing: Syd drops back to the ground
     clearInterval(walkT); walkT = null; clearTimeout(climbT);
     fab.classList.remove('is-climb'); fab.classList.add('is-fall'); setY(0); clearLadder();
-    sayHint(pick(['whoa!', 'hey, I was up there!'])); mode = 'idle';
+    sayHint(pick(['whoa!', 'hey, I was up there!']), 'dizzy'); mode = 'idle';
     setTimeout(function () { fab.classList.remove('is-fall'); }, 420); next();
   }
   window.addEventListener('scroll', function () { if (mode === 'climb' || mode === 'top') fall(); }, { passive: true });
@@ -439,19 +478,19 @@
     var r = fab.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     if (Math.hypot(e.clientX - cx, e.clientY - cy) > 115) return;
     var dir = e.clientX < cx ? 1 : -1, lo = minX(), target = Math.max(lo, Math.min(0, sx + dir * 144));
-    if (Math.abs(target - sx) < 40) { dodges = 0; stopWalk(); mode = 'idle'; sayHint('ok ok, you <b>caught</b> me!'); rest(); return; } // cornered
+    if (Math.abs(target - sx) < 40) { dodges = 0; stopWalk(); mode = 'idle'; sayHint('ok ok, you <b>caught</b> me!', 'love'); rest(); return; } // cornered
     dodges--; mode = 'dodge'; clearTimeout(roamT);
-    sayHint(pick(['can’t catch me!', 'hehe, too slow!', 'nope!', 'catch me if you can!']));
+    sayHint(pick(['can’t catch me!', 'hehe, too slow!', 'nope!', 'catch me if you can!']), 'wink');
     walkTo(target, function () {
       mode = 'idle';
-      if (dodges <= 0) { sayHint('Fine, you win! <b>Click me</b>.'); rest(); }
+      if (dodges <= 0) { sayHint('Fine, you win! <b>Click me</b>.', 'love'); rest(); }
       next(6000);
     }, true);
   });
   function rest() { clearTimeout(dodgeRest); dodgeRest = setTimeout(function () { dodges = 3; }, 30000); }
 
-  fab.addEventListener('mouseenter', function () { hovering = true; });
-  fab.addEventListener('mouseleave', function () { hovering = false; });
+  fab.addEventListener('mouseenter', function () { hovering = true; hold('happy'); });
+  fab.addEventListener('mouseleave', function () { hovering = false; hold(null); });
   fab.addEventListener('click', function () { // the chat opens from the corner
     stopWalk(); clearTimeout(climbT); clearLadder(); fab.classList.remove('is-climb'); setX(0); setY(0); mode = 'idle'; hint.classList.remove('is-say');
   }, true);
