@@ -601,7 +601,7 @@
       var els = document.elementsFromPoint(px, py), el = null;
       for (var i = 0; i < els.length; i++) if (!root.contains(els[i])) { el = els[i]; break; }
       if (!el || el === document.body || el === document.documentElement) continue;
-      if (el.closest('input, select, textarea, img, svg, video, picture, canvas')) return true; // pictures and fields
+      if (el.closest('input, select, textarea, img, svg, video, picture, canvas, figure, .pj-shot, .mock, .cv, .ev-card, .fan-card, .mosaic')) return true; // pictures (incl. the drawn project covers) and fields
       // (rows that are whole links or buttons only count where their text or logos are)
       if (hasText(el, b)) return true;
     }
