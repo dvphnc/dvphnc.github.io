@@ -109,7 +109,8 @@ a:hover .arr, a:focus-visible .arr { transform: translate(2px, -2px); }
   background: var(--bg);
   transition: background-color .5s, border-color .5s;
 }
-.side-brand { font-family: var(--mono); font-size: 14px; font-weight: 600; letter-spacing: .02em; text-decoration: none; display: flex; align-items: center; min-height: 22px; }
+/* the brand: a still "dvphnc" in the hero name's pixel font (Daphne, 17 Dec 2026; it used to type itself) */
+.side-brand { font-family: var(--pixel); font-size: 26px; font-weight: 400; line-height: 1; letter-spacing: -.01em; color: var(--ink); text-decoration: none; display: flex; align-items: center; min-height: 26px; }
 .brand-cursor { animation: blink 1s step-end infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .side-status { margin-top: .5rem; display: flex; align-items: center; gap: 7px; }
@@ -272,7 +273,18 @@ html.dark .portrait .duo-dark { opacity: 1; }
 .ic-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 /* small text links: a taller invisible tap area (≈36px) without moving the layout */
 .hero-links a, .sec-more, .event-name a, .contact-meta a, .foot a { padding-block: 10px; margin-block: -10px; }
-.topbar .side-brand { display: inline-flex; align-items: center; min-height: 40px; }
+.topbar .side-brand { display: inline-flex; align-items: center; min-height: 40px; font-size: 22px; }
+/* live "N people viewing now" (viewers.js): little seed avatars in overlapping circles over a mono line */
+.viewers { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--g200); }
+.viewers + .side-foot { margin-top: 1rem; }
+.overlay .viewers { margin-top: auto; border-top: 0; padding: 0 0 1rem; }
+.overlay .viewers + .overlay-foot { margin-top: 0; }
+.viewers-faces { display: flex; padding-left: 6px; margin-bottom: .55rem; }
+.viewers-face { width: 28px; height: 28px; margin-left: -6px; border-radius: 50%; background: var(--g100); border: 2px solid var(--bg); display: grid; place-items: center; overflow: hidden; }
+.viewers-face svg { width: 22px; height: 22px; }
+.viewers-more { font: 600 10px/1 var(--mono); color: var(--g500); }
+.viewers-text { font: 13px/1.4 var(--mono); color: var(--g500); margin: 0; }
+.viewers-text b { color: var(--ink); font-weight: 700; }
 
 /* hairline stat grids */
 .cells { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--g200); margin-top: 2.5rem; }

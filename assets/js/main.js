@@ -70,26 +70,6 @@
     if (fld && e.target.value.trim() !== '') { fld.classList.remove('is-bad'); e.target.setAttribute('aria-invalid', 'false'); }
   });
 
-  /* ── Sidebar / top-bar brand types "dvphnc" in step with the hero name ── */
-  var brands = Array.prototype.slice.call(document.querySelectorAll('[data-brand]'));
-  var navSync = (function () {
-    var word = 'dvphnc', timer = null, phase = 'idle', len = 0;
-    function paint() { brands.forEach(function (el) { el.textContent = word.slice(0, len); }); }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    return {
-      onNameStart: function () {
-        if (phase === 'typing' || phase === 'done') return;
-        stop(); phase = 'typing';
-        timer = setInterval(function () { len++; paint(); if (len >= word.length) { stop(); phase = 'done'; } }, 150);
-      },
-      onNameErase: function () {
-        if (phase === 'idle' || phase === 'erasing') return;
-        stop(); phase = 'erasing';
-        timer = setInterval(function () { len--; paint(); if (len <= 0) { stop(); phase = 'idle'; } }, 100);
-      }
-    };
-  })();
-
   /* ── Hero: name in different languages (retained) ── */
   var langs = [
     { greet: "Hi, I'm", name: 'Joana Daphne Sy' },
@@ -119,7 +99,6 @@
 
   function staticName() {
     gt.nodeValue = "Hi, I'm"; nt.nodeValue = 'Joana Daphne Sy';
-    brands.forEach(function (el) { el.textContent = 'dvphnc'; });
   }
   async function cycle() {
     // CJK fonts only when the cycle actually needs them
@@ -133,9 +112,7 @@
       nameEl.style.fontWeight = l.font ? '700' : '';
       // Calm pace: ~85 ms per character, each language held ~4 s so it can actually be read.
       await type(gt, l.greet, 80); await sleep(180);
-      navSync.onNameStart();
       await type(nt, l.name, 85); await sleep(4000);
-      navSync.onNameErase();
       await erase(nt, 40); await sleep(120); await erase(gt, 40);
       await sleep(650); i = (i + 1) % langs.length;
     }
