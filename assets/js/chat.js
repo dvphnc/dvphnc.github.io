@@ -375,8 +375,9 @@
   function setY(y) { sy = y; fab.style.setProperty('--sy', y + 'px'); }
   function hop() { fab.classList.remove('is-step'); fab.classList.toggle('leg-b'); void fab.offsetWidth; fab.classList.add('is-step'); }
   function stopWalk() { clearInterval(walkT); walkT = null; walking = false; fab.classList.remove('face-left', 'face-right', 'is-run'); }
+  var walkTarget = 0;
   function walkTo(target, done, fast) {
-    stopWalk(); walking = true;
+    stopWalk(); walking = true; walkTarget = target;
     fab.classList.toggle('face-left', target < sx); fab.classList.toggle('face-right', target > sx); fab.classList.toggle('is-run', !!fast);
     walkT = setInterval(function () {
       if (!fast && (hovering || root.classList.contains('is-open') || document.hidden)) { return; }
@@ -537,6 +538,7 @@
     if (still.matches) { setX(0); roamT = setTimeout(roam, 8000); return; }
     if (mode !== 'idle' || walking || hovering || root.classList.contains('is-open') || document.hidden) { roamT = setTimeout(roam, 3000); return; }
     trips++;
+    if (!wide.matches) return phoneWalk();
     if (wide.matches) {
       var gq = globeReady(); if (gq) { trips--; return balance(gq); }
       if (trips % 4 !== 0 && Math.random() < 0.55) { var p = perch(); if (p) return climb(p); }
@@ -547,6 +549,58 @@
     mode = 'walk';
     walkTo(target, function () { mode = 'idle'; next(7000 + Math.random() * 8000); });
   }
+
+  // Phones (Daphne, 16 Dec 2026): Syd never walks over text. It only heads for a spot where nothing readable or
+  // tappable is under it, along a path that is clear the whole way, and when a scroll leaves text under it, it
+  // walks home to the corner.
+  function sydBox(x) { // where Syd's box would be at walking offset x
+    var r = root.getBoundingClientRect(), w = fab.offsetWidth, h = fab.offsetHeight, l = r.right - w + x;
+    return { left: l, right: l + w, top: r.bottom - h, bottom: r.bottom };
+  }
+  function hasText(el, b) {
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+      var rg = document.createRange(); rg.selectNodeContents(n);
+      var rs = rg.getClientRects();
+      for (var i = 0; i < rs.length; i++) if (rs[i].right > b.left && rs[i].left < b.right && rs[i].bottom > b.top && rs[i].top < b.bottom) return true;
+    }
+    return false;
+  }
+  function coversText(x) {
+    var b = sydBox(x);
+    for (var gy = 0; gy < 3; gy++) for (var gx = 0; gx < 4; gx++) {
+      var px = b.left + 4 + gx * (b.right - b.left - 8) / 3, py = b.top + 6 + gy * (b.bottom - b.top - 12) / 2;
+      var els = document.elementsFromPoint(px, py), el = null;
+      for (var i = 0; i < els.length; i++) if (!root.contains(els[i])) { el = els[i]; break; }
+      if (!el || el === document.body || el === document.documentElement) continue;
+      if (el.closest('input, select, textarea, img, svg, video, picture, canvas')) return true; // pictures and fields
+      // (rows that are whole links or buttons only count where their text or logos are)
+      if (hasText(el, b)) return true;
+    }
+    return false;
+  }
+  function clearWay(from, to) {
+    var step = to > from ? 18 : -18;
+    for (var x = from + step; step > 0 ? x < to : x > to; x += step) if (coversText(x)) return false;
+    return !coversText(to);
+  }
+  function phoneWalk() {
+    var lo = minX(), spots = [];
+    for (var x = 0; x >= lo; x -= 18) if (Math.abs(x - sx) >= 54 && clearWay(sx, x)) spots.push(x);
+    if (!spots.length) { if (sx !== 0) { mode = 'walk'; walkTo(0, function () { mode = 'idle'; next(); }); } else next(5000 + Math.random() * 5000); return; }
+    var target = (trips % 4 === 0 && spots.indexOf(0) >= 0) ? 0 : pick(spots);
+    mode = 'walk';
+    walkTo(target, function () { mode = 'idle'; next(7000 + Math.random() * 8000); });
+  }
+  var settleT = null;
+  window.addEventListener('scroll', function () {
+    if (wide.matches || still.matches) return;
+    clearTimeout(settleT);
+    settleT = setTimeout(function () {
+      if (sx === 0 || root.classList.contains('is-open')) return;
+      if (walking ? !clearWay(sx, walkTarget) : coversText(sx)) { mode = 'walk'; walkTo(0, function () { mode = 'idle'; next(); }, true); }
+    }, 250);
+  }, { passive: true });
 
   // tag: run from a cursor that gets close while Syd is out walking
   document.addEventListener('mousemove', function (e) {

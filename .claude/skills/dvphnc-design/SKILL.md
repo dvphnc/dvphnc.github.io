@@ -160,4 +160,4 @@ Syd also **thinks then types** (three bouncing dots, then the answer types out; 
 
 **Syd's look (16 Dec 2026):** Syd is a flat pixel critter in a seed shape: one solid blue (`#2f6fee` light, `#5aa8ff` dark), square navy eyes, arm nubs, four little legs that take turns on each step, and a green sprout. No visor, shell shading, glow or outline. Faces (FACES in chat.js) are half-block pixels over body rows 7 to 10.
 
-**Syd on phones (16 Dec 2026):** Syd walks along the bottom on every screen size. Climbing ladders, the globe and cursor tag stay desktop only (`wide`). On phones it still tucks away while scrolling down, keeping its walking position (`--sx`).
+**Syd on phones (16 Dec 2026):** Syd walks along the bottom on every screen size. Climbing ladders, the globe and cursor tag stay desktop only (`wide`). On phones it still tucks away while scrolling down, keeping its walking position (`--sx`). On phones Syd never walks over text: `phoneWalk()` only picks spots whose whole path is clear of text, pictures and form fields (`coversText`), and after a scroll leaves text under it, Syd runs home.
