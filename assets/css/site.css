@@ -1008,8 +1008,8 @@ html.dark .syd-shadow { fill: #000; }
 /* Syd's colours (Daphne, 16 Dec 2026): a flat pixel critter, one solid blue with dark square eyes. Light mode is
    royal blue with navy eyes; dark mode is a bright sky blue whose eyes are the page's own navy. */
 .syd-c { transition: fill .5s ease; }
-.syd-B, .syd-A, .syd-K, .syd-J { fill: #2f6fee; }
-.syd-px { fill: #001a5e; transition: fill .5s ease; }
+.syd-B, .syd-A, .syd-K, .syd-J { fill: #003087; } /* light mode: the page's navy ink, with white eyes */
+.syd-px { fill: #ffffff; transition: fill .5s ease; }
 html.dark .syd-B, html.dark .syd-A, html.dark .syd-K, html.dark .syd-J { fill: #5aa8ff; }
 html.dark .syd-px { fill: #001a5e; }
 /* walking: the two leg pairs take turns lifting on each step */
