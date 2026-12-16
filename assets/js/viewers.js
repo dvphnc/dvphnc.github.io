@@ -7,19 +7,31 @@
   var cfg = window.DVPHNC_FIREBASE;
   if (!cfg || !cfg.databaseURL) return;
 
-  // little seed faces for the avatars (generic, not real people), one colour each
-  var FACE = ['...G.G...', '....S....', '....B....', '...BBB...', '..BBBBB..', '.BBBBBBB.', '.BEBBBEB.', '.BEBBBEB.', '.BBBBBBB.', '..B.B.B..'];
-  var TINTS = ['#4d9fff', '#2fae6a', '#7a5cff', '#e8833a', '#003087']; // bright first: they show on navy too
-  function face(tint) {
-    var out = '';
-    FACE.forEach(function (row, r) {
+  // the avatars: little 8-bit people (generic, not the real visitors), each with its own hair, skin and shirt.
+  // H hair, K skin, E eyes, T shirt, C cap
+  var STYLES = {
+    bob:   ['...HHHH...', '..HHHHHH..', '.HHKKKKHH.', '.HKEKKEKH.', '.HKKKKKKH.', '.HHKKKKHH.', '...KKKK...', '.TTTTTTTT.', 'TTTTTTTTTT', 'TTTTTTTTTT'],
+    short: ['...HHHH...', '..HHHHHH..', '..HKKKKH..', '..KEKKEK..', '..KKKKKK..', '..KKKKKK..', '...KKKK...', '.TTTTTTTT.', 'TTTTTTTTTT', 'TTTTTTTTTT'],
+    bun:   ['....HH....', '...HHHH...', '..HHHHHH..', '..HKKKKH..', '..KEKKEK..', '..KKKKKK..', '...KKKK...', '.TTTTTTTT.', 'TTTTTTTTTT', 'TTTTTTTTTT'],
+    cap:   ['..CCCCCC..', '..CCCCCCCC', '..HKKKKH..', '..KEKKEK..', '..KKKKKK..', '..KKKKKK..', '...KKKK...', '.TTTTTTTT.', 'TTTTTTTTTT', 'TTTTTTTTTT']
+  };
+  var PEOPLE = [ // [style, skin, hair, shirt, cap]
+    ['bob', '#f1c9a5', '#2b1d14', '#4d9fff'],
+    ['short', '#c98e62', '#1c1c1c', '#2fae6a'],
+    ['bun', '#e0ac85', '#6b3e1f', '#7a5cff'],
+    ['cap', '#8d5a3b', '#1c1c1c', '#e8833a', '#2255dd'],
+    ['short', '#f6d7bb', '#c2872f', '#e0457b']
+  ];
+  function face(i) {
+    var p = PEOPLE[i % PEOPLE.length], out = '';
+    STYLES[p[0]].forEach(function (row, r) {
       for (var c = 0; c < row.length; c++) {
         var k = row[c]; if (k === '.') continue;
-        var fill = k === 'G' ? '#4fd98e' : k === 'S' ? '#2fae6a' : k === 'E' ? '#ffffff' : tint;
+        var fill = k === 'H' ? p[2] : k === 'K' ? p[1] : k === 'E' ? '#1c1c1c' : k === 'C' ? p[4] : p[3];
         out += '<rect x="' + c + '" y="' + r + '" width="1.04" height="1.04" fill="' + fill + '"/>';
       }
     });
-    return '<svg viewBox="-1.5 -1 12 12" aria-hidden="true" focusable="false" shape-rendering="crispEdges">' + out + '</svg>';
+    return '<svg viewBox="-1.5 -.5 13 13" aria-hidden="true" focusable="false" shape-rendering="crispEdges">' + out + '</svg>';
   }
 
   // where it shows: the sidebar (above its footer) and the phone menu (above its footer)
@@ -46,11 +58,11 @@
 
   function render(n) {
     var faces = '', shown = Math.min(n, 3);
-    for (var i = 0; i < shown; i++) faces += '<span class="viewers-face">' + face(TINTS[i % TINTS.length]) + '</span>';
+    for (var i = 0; i < shown; i++) faces += '<span class="viewers-face">' + face(i) + '</span>';
     if (n > 3) faces += '<span class="viewers-face viewers-more">+' + (n - 3) + '</span>';
     var text = '<b>' + n + '</b> ' + (n === 1 ? 'person' : 'people') + ' viewing now';
     var miniFaces = '';
-    for (var j = 0; j < Math.min(n, 2); j++) miniFaces += '<span class="viewers-face">' + face(TINTS[j % TINTS.length]) + '</span>';
+    for (var j = 0; j < Math.min(n, 2); j++) miniFaces += '<span class="viewers-face">' + face(j) + '</span>';
     var miniText = '<b>' + n + '</b><span class="viewers-word"> viewing</span><span class="sr-only"> ' + (n === 1 ? 'person' : 'people') + ' viewing now</span>';
     spots.forEach(function (box) {
       var m = box.classList.contains('viewers-mini');
