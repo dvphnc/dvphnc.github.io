@@ -1028,13 +1028,13 @@ html.dark .syd-shadow { fill: #000; }
 @media (prefers-reduced-motion: reduce) { .chat-dots i, .chat-panel, .chat-hint, .syd .syd-c, .syd .syd-body, .syd .syd-shadow { animation: none !important; } .syd.is-wait .syd-c, .syd.is-wait .syd-shadow { opacity: 1; } }
 @media print { .chat { display: none; } }
 
-/* Syd's colours (Daphne, 16 Dec 2026): a flat pixel critter, one solid blue with dark square eyes. Light mode is
-   royal blue with navy eyes; dark mode is a bright sky blue whose eyes are the page's own navy. */
+/* Syd's colours (Daphne, 17 Dec 2026): the same duotone blues as the viewer avatars (viewers.js DUO), in both
+   themes: a sky-blue body, royal-blue arms, legs and stem, deep-navy eyes and a lighter blue sprout. */
 .syd-c { transition: fill .5s ease; }
-.syd-B, .syd-A, .syd-K, .syd-J { fill: #003087; } /* light mode: the page's navy ink, with white eyes */
-.syd-px { fill: #ffffff; transition: fill .5s ease; }
-html.dark .syd-B, html.dark .syd-A, html.dark .syd-K, html.dark .syd-J { fill: #5aa8ff; }
-html.dark .syd-px { fill: #001a5e; }
+.syd-B { fill: #80c0ff; }
+.syd-A, .syd-K, .syd-J, .syd-S { fill: #2255dd; }
+.syd-G { fill: #4d9fff; }
+.syd-px { fill: #001a5e; transition: fill .5s ease; }
 /* Peekaboo (chat.js peek): a big tilted Syd with a white sticker outline slides in from a screen edge, mostly
    hidden, says hi, then slides away */
 .syd-peek { position: fixed; z-index: 2; width: 92px; height: 106px; pointer-events: none; visibility: hidden;
