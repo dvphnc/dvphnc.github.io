@@ -33,6 +33,15 @@
     host.insertBefore(box, foot || null);
     spots.push(box);
   });
+  // pages without a phone menu: a small version in the top bar, beside the theme switch
+  var tbr = !document.querySelector('.overlay') && document.querySelector('.topbar .topbar-right');
+  if (tbr) {
+    var mini = document.createElement('div');
+    mini.className = 'viewers viewers-mini'; mini.hidden = true;
+    mini.innerHTML = '<div class="viewers-faces" aria-hidden="true"></div><p class="viewers-text" aria-live="polite"></p>';
+    tbr.insertBefore(mini, tbr.firstChild);
+    spots.push(mini);
+  }
   if (!spots.length) return;
 
   function render(n) {
@@ -40,7 +49,15 @@
     for (var i = 0; i < shown; i++) faces += '<span class="viewers-face">' + face(TINTS[i % TINTS.length]) + '</span>';
     if (n > 3) faces += '<span class="viewers-face viewers-more">+' + (n - 3) + '</span>';
     var text = '<b>' + n + '</b> ' + (n === 1 ? 'person' : 'people') + ' viewing now';
-    spots.forEach(function (box) { box.querySelector('.viewers-faces').innerHTML = faces; box.querySelector('.viewers-text').innerHTML = text; box.hidden = n < 1; });
+    var miniFaces = '';
+    for (var j = 0; j < Math.min(n, 2); j++) miniFaces += '<span class="viewers-face">' + face(TINTS[j % TINTS.length]) + '</span>';
+    var miniText = '<b>' + n + '</b><span class="viewers-word"> viewing</span><span class="sr-only"> ' + (n === 1 ? 'person' : 'people') + ' viewing now</span>';
+    spots.forEach(function (box) {
+      var m = box.classList.contains('viewers-mini');
+      box.querySelector('.viewers-faces').innerHTML = m ? miniFaces : faces;
+      box.querySelector('.viewers-text').innerHTML = m ? miniText : text;
+      box.hidden = n < 1;
+    });
   }
   window.dvphncViewers = { render: render };
 
