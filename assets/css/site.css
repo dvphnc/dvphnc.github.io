@@ -993,8 +993,8 @@ html.dark .syd-shadow { fill: #000; }
 /* phones: a smaller round button, the panel as a bottom sheet; 16px input so iOS doesn't zoom */
 @media (max-width: 640px) {
   .chat { right: 14px; bottom: 14px; }
-  .chat-fab { width: 46px; height: 54px; transition: transform .35s var(--ease), opacity .25s; }
-  .chat.is-tucked .chat-fab { transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none; }
+  .chat-fab { width: 46px; height: 54px; transition: transform .17s linear, opacity .25s; }
+  .chat.is-tucked .chat-fab { transform: translate(var(--sx, 0px), calc(100% + 24px)); opacity: 0; pointer-events: none; transition: transform .35s var(--ease), opacity .25s; }
   body { padding-bottom: 64px; } /* room so the last links can scroll clear of Syd */
   .chat-hint { font-size: 12px; max-width: 13rem; }
   .chat.is-open { left: 0; right: 0; bottom: 0; }

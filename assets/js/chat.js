@@ -352,7 +352,7 @@
     setTimeout(roam, 9000);
   }
 
-  // 2. Walking (wide screens only): Syd walks along the bottom of the window one block-step at a time, with a
+  // 2. Walking (every screen size; climbing, the globe and tag stay desktop only): Syd walks along the bottom of the window one block-step at a time, with a
   // little hop per step and its eyes facing the way it's going, pauses, and wanders again; every few trips it
   // goes home to the corner. It stops while hovered, while the chat is open and when the tab is hidden.
   // 3. Climbing (Daphne, 15 Dec 2026): sometimes Syd walks to the side of a card, drops in a Tetris ladder block by
@@ -534,11 +534,13 @@
   }
   function roam() {
     clearTimeout(roamT);
-    if (!wide.matches || still.matches) { setX(0); roamT = setTimeout(roam, 8000); return; }
+    if (still.matches) { setX(0); roamT = setTimeout(roam, 8000); return; }
     if (mode !== 'idle' || walking || hovering || root.classList.contains('is-open') || document.hidden) { roamT = setTimeout(roam, 3000); return; }
-    var gq = globeReady(); if (gq) return balance(gq);
     trips++;
-    if (trips % 4 !== 0 && Math.random() < 0.55) { var p = perch(); if (p) return climb(p); }
+    if (wide.matches) {
+      var gq = globeReady(); if (gq) { trips--; return balance(gq); }
+      if (trips % 4 !== 0 && Math.random() < 0.55) { var p = perch(); if (p) return climb(p); }
+    }
     var lo = minX(), target = (trips % 4 === 0) ? 0 : Math.round(lo * (0.15 + Math.random() * 0.85) / 18) * 18;
     if (Math.abs(target - sx) < 90) target = sx < lo / 2 ? 0 : Math.round(lo * 0.6 / 18) * 18;
     target = avoidGlobe(target);
@@ -570,6 +572,9 @@
   fab.addEventListener('click', function () { // the chat opens from the corner
     stopWalk(); clearTimeout(climbT); clearLadder(); fab.classList.remove('is-climb', 'is-balance', 'is-wobble', 'is-ride'); setX(0); setY(0); mode = 'idle'; hint.classList.remove('is-say');
   }, true);
-  window.addEventListener('resize', function () { if (sx < minX()) setX(minX()); if (!wide.matches) { setX(0); setY(0); } });
+  window.addEventListener('resize', function () {
+    if (!wide.matches && mode !== 'idle' && mode !== 'walk') { stopWalk(); clearTimeout(climbT); clearLadder(); fab.classList.remove('is-climb', 'is-balance', 'is-wobble', 'is-ride'); setY(0); mode = 'idle'; next(); }
+    if (sx < minX()) setX(minX());
+  });
   // start talking and walking once Syd is built
   var builtCheck = setInterval(function () { if (fabSyd.classList.contains('is-built')) { clearInterval(builtCheck); hello(); } }, 300);})();
