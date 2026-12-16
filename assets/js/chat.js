@@ -542,6 +542,7 @@
     if (!wide.matches) return phoneWalk();
     if (wide.matches) {
       var gq = globeReady(); if (gq) { trips--; return balance(gq); }
+      if (trips % 4 !== 0 && Math.random() < 0.2 && visitMenu()) return;
       if (trips % 4 !== 0 && Math.random() < 0.55) { var p = perch(); if (p) return climb(p); }
     }
     var lo = minX(), target = (trips % 4 === 0) ? 0 : Math.round(lo * (0.15 + Math.random() * 0.85) / 18) * 18;
@@ -598,7 +599,7 @@
     if (wide.matches || still.matches) return;
     clearTimeout(settleT);
     settleT = setTimeout(function () {
-      if (sx === 0 || mode === 'peek' || root.classList.contains('is-open')) return;
+      if (sx === 0 || mode === 'peek' || mode === 'menu' || root.classList.contains('is-open')) return;
       if (walking ? !clearWay(sx, walkTarget) : coversText(sx)) { mode = 'walk'; walkTo(0, function () { mode = 'idle'; next(); }, true); }
     }, 250);
   }, { passive: true });
@@ -635,10 +636,77 @@
   }
   peeker.addEventListener('click', function () { if (peeker.classList.contains('is-in')) fab.click(); });
 
+  // The menu (Daphne, 17 Dec 2026). Desktop: now and then Syd walks over to the sidebar, hops up next to one of
+  // its links, points it out ("Jump to projects?") and hops back down. Phones and narrow screens: when the menu
+  // opens, Syd hops in and stands on one of the menu rows asking where to; when the menu closes it hops home.
+  var menuT = [], menuLink = null, ov = document.getElementById('overlay');
+  function menuLater(fn, ms) { menuT.push(setTimeout(fn, ms)); }
+  function linkName(a) { // the link's words, without its number, arrows or icons
+    var c = a.cloneNode(true); c.querySelectorAll('.num, .arr, svg').forEach(function (x) { x.remove(); });
+    return c.textContent.replace(/[↗→←]/g, '').trim();
+  }
+  function endMenu() {
+    menuT.forEach(clearTimeout); menuT = [];
+    if (menuLink) menuLink.classList.remove('syd-here'); menuLink = null;
+    root.classList.remove('is-menu');
+  }
+  function feetOn(el) { return el.getBoundingClientRect().bottom - root.getBoundingClientRect().bottom; }
+  function visitMenu() {
+    var side = document.querySelector('.sidebar');
+    if (!side || !side.offsetWidth) return false;
+    var links = [].slice.call(side.querySelectorAll('.side-nav a, .side-links a, .side-back')).filter(function (a) { return a.offsetHeight && linkName(a); });
+    if (!links.length) return false;
+    var a = pick(links), lo = minX();
+    mode = 'menu';
+    walkTo(lo, function () {
+      if (mode !== 'menu') return;
+      var rg = document.createRange(); rg.selectNodeContents(a);
+      var textRight = rg.getBoundingClientRect().right, sr = side.getBoundingClientRect(), w = fab.offsetWidth;
+      var left = Math.min(Math.max(textRight + 8, sr.right - w - 12), sr.right - 6); // beside the link's text, inside the sidebar where it fits
+      fab.classList.add('is-jump', 'face-left'); setX(Math.round(left - home())); setY(Math.round(feetOn(a) + 4));
+      menuLink = a;
+      menuLater(function () {
+        fab.classList.remove('is-jump'); a.classList.add('syd-here');
+        var name = linkName(a), nav = !!a.closest('.side-nav');
+        if (a.classList.contains('side-back')) sayHint(pick(['Back to the <b>portfolio</b>?', 'The <b>homepage</b> is this way!']), 'happy');
+        else sayHint(nav ? pick(['Jump to <b>' + name + '</b>?', 'Psst, <b>' + name + '</b> is a good one!', 'Wanna see <b>' + name + '</b>?']) :
+          pick(['Her <b>' + name + '</b> is right here!', 'Say hi on <b>' + name + '</b>!']), 'happy');
+      }, 480);
+      menuLater(function () {
+        a.classList.remove('syd-here'); menuLink = null;
+        fab.classList.add('is-jump'); fab.classList.remove('face-left'); setX(lo); setY(0);
+      }, 6000);
+      menuLater(function () { fab.classList.remove('is-jump'); mode = 'walk'; walkTo(0, function () { mode = 'idle'; next(); }); }, 6500);
+    });
+    return true;
+  }
+  function menuIn() {
+    clearTimeout(roamT); stopWalk(); endPeek(); endMenu(); clearTimeout(climbT); clearLadder();
+    fab.classList.remove('is-climb', 'is-balance', 'is-wobble', 'is-ride');
+    mode = 'menu'; root.classList.add('is-menu'); root.classList.remove('is-tucked');
+    var rows = [].slice.call(ov.querySelectorAll('.side-nav a')).filter(function (a) { return a.offsetHeight; });
+    if (!rows.length) return;
+    var a = rows[Math.min(rows.length - 1, 1 + Math.floor(Math.random() * (rows.length - 1)))];
+    menuLater(function () { // once the menu has faded in
+      fab.classList.add('is-jump', 'face-left'); setX(0); setY(Math.round(feetOn(a) + 1));
+      menuLink = a;
+      menuLater(function () {
+        fab.classList.remove('is-jump'); a.classList.add('syd-here');
+        sayHint(pick(['Where to?', 'Pick one, I’ll wait here!', 'Try <b>' + linkName(a) + '</b>!']), 'happy');
+      }, 480);
+    }, 220);
+  }
+  function menuOut() {
+    if (mode !== 'menu') return;
+    endMenu(); fab.classList.add('is-jump'); fab.classList.remove('face-left'); setX(0); setY(0); mode = 'idle';
+    setTimeout(function () { fab.classList.remove('is-jump'); }, 480); next();
+  }
+  if (ov) new MutationObserver(function () { if (ov.classList.contains('open')) menuIn(); else menuOut(); }).observe(ov, { attributes: true, attributeFilter: ['class'] });
+
   // tag: run from a cursor that gets close while Syd is out walking
   document.addEventListener('mousemove', function (e) {
     if (!wide.matches || still.matches || root.classList.contains('is-open') || dodges <= 0) return;
-    if (mode === 'dodge' || mode === 'climb' || mode === 'top' || mode === 'globe' || mode === 'peek') return;
+    if (mode === 'dodge' || mode === 'climb' || mode === 'top' || mode === 'globe' || mode === 'peek' || mode === 'menu') return;
     if (!walking && sx > -30) return; // home corner: stay put so the chat is easy to open
     var r = fab.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     if (Math.hypot(e.clientX - cx, e.clientY - cy) > 115) return;
@@ -657,10 +725,10 @@
   fab.addEventListener('mouseenter', function () { hovering = true; hold('happy'); });
   fab.addEventListener('mouseleave', function () { hovering = false; hold(null); });
   fab.addEventListener('click', function () { // the chat opens from the corner
-    stopWalk(); clearTimeout(climbT); clearLadder(); endPeek(); fab.classList.remove('is-climb', 'is-balance', 'is-wobble', 'is-ride'); setX(0); setY(0); mode = 'idle'; hint.classList.remove('is-say');
+    stopWalk(); clearTimeout(climbT); clearLadder(); endPeek(); endMenu(); fab.classList.remove('is-climb', 'is-balance', 'is-wobble', 'is-ride', 'is-jump', 'face-left'); setX(0); setY(0); mode = 'idle'; hint.classList.remove('is-say');
   }, true);
   window.addEventListener('resize', function () {
-    if (!wide.matches && mode !== 'idle' && mode !== 'walk' && mode !== 'peek') { stopWalk(); clearTimeout(climbT); clearLadder(); fab.classList.remove('is-climb', 'is-balance', 'is-wobble', 'is-ride'); setY(0); mode = 'idle'; next(); }
+    if (!wide.matches && mode !== 'idle' && mode !== 'walk' && mode !== 'peek' && !(mode === 'menu' && ov && ov.classList.contains('open'))) { endMenu(); stopWalk(); clearTimeout(climbT); clearLadder(); fab.classList.remove('is-climb', 'is-balance', 'is-wobble', 'is-ride'); setY(0); mode = 'idle'; next(); }
     if (sx < minX()) setX(minX());
   });
   // start talking and walking once Syd is built

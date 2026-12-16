@@ -1035,6 +1035,11 @@ html.dark .syd-px { fill: #001a5e; }
 .syd-peek.is-say .peek-say { opacity: 1; transform: none; }
 @media (max-width: 640px) { .syd-peek { width: 96px; height: 110px; } }
 @media (prefers-reduced-motion: reduce) { .syd-peek { display: none; } }
+/* Syd in the menu (chat.js visitMenu / menuIn): above the phone menu while it's open, and the link it points at
+   lights up like the active one */
+.chat.is-menu { z-index: 61; }
+.side-nav a.syd-here, .side-links a.syd-here { color: var(--ink); }
+.side-nav a.syd-here::before { opacity: 1; width: 12px; }
 /* walking: the two leg pairs take turns lifting on each step */
 .syd-K, .syd-J { transform-box: fill-box; }
 .chat-fab.is-step:not(.leg-b) .syd.is-built .syd-K, .chat-fab.is-step.leg-b .syd.is-built .syd-J { animation: syd-leg .17s ease-out; }
