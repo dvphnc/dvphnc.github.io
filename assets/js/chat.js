@@ -374,15 +374,16 @@
   function setX(x) { sx = x; fab.style.setProperty('--sx', x + 'px'); }
   function setY(y) { sy = y; fab.style.setProperty('--sy', y + 'px'); }
   function hop() { fab.classList.remove('is-step'); fab.classList.toggle('leg-b'); void fab.offsetWidth; fab.classList.add('is-step'); }
-  function stopWalk() { clearInterval(walkT); walkT = null; walking = false; fab.classList.remove('face-left', 'face-right', 'is-run'); }
+  function stopWalk() { clearInterval(walkT); walkT = null; walking = false; fab.classList.remove('face-left', 'face-right', 'is-run', 'is-walking'); }
   var walkTarget = 0;
   function walkTo(target, done, fast) {
     stopWalk(); walking = true; walkTarget = target;
     fab.classList.toggle('face-left', target < sx); fab.classList.toggle('face-right', target > sx); fab.classList.toggle('is-run', !!fast);
     walkT = setInterval(function () {
-      if (!fast && (hovering || root.classList.contains('is-open') || document.hidden)) { return; }
+      if (!fast && (hovering || root.classList.contains('is-open') || document.hidden)) { fab.classList.remove('is-walking'); return; }
       var d = target - sx;
       if (Math.abs(d) <= 1) { stopWalk(); if (done) done(); return; }
+      fab.classList.add('is-walking'); // the legs march the whole way (site.css syd-toe)
       setX(sx + Math.max(-18, Math.min(18, d))); hop();
     }, fast ? 75 : 170);
   }

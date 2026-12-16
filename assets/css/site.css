@@ -1041,10 +1041,19 @@ html.dark .syd-px { fill: #001a5e; }
 .side-nav a.syd-here, .side-links a.syd-here { color: var(--ink); }
 .side-nav a.syd-here::before { opacity: 1; width: 12px; }
 /* walking: the two leg pairs take turns lifting on each step */
-.syd-K, .syd-J { transform-box: fill-box; }
-.chat-fab.is-step:not(.leg-b) .syd.is-built .syd-K, .chat-fab.is-step.leg-b .syd.is-built .syd-J { animation: syd-leg .17s ease-out; }
-.chat-fab.is-run.is-step:not(.leg-b) .syd.is-built .syd-K, .chat-fab.is-run.is-step.leg-b .syd.is-built .syd-J { animation-duration: .075s; }
-@keyframes syd-leg { 50% { transform: translateY(-4px); } }
+/* Syd's toes (Daphne, 17 Dec 2026): while walking or climbing the two leg pairs march, each lifting a whole
+   block and swinging forward in crisp pixel steps; standing still, the front feet tap now and then. */
+.syd-K, .syd-J { transform-box: view-box; }
+.syd.is-built .syd-K { animation: syd-tap 5s steps(1) infinite; }
+@keyframes syd-tap { 0%, 78%, 82%, 86%, 100% { transform: none; } 80%, 84% { transform: translateY(-7px); } }
+.chat-fab.is-walking .syd.is-built .syd-K, .chat-fab.is-walking .syd.is-built .syd-J,
+.chat-fab.is-climb .syd.is-built .syd-K, .chat-fab.is-climb .syd.is-built .syd-J { animation: syd-toe .34s steps(1) infinite; }
+.chat-fab.is-walking .syd.is-built .syd-J, .chat-fab.is-climb .syd.is-built .syd-J { animation-delay: -.17s; }
+.chat-fab.is-walking.face-left .syd.is-built .syd-K, .chat-fab.is-walking.face-left .syd.is-built .syd-J { animation-name: syd-toe-l; }
+.chat-fab.is-walking.is-run .syd.is-built .syd-K, .chat-fab.is-walking.is-run .syd.is-built .syd-J { animation-duration: .16s; }
+.chat-fab.is-walking.is-run .syd.is-built .syd-J { animation-delay: -.08s; }
+@keyframes syd-toe { 0%, 100% { transform: none; } 50% { transform: translate(3px, -9px); } }
+@keyframes syd-toe-l { 0%, 100% { transform: none; } 50% { transform: translate(-3px, -9px); } }
 /* Syd's faces (chat.js FACES): one .syd-f group is on at a time */
 .syd-f { display: none; } .syd-f.is-on { display: inline; }
 .syd-face { transform-box: view-box; transition: transform .2s ease; }
