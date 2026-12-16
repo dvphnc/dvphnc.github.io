@@ -317,7 +317,7 @@
   // 1. Speech: Syd greets once it's built, then says one line about each section as it scrolls into view.
   var hint = root.querySelector('.chat-hint'), sayT = null, saidHello = false;
   function sayHint(html, f) {
-    if (root.classList.contains('is-open')) return;
+    if (root.classList.contains('is-open') || mode === 'peek') return;
     mood(f || pickFace(), 2600);
     hint.innerHTML = html;
     var r = fab.getBoundingClientRect();
@@ -538,6 +538,7 @@
     if (still.matches) { setX(0); roamT = setTimeout(roam, 8000); return; }
     if (mode !== 'idle' || walking || hovering || root.classList.contains('is-open') || document.hidden) { roamT = setTimeout(roam, 3000); return; }
     trips++;
+    if (sx === 0 && trips > 1 && Math.random() < 0.25) return peek();
     if (!wide.matches) return phoneWalk();
     if (wide.matches) {
       var gq = globeReady(); if (gq) { trips--; return balance(gq); }
@@ -597,15 +598,47 @@
     if (wide.matches || still.matches) return;
     clearTimeout(settleT);
     settleT = setTimeout(function () {
-      if (sx === 0 || root.classList.contains('is-open')) return;
+      if (sx === 0 || mode === 'peek' || root.classList.contains('is-open')) return;
       if (walking ? !clearWay(sx, walkTarget) : coversText(sx)) { mode = 'walk'; walkTo(0, function () { mode = 'idle'; next(); }, true); }
     }, 250);
   }, { passive: true });
 
+  // Peekaboo (Daphne, 17 Dec 2026): now and then Syd hops off the edge of the screen, then a big tilted Syd with a
+  // white sticker outline peeks in from the left or right edge, looks around, says hi and slides away; Syd walks
+  // back to its corner. Tapping the peeking Syd opens the chat.
+  var peeker = document.createElement('div');
+  peeker.className = 'syd-peek'; peeker.setAttribute('aria-hidden', 'true');
+  peeker.innerHTML = '<span class="peek-say"></span><div class="peek-body">' + syd('sydp') + '</div>';
+  root.appendChild(peeker);
+  var peekSvg = peeker.querySelector('.syd'), peekSay = peeker.querySelector('.peek-say'), peekT = [];
+  peekSvg.classList.add('is-built');
+  function peekLater(fn, ms) { peekT.push(setTimeout(fn, ms)); }
+  function endPeek() {
+    peekT.forEach(clearTimeout); peekT = [];
+    peeker.classList.remove('is-in', 'is-say');
+  }
+  function peek() {
+    mode = 'peek';
+    var side = Math.random() < .5 ? 'right' : 'left';
+    walkTo(fab.offsetWidth + 30, function () { // off the right edge
+      peeker.className = 'syd-peek is-' + side;
+      peeker.style.top = Math.round(window.innerHeight * (.22 + Math.random() * .36)) + 'px';
+      showFace(peekSvg, 'smile'); peekSay.innerHTML = pick(['peekaboo!', 'psst… <b>tap me</b>!', 'hi there!', 'whatcha looking at?']);
+      void peeker.offsetWidth;
+      peekLater(function () { peeker.classList.add('is-in'); showFace(peekSvg, 'wow'); }, 600);
+      peekLater(function () { showFace(peekSvg, pick(['happy', 'wink'])); peeker.classList.add('is-say'); }, 1500);
+      peekLater(function () { showFace(peekSvg, 'blink'); }, 3400);
+      peekLater(function () { showFace(peekSvg, 'smile'); }, 3550);
+      peekLater(function () { peeker.classList.remove('is-in', 'is-say'); }, 5200);
+      peekLater(function () { walkTo(0, function () { mode = 'idle'; next(); }); }, 6000);
+    });
+  }
+  peeker.addEventListener('click', function () { if (peeker.classList.contains('is-in')) fab.click(); });
+
   // tag: run from a cursor that gets close while Syd is out walking
   document.addEventListener('mousemove', function (e) {
     if (!wide.matches || still.matches || root.classList.contains('is-open') || dodges <= 0) return;
-    if (mode === 'dodge' || mode === 'climb' || mode === 'top' || mode === 'globe') return;
+    if (mode === 'dodge' || mode === 'climb' || mode === 'top' || mode === 'globe' || mode === 'peek') return;
     if (!walking && sx > -30) return; // home corner: stay put so the chat is easy to open
     var r = fab.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     if (Math.hypot(e.clientX - cx, e.clientY - cy) > 115) return;
@@ -624,10 +657,10 @@
   fab.addEventListener('mouseenter', function () { hovering = true; hold('happy'); });
   fab.addEventListener('mouseleave', function () { hovering = false; hold(null); });
   fab.addEventListener('click', function () { // the chat opens from the corner
-    stopWalk(); clearTimeout(climbT); clearLadder(); fab.classList.remove('is-climb', 'is-balance', 'is-wobble', 'is-ride'); setX(0); setY(0); mode = 'idle'; hint.classList.remove('is-say');
+    stopWalk(); clearTimeout(climbT); clearLadder(); endPeek(); fab.classList.remove('is-climb', 'is-balance', 'is-wobble', 'is-ride'); setX(0); setY(0); mode = 'idle'; hint.classList.remove('is-say');
   }, true);
   window.addEventListener('resize', function () {
-    if (!wide.matches && mode !== 'idle' && mode !== 'walk') { stopWalk(); clearTimeout(climbT); clearLadder(); fab.classList.remove('is-climb', 'is-balance', 'is-wobble', 'is-ride'); setY(0); mode = 'idle'; next(); }
+    if (!wide.matches && mode !== 'idle' && mode !== 'walk' && mode !== 'peek') { stopWalk(); clearTimeout(climbT); clearLadder(); fab.classList.remove('is-climb', 'is-balance', 'is-wobble', 'is-ride'); setY(0); mode = 'idle'; next(); }
     if (sx < minX()) setX(minX());
   });
   // start talking and walking once Syd is built
