@@ -898,7 +898,8 @@ html.dark .lightbox { background: rgb(0 0 0 / .45); }
 .chat-fab { position: relative; display: block; width: 60px; height: 70px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .syd { display: block; width: 100%; height: 100%; overflow: visible; }
 /* Tetris Syd: every block is a .syd-c rect (--r row, --rb rows from the bottom, --c column) */
-.syd-c { transform-box: fill-box; transform-origin: 50% 50%; stroke: rgba(255,255,255,.38); stroke-width: .7; }
+.syd-c { transform-box: fill-box; transform-origin: 50% 50%; shape-rendering: crispEdges; }
+.syd-px { shape-rendering: crispEdges; }
 .syd.is-wait .syd-c, .syd.is-wait .syd-shadow { opacity: 0; }
 /* assembly: rows land bottom first, left to right, each with the boot screen's white flash */
 .syd.is-build .syd-c { animation: syd-drop .42s cubic-bezier(.25,1.1,.5,1) both, syd-flash .5s ease-out both;
@@ -1004,20 +1005,18 @@ html.dark .syd-shadow { fill: #000; }
 @media (prefers-reduced-motion: reduce) { .chat-dots i, .chat-panel, .chat-hint, .syd .syd-c, .syd .syd-body, .syd .syd-shadow { animation: none !important; } .syd.is-wait .syd-c, .syd.is-wait .syd-shadow { opacity: 1; } }
 @media print { .chat { display: none; } }
 
-/* Syd's colours (Daphne, 15 Dec 2026, from her robot reference): white shell, royal-blue visor and ear cups,
-   a glowing face. Light mode is the bright white robot; dark mode is a moonlit blue one with a deep visor and a
-   cyan face. Fills swap with the theme. */
-.syd-c { transition: fill .5s ease, stroke .5s ease; }
-.syd-H { fill: #ffffff; } .syd-L { fill: #e8eefc; } .syd-B { fill: #b9c8f0; }
-.syd-c.syd-H, .syd-c.syd-L, .syd-c.syd-B { stroke: rgba(36, 87, 230, .3); }
-.syd-c.syd-D { fill: #2457e6; stroke: rgba(8, 34, 140, .14); }
-.syd-R { fill: #2a55e0; }
-.syd-px { fill: #f4fdff; transition: fill .5s ease; }
-html.dark .syd-H { fill: #e3ecff; } html.dark .syd-L { fill: #b8ccf7; } html.dark .syd-B { fill: #86a3e8; }
-html.dark .syd-c.syd-H, html.dark .syd-c.syd-L, html.dark .syd-c.syd-B { stroke: rgba(255, 255, 255, .3); }
-html.dark .syd-c.syd-D { fill: #08227a; stroke: rgba(128, 192, 255, .25); }
-html.dark .syd-R { fill: #4d9fff; }
-html.dark .syd-px { fill: #7fe7ff; }
+/* Syd's colours (Daphne, 16 Dec 2026): a flat pixel critter, one solid blue with dark square eyes. Light mode is
+   royal blue with navy eyes; dark mode is a bright sky blue whose eyes are the page's own navy. */
+.syd-c { transition: fill .5s ease; }
+.syd-B, .syd-A, .syd-K, .syd-J { fill: #2f6fee; }
+.syd-px { fill: #001a5e; transition: fill .5s ease; }
+html.dark .syd-B, html.dark .syd-A, html.dark .syd-K, html.dark .syd-J { fill: #5aa8ff; }
+html.dark .syd-px { fill: #001a5e; }
+/* walking: the two leg pairs take turns lifting on each step */
+.syd-K, .syd-J { transform-box: fill-box; }
+.chat-fab.is-step:not(.leg-b) .syd.is-built .syd-K, .chat-fab.is-step.leg-b .syd.is-built .syd-J { animation: syd-leg .17s ease-out; }
+.chat-fab.is-run.is-step:not(.leg-b) .syd.is-built .syd-K, .chat-fab.is-run.is-step.leg-b .syd.is-built .syd-J { animation-duration: .075s; }
+@keyframes syd-leg { 50% { transform: translateY(-4px); } }
 /* Syd's faces (chat.js FACES): one .syd-f group is on at a time */
 .syd-f { display: none; } .syd-f.is-on { display: inline; }
 .syd-face { transform-box: view-box; transition: transform .2s ease; }
@@ -1027,8 +1026,6 @@ html.dark .syd-px { fill: #7fe7ff; }
 .chat-fab.face-left .syd-face { transform: translateX(-3px); }
 .chat-fab.face-right .syd-face { transform: translateX(3px); }
 .chat-fab.is-climb .syd-face, .chat-ava .syd.is-thinking .syd-face { transform: translateY(-2px); }
-/* light mode: a thin navy outline and soft shadow so white Syd stands out on pale cards and the globe */
-html:not(.dark) .syd { filter: drop-shadow(0 0 .6px rgba(0, 48, 135, .9)) drop-shadow(0 0 .6px rgba(0, 48, 135, .6)) drop-shadow(0 3px 5px rgba(0, 48, 135, .16)); }
 /* Syd on the skills globe (chat.js balance): a springy hop up and down, rocking while it balances, riding the
    scroll without lag, and a wild wobble when the globe is dragged fast */
 .chat-fab.is-jump { transition: transform .46s cubic-bezier(.3, 1.5, .5, 1); }

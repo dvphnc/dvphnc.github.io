@@ -107,59 +107,59 @@
     return best || FALLBACK;
   }
 
-  // ── Syd, the mascot (Daphne, 15 Dec 2026): a seed with a sprout, built from Tetris blocks in the boot screen's
-  // blues (#4d9fff, #80c0ff, #2255dd) with its glow and white landing flash. Each letter of the map is one block:
-  // G leaf, S stem, H shell highlight, L shell, B shell shade, D visor, E eye. On first show the blocks drop in row
-  // by row from the bottom up, like pieces stacking; then Syd floats, blinks and sways its sprout. ──
+  // ── Syd, the mascot: a seed with a sprout, drawn as a flat pixel critter. On first show the blocks drop in row
+  // by row from the bottom up like Tetris pieces stacking, with the boot screen's white landing flash; then Syd
+  // floats, blinks and sways its sprout. ──
+  // Flat pixel critter (Daphne, 16 Dec 2026): one solid colour, square eyes, arm nubs and four little legs, in a
+  // seed shape with a sprout. B body, A arm, K/J the two leg pairs (they take turns while walking), G leaf, S stem.
   var SYD_MAP = [
-    '....GG...GG....',
-    '.....GGSGG.....',
-    '.......S.......',
-    '......HLL......',
-    '.....HLLLB.....',
-    '...HHLLLLLBB...',
-    '..HLDDDDDDDLB..',
-    '.HLDDDDDDDDDLB.',
-    'RHDDDDDDDDDDDBR',
-    'RLDDDDDDDDDDDBR',
-    'RLDDDDDDDDDDDBR',
-    'RLDDDDDDDDDDDBR',
-    '.LLDDDDDDDDDLB.',
-    '..LLLLLLLLLLB..',
-    '....BBBBBBB....'
-  ];  // colours follow Daphne's robot reference (white shell, royal-blue visor and ear cups R, glowing face); the real
-  // fills live in site.css so they swap with light and dark mode. These are only a no-CSS fallback.
-  var SYD_FILL = { G: '#4fd98e', S: '#2fae6a', H: '#ffffff', L: '#eef2fc', B: '#c3d0f2', D: '#2457e6', R: '#2a55e0' };
-  // Syd's faces: drawn in small glowing pixels on the big visor (16 x 8). One is shown at a time.
+    '....GG.GG....',
+    '.....GSG.....',
+    '......S......',
+    '......B......',
+    '.....BBB.....',
+    '....BBBBB....',
+    '...BBBBBBB...',
+    '..BBBBBBBBB..',
+    '.BBBBBBBBBBB.',
+    '.BBBBBBBBBBB.',
+    'ABBBBBBBBBBBA',
+    '.BBBBBBBBBBB.',
+    '.BBBBBBBBBBB.',
+    '..K.J...K.J..',
+    '..K.J...K.J..'
+  ];  // the real fills live in site.css so they swap with light and dark mode; these are only a no-CSS fallback
+  var SYD_FILL = { G: '#4fd98e', S: '#2fae6a', B: '#4d9fff', A: '#4d9fff', K: '#4d9fff', J: '#4d9fff' };
+  // Syd's faces, in half-block pixels over body rows 7 to 10 (18 x 8). "smile" is the plain pair of square eyes.
   var FACES = {
-    smile: ['', '...##......##...', '...##......##...', '...##......##...', '', '.....#....#.....', '......####......', ''],
-    blink: ['', '', '', '..####....####..', '', '.....#....#.....', '......####......', ''],
-    wink:  ['..#.........##..', '...#.......####.', '....#......####.', '...#.........##.', '..#.............', '.....#....#.....', '......####......', ''],
-    happy: ['', '...##......##...', '..#..#....#..#..', '.#....#..#....#.', '', '....#......#....', '.....######.....', ''],
-    wow:   ['...##......##...', '..#..#....#..#..', '..#..#....#..#..', '...##......##...', '', '.......##.......', '......#..#......', '.......##.......'],
-    love:  ['.##.##....##.##.', '.#####....#####.', '..###......###..', '...#........#...', '', '.....#....#.....', '......####......', ''],
-    think: ['....##......##..', '....##......##..', '', '', '', '', '......#####.....', ''],
-    dizzy: ['..#.#......#.#..', '...#........#...', '..#.#......#.#..', '', '', '......####......', '.....#....#.....', '']
-  };  var SYD_U = 9, SYD_N = SYD_MAP.length;
+    smile: ['', '', '....##......##....', '....##......##....', '....##......##....', '....##......##....', '', ''],
+    blink: ['', '', '', '', '...####....####...', '', '', ''],
+    wink:  ['', '', '....##............', '....##......##....', '....##.....#..#...', '....##............', '', ''],
+    happy: ['', '', '', '....##......##....', '...#..#....#..#...', '', '', ''],
+    wow:   ['', '...###......###...', '...###......###...', '...###......###...', '', '........##........', '........##........', ''],
+    love:  ['', '', '...#.#......#.#...', '...###......###...', '....#........#....', '', '', ''],
+    think: ['', '.....##......##...', '.....##......##...', '', '', '', '.......###........', ''],
+    dizzy: ['', '', '...#.#......#.#...', '....#........#....', '...#.#......#.#...', '', '', '']
+  };  var SYD_U = 9, SYD_N = SYD_MAP.length, FACE_X = 2 * SYD_U, FACE_Y = 7 * SYD_U, HALF = SYD_U / 2;
   function syd(p) {
     var w = SYD_MAP[0].length * SYD_U, h = SYD_N * SYD_U, out = '';
     SYD_MAP.forEach(function (row, r) {
       for (var c = 0; c < row.length; c++) {
         var k = row[c]; if (k === '.') continue;
-        out += '<rect class="syd-c syd-' + k + '" style="--r:' + r + ';--c:' + c + ';--rb:' + (SYD_N - 1 - r) + '" x="' + (c * SYD_U + .5) + '" y="' + (r * SYD_U + .5) +
-          '" width="' + (SYD_U - 1) + '" height="' + (SYD_U - 1) + '" rx="1.8" fill="' + SYD_FILL[k] + '"/>';
+        // blocks overlap a hair so the flat body has no seams
+        out += '<rect class="syd-c syd-' + k + '" style="--r:' + r + ';--c:' + c + ';--rb:' + (SYD_N - 1 - r) + '" x="' + (c * SYD_U) + '" y="' + (r * SYD_U) +
+          '" width="' + (SYD_U + .4) + '" height="' + (SYD_U + .4) + '" fill="' + SYD_FILL[k] + '"/>';
       }
     });
     var face = '';
     Object.keys(FACES).forEach(function (n) {
       var g = '';
-      FACES[n].forEach(function (row, r) { for (var c = 0; c < row.length; c++) if (row[c] === '#') g += '<rect class="syd-px" x="' + (27.8 + c * 5) + '" y="' + (65.8 + r * 5) + '" width="4.4" height="4.4" rx="1.2" fill="#f4fdff"/>'; });
+      FACES[n].forEach(function (row, r) { for (var c = 0; c < row.length; c++) if (row[c] === '#') g += '<rect class="syd-px" x="' + (FACE_X + c * HALF) + '" y="' + (FACE_Y + r * HALF) + '" width="' + (HALF + .3) + '" height="' + (HALF + .3) + '" fill="#001a5e"/>'; });
       face += '<g class="syd-f' + (n === 'smile' ? ' is-on' : '') + '" data-f="' + n + '">' + g + '</g>';
     });
-    return '<svg class="syd" viewBox="-4 -6 ' + (w + 8) + ' ' + (h + 22) + '" aria-hidden="true" focusable="false"><defs>' +
-      '<filter id="' + p + 'gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
-      '</defs><ellipse class="syd-shadow" cx="' + (w / 2) + '" cy="' + (h + 9) + '" rx="' + (w * .32) + '" ry="3.4" fill="#001a5e" opacity=".2"/>' +
-      '<g class="syd-body" filter="url(#' + p + 'gl)">' + out + '<g class="syd-face">' + face + '</g></g></svg>';
+    return '<svg class="syd" data-v="' + p + '" viewBox="-4 -6 ' + (w + 8) + ' ' + (h + 22) + '" aria-hidden="true" focusable="false">' +
+      '<ellipse class="syd-shadow" cx="' + (w / 2) + '" cy="' + (h + 9) + '" rx="' + (w * .32) + '" ry="3.4" fill="#001a5e" opacity=".2"/>' +
+      '<g class="syd-body">' + out + '<g class="syd-face">' + face + '</g></g></svg>';
   }
 
   // ── UI ──
@@ -373,7 +373,7 @@
   function home() { return window.innerWidth - 20 - fab.offsetWidth; } // Syd's screen left at sx = 0
   function setX(x) { sx = x; fab.style.setProperty('--sx', x + 'px'); }
   function setY(y) { sy = y; fab.style.setProperty('--sy', y + 'px'); }
-  function hop() { fab.classList.remove('is-step'); void fab.offsetWidth; fab.classList.add('is-step'); }
+  function hop() { fab.classList.remove('is-step'); fab.classList.toggle('leg-b'); void fab.offsetWidth; fab.classList.add('is-step'); }
   function stopWalk() { clearInterval(walkT); walkT = null; walking = false; fab.classList.remove('face-left', 'face-right', 'is-run'); }
   function walkTo(target, done, fast) {
     stopWalk(); walking = true;
