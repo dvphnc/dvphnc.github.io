@@ -7,11 +7,14 @@
   var cfg = window.DVPHNC_FIREBASE;
   if (!cfg || !cfg.databaseURL) return;
 
-  // the avatars: DiceBear "Pixel Art" people (dicebear.com, artwork CC0 1.0), fetched as small SVGs from its free
-  // HTTP API with fixed seeds, so they're always the same five generic characters (not the real visitors)
+  // the avatars: DiceBear "Pixel Art" people (dicebear.com, artwork CC0 1.0) in its duotone preset, recoloured to the
+  // site's navy and blues; fetched as small SVGs from its free HTTP API with fixed seeds, so they're always the same five
+  // generic characters (not the real visitors)
   var SEEDS = ['dvphnc-1', 'dvphnc-2', 'dvphnc-3', 'dvphnc-4', 'dvphnc-5'];
+  var DUO = '&backgroundColor=003087&skinColor=80c0ff&hairColor=001a5e&clothingColor=2255dd&eyesColor=001a5e' +
+    '&mouthColor=4d9fff&glassesColor=001a5e&hatColor=2255dd&accessoriesColor=80c0ff';
   function face(i) {
-    return '<img src="https://api.dicebear.com/11.x/pixel-art/svg?seed=' + SEEDS[i % SEEDS.length] + '" alt="" width="28" height="28" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>';
+    return '<img src="https://api.dicebear.com/11.x/pixel-art/svg?seed=' + SEEDS[i % SEEDS.length] + DUO + '" alt="" width="28" height="28" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>';
   }
   // where it shows: the sidebar (above its footer) and the phone menu (above its footer)
   var spots = [];
