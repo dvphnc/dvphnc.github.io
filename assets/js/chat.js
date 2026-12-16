@@ -137,6 +137,14 @@
     wink:  ['', '', '....##............', '....##......##....', '....##.....#..#...', '....##............', '', ''],
     happy: ['', '', '', '....##......##....', '...#..#....#..#...', '', '', ''],
     wow:   ['', '...###......###...', '...###......###...', '...###......###...', '', '........##........', '........##........', ''],
+    // more moods (Daphne, 17 Dec 2026)
+    laugh: ['', '', '....##......##....', '...#..#....#..#...', '', '......######......', '.......####.......', ''],
+    cool:  ['', '', '..##############..', '...####....####...', '....##......##....', '', '.........###......', ''],
+    star:  ['', '....#........#....', '...###......###...', '....#........#....', '', '.......####.......', '', ''],
+    sad:   ['', '', '....##......##....', '....##......##....', '', '.......####.......', '......#....#......', ''],
+    angry: ['', '...##........##...', '.....#......#.....', '....##......##....', '....##......##....', '', '.......####.......', ''],
+    sleepy: ['..............###.', '...............#..', '..............###.', '', '...###......###...', '', '........##........', ''],
+    side:  ['', '', '......##......##..', '......##......##..', '......##......##..', '......##......##..', '', ''],
     love:  ['', '', '...#.#......#.#...', '...###......###...', '....#........#....', '', '', ''],
     think: ['', '.....##......##...', '.....##......##...', '', '', '', '.......###........', ''],
     dizzy: ['', '', '...#.#......#.#...', '....#........#....', '...#.#......#.#...', '', '', '']
@@ -202,7 +210,24 @@
       if (Math.random() < 0.15 && fabSyd.getAttribute('data-face') === 'smile') mood('wink', 1200);
       blinkLoop();
     }, 3500 + Math.random() * 3000);
-  })();  // phones: Syd slides out of the way while the page scrolls down (so it never sits on a link you're reaching
+  })();
+  // Syd's emotions (Daphne, 17 Dec 2026): every 8 to 15 seconds, while it's just smiling, Syd shows a different
+  // feeling for a couple of seconds; it gets sleepy when nobody has moved for 40 seconds and wakes up surprised.
+  var MOODS = ['happy', 'laugh', 'wink', 'love', 'cool', 'star', 'side', 'wow', 'sad', 'angry'];
+  (function moodLoop() {
+    setTimeout(function () {
+      if (fabSyd.classList.contains('is-built') && !held && fabSyd.getAttribute('data-face') === 'smile' && !root.classList.contains('is-open')) mood(MOODS[Math.floor(Math.random() * MOODS.length)], 2200);
+      moodLoop();
+    }, 8000 + Math.random() * 7000);
+  })();
+  var idleT = null, asleep = false;
+  function stir() {
+    if (asleep) { asleep = false; hold(null); mood('wow', 900); }
+    clearTimeout(idleT);
+    idleT = setTimeout(function () { if (!held && !root.classList.contains('is-open')) { asleep = true; hold('sleepy'); } }, 40000);
+  }
+  ['scroll', 'mousemove', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stir, { passive: true }); });
+  stir();  // phones: Syd slides out of the way while the page scrolls down (so it never sits on a link you're reaching
   // for) and comes back on scroll up or once scrolling stops
   var lastY = window.scrollY, hideT = null, phone = window.matchMedia('(max-width: 640px)');
   window.addEventListener('scroll', function () {
@@ -307,7 +332,7 @@
     if (!started) { started = true; reply('Hi, I’m <b>Syd</b>, Daphne’s little portfolio guide. Ask about her projects, events, certifications or skills, or pick a question below.', ['Who is Daphne?', 'Show her projects', 'What did she win?', 'Is she open to internships?']); }
     setTimeout(function () { input.focus({ preventScroll: true }); }, 30);
   }
-  function close() { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); root.classList.remove('is-open'); fab.focus({ preventScroll: true }); }
+  function close() { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); root.classList.remove('is-open'); fab.focus({ preventScroll: true }); mood('sad', 1400); } // a little sad to see you go
   fab.addEventListener('click', function () { panel.hidden ? open() : close(); });
   root.querySelector('.chat-x').addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
