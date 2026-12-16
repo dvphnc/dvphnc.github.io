@@ -692,9 +692,6 @@ a.fan-card:hover { transform: translateX(-50%) translateX(var(--dx, 0px)) rotate
 .talk-meta { margin-top: 1.4rem; display: grid; gap: 1.05rem; }
 .talk-meta dt { font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--g400); }
 .talk-meta dd { margin: .3rem 0 0; font-size: 15px; color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-.talk-copy { font-family: var(--mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--g500); background: none;
-  border: 1px solid var(--g200); border-radius: 99px; padding: 6px 10px; cursor: pointer; transition: border-color .2s, color .2s; }
-.talk-copy:hover { color: var(--ink); border-color: var(--g300); }
 .talk-form { display: grid; gap: 1.15rem; }
 .talk-row { display: grid; gap: 1.15rem; }
 @media (min-width: 520px) { .talk-row { grid-template-columns: 1fr 1fr; } }
