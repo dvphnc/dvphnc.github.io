@@ -1011,7 +1011,7 @@ html.dark .syd-B, html.dark .syd-A, html.dark .syd-K, html.dark .syd-J { fill: #
 html.dark .syd-px { fill: #001a5e; }
 /* Peekaboo (chat.js peek): a big tilted Syd with a white sticker outline slides in from a screen edge, mostly
    hidden, says hi, then slides away */
-.syd-peek { position: fixed; z-index: 2; width: 132px; height: 152px; pointer-events: none; visibility: hidden;
+.syd-peek { position: fixed; z-index: 2; width: 92px; height: 106px; pointer-events: none; visibility: hidden;
   transition: transform .65s cubic-bezier(.3, 1.35, .5, 1), visibility 0s .65s; }
 .syd-peek.is-right { right: 0; transform: translateX(125%); }
 .syd-peek.is-left { left: 0; transform: translateX(-125%); }
@@ -1030,11 +1030,23 @@ html.dark .syd-px { fill: #001a5e; }
 .syd-peek.is-right .peek-say { right: 100%; margin-right: 2px; border-radius: 14px 14px 4px 14px; transform-origin: 100% 100%; }
 .syd-peek.is-left .peek-say { left: 100%; margin-left: 2px; border-radius: 14px 14px 14px 4px; transform-origin: 0 100%; }
 .syd-peek.is-say .peek-say { opacity: 1; transform: none; }
-@media (max-width: 640px) { .syd-peek { width: 96px; height: 110px; } }
+@media (max-width: 640px) { .syd-peek { width: 70px; height: 81px; } }
 @media (prefers-reduced-motion: reduce) { .syd-peek { display: none; } }
 /* Syd in the menu (chat.js visitMenu / menuIn): above the phone menu while it's open, and the link it points at
    lights up like the active one */
 .chat.is-menu { z-index: 61; }
+/* teleport (chat.js teleport): the blocks flash white and vanish row by row from the bottom up under a beam of
+   light, then Syd rebuilds top-down at the new spot */
+.syd.is-built.tp-out .syd-c { animation: syd-tp-out .3s steps(3) both; animation-delay: calc(var(--rb) * 20ms); }
+.syd.is-built.tp-in .syd-c { animation: syd-tp-in .3s steps(3) both; animation-delay: calc(var(--r) * 20ms); }
+.syd.tp-out .syd-face, .syd.tp-in .syd-face, .syd.tp-out .syd-shadow { opacity: 0; transition: none; }
+@keyframes syd-tp-out { 0% { transform: none; opacity: 1; } 34% { transform: none; filter: brightness(3) saturate(0); } 100% { transform: scale(.2) translateY(-14px); opacity: 0; } }
+@keyframes syd-tp-in { 0% { transform: scale(.2) translateY(-14px); opacity: 0; filter: brightness(3) saturate(0); } 66% { opacity: 1; } 100% { transform: none; opacity: 1; filter: none; } }
+.chat-fab::before { content: ""; position: absolute; left: 50%; bottom: 2px; width: 70%; height: 170%; transform: translateX(-50%) scaleX(0); transform-origin: 50% 100%;
+  background: linear-gradient(to top, rgba(128, 192, 255, .75), rgba(77, 159, 255, .35) 55%, transparent); border-radius: 40% 40% 6px 6px; pointer-events: none; opacity: 0; }
+.chat-fab.is-tp::before { animation: syd-beam .62s ease-out both; }
+@keyframes syd-beam { 0% { opacity: 0; transform: translateX(-50%) scaleX(.1); } 35% { opacity: 1; transform: translateX(-50%) scaleX(1); } 100% { opacity: 0; transform: translateX(-50%) scaleX(.2); } }
+@media (prefers-reduced-motion: reduce) { .chat-fab::before { display: none; } .syd.tp-out .syd-c, .syd.tp-in .syd-c { animation: none !important; } }
 .side-nav a.syd-here, .side-links a.syd-here { color: var(--ink); }
 .side-nav a.syd-here::before { opacity: 1; width: 12px; }
 /* walking: the two leg pairs take turns lifting on each step */

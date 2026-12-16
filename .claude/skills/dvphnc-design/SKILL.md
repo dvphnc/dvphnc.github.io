@@ -167,3 +167,5 @@ Syd also **thinks then types** (three bouncing dots, then the answer types out; 
 **Syd in the menu (17 Dec 2026):** desktop: now and then (`visitMenu`) Syd walks to the sidebar, hops up beside one of its links (nav, elsewhere or back link), lights it up (`.syd-here`) and points it out, then hops down. Below 1024px: when the menu overlay opens, Syd hops onto one of its rows (`.chat.is-menu` lifts it above the overlay) and asks where to; it hops home when the menu closes.
 
 **Syd's toes (17 Dec 2026):** while walking or climbing (`.is-walking` / `.is-climb` on the fab) the two leg pairs march in crisp pixel steps (`syd-toe`, a whole block up and a little forward, mirrored when facing left); standing, the front feet double-tap every 5s (`syd-tap`).
+
+**Syd teleports (17 Dec 2026):** Syd gets into and out of the sidebar and the phone menu by teleporting (`teleport()` in chat.js): a beam of light, its blocks flash white and vanish row by row, then it rebuilds block by block at the new spot. No jumping or walking there. The peekaboo Syd is small (92 x 106px, 70 x 81px on phones) and takes turns between the left and right edges.
