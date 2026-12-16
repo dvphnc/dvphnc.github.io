@@ -277,7 +277,10 @@ html.dark .portrait .duo-dark { opacity: 1; }
 /* live "N people viewing now" (viewers.js): little seed avatars in overlapping circles over a mono line */
 .viewers { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--g200); }
 .viewers + .side-foot { margin-top: 1rem; }
-.overlay .viewers { margin-top: auto; border-top: 0; padding: 0 0 1rem; }
+.overlay .viewers { margin-top: auto; border-top: 0; padding: .5rem 0; display: flex; align-items: center; gap: 10px; } /* one line in the phone menu */
+.overlay .viewers[hidden] { display: none; }
+.overlay .viewers .viewers-faces { margin-bottom: 0; }
+.overlay { overflow-y: auto; } /* short phones: the menu scrolls instead of cutting off the theme switch */
 .overlay .viewers + .overlay-foot { margin-top: 0; }
 .viewers-faces { display: flex; padding-left: 6px; margin-bottom: .55rem; }
 .viewers-face { width: 28px; height: 28px; margin-left: -6px; border-radius: 50%; background: var(--g100); border: 2px solid var(--bg); display: grid; place-items: center; overflow: hidden; }
