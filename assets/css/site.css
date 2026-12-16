@@ -67,9 +67,14 @@ body {
   background: var(--bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: hidden; overflow-x: clip;
   transition: background-color .5s, color .5s;
 }
+/* iPhone Safari widens (and zooms out) the whole page if anything pokes past the right edge, like a swiped
+   certification card mid-throw; clipping sideways on the root stops that without making a scroll box (so sticky
+   bits still stick) */
+html { overflow-x: clip; }
+#certifications, .cert-fan { overflow-x: clip; overflow-clip-margin: 0; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 ::selection { background: var(--ink); color: var(--bg); }
