@@ -287,7 +287,7 @@ html.dark .portrait .duo-dark { opacity: 1; }
 .viewers-mini[hidden] { display: none; }
 .viewers-mini .viewers-faces { margin: 0; padding-left: 5px; }
 .viewers-mini .viewers-face { width: 22px; height: 22px; margin-left: -5px; }
-.viewers-mini .viewers-face svg { margin-top: 2px; }
+
 .viewers-mini .viewers-text { font-size: 12px; white-space: nowrap; }
 .viewers-mini .viewers-word { word-spacing: -1px; }
 .viewers-mini .viewers-text .sr-only { position: absolute; }
@@ -295,7 +295,7 @@ html.dark .portrait .duo-dark { opacity: 1; }
 .overlay .viewers + .overlay-foot { margin-top: 0; }
 .viewers-faces { display: flex; padding-left: 6px; margin-bottom: .55rem; }
 .viewers-face { width: 28px; height: 28px; margin-left: -6px; border-radius: 50%; background: var(--g100); border: 2px solid var(--bg); display: grid; place-items: center; overflow: hidden; }
-.viewers-face svg { width: 100%; height: 100%; margin-top: 3px; } /* shoulders sit on the circle's bottom edge */
+.viewers-face img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 .viewers-more { font: 600 10px/1 var(--mono); color: var(--g500); }
 .viewers-text { font: 13px/1.4 var(--mono); color: var(--g500); margin: 0; }
 .viewers-text b { color: var(--ink); font-weight: 700; }

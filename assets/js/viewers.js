@@ -7,33 +7,12 @@
   var cfg = window.DVPHNC_FIREBASE;
   if (!cfg || !cfg.databaseURL) return;
 
-  // the avatars: little 8-bit people (generic, not the real visitors), each with its own hair, skin and shirt.
-  // H hair, K skin, E eyes, T shirt, C cap
-  var STYLES = {
-    bob:   ['...HHHH...', '..HHHHHH..', '.HHKKKKHH.', '.HKEKKEKH.', '.HKKKKKKH.', '.HHKKKKHH.', '...KKKK...', '.TTTTTTTT.', 'TTTTTTTTTT', 'TTTTTTTTTT'],
-    short: ['...HHHH...', '..HHHHHH..', '..HKKKKH..', '..KEKKEK..', '..KKKKKK..', '..KKKKKK..', '...KKKK...', '.TTTTTTTT.', 'TTTTTTTTTT', 'TTTTTTTTTT'],
-    bun:   ['....HH....', '...HHHH...', '..HHHHHH..', '..HKKKKH..', '..KEKKEK..', '..KKKKKK..', '...KKKK...', '.TTTTTTTT.', 'TTTTTTTTTT', 'TTTTTTTTTT'],
-    cap:   ['..CCCCCC..', '..CCCCCCCC', '..HKKKKH..', '..KEKKEK..', '..KKKKKK..', '..KKKKKK..', '...KKKK...', '.TTTTTTTT.', 'TTTTTTTTTT', 'TTTTTTTTTT']
-  };
-  var PEOPLE = [ // [style, skin, hair, shirt, cap]
-    ['bob', '#f1c9a5', '#2b1d14', '#4d9fff'],
-    ['short', '#c98e62', '#1c1c1c', '#2fae6a'],
-    ['bun', '#e0ac85', '#6b3e1f', '#7a5cff'],
-    ['cap', '#8d5a3b', '#1c1c1c', '#e8833a', '#2255dd'],
-    ['short', '#f6d7bb', '#c2872f', '#e0457b']
-  ];
+  // the avatars: DiceBear "Pixel Art" people (dicebear.com, artwork CC0 1.0), fetched as small SVGs from its free
+  // HTTP API with fixed seeds, so they're always the same five generic characters (not the real visitors)
+  var SEEDS = ['dvphnc-1', 'dvphnc-2', 'dvphnc-3', 'dvphnc-4', 'dvphnc-5'];
   function face(i) {
-    var p = PEOPLE[i % PEOPLE.length], out = '';
-    STYLES[p[0]].forEach(function (row, r) {
-      for (var c = 0; c < row.length; c++) {
-        var k = row[c]; if (k === '.') continue;
-        var fill = k === 'H' ? p[2] : k === 'K' ? p[1] : k === 'E' ? '#1c1c1c' : k === 'C' ? p[4] : p[3];
-        out += '<rect x="' + c + '" y="' + r + '" width="1.04" height="1.04" fill="' + fill + '"/>';
-      }
-    });
-    return '<svg viewBox="-1.5 -.5 13 13" aria-hidden="true" focusable="false" shape-rendering="crispEdges">' + out + '</svg>';
+    return '<img src="https://api.dicebear.com/11.x/pixel-art/svg?seed=' + SEEDS[i % SEEDS.length] + '" alt="" width="28" height="28" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>';
   }
-
   // where it shows: the sidebar (above its footer) and the phone menu (above its footer)
   var spots = [];
   [['.sidebar', '.side-foot'], ['.overlay', '.overlay-foot']].forEach(function (p) {
