@@ -155,9 +155,17 @@
     }
     KB.forEach(function (it) { var sc = score(it, t, words); if (sc > bestScore) { bestScore = sc; best = it; } });
     // "what's it built with?" / "link to that?" right after a project: answer about that project
-    if (lastId && PROJECT[lastId] && / (it|its|that|this) /.test(t) && (!best || best.id === 'skills' || best.id === 'projects' || best.id === 'code')) best = BY[lastId];
+    if (lastId && PROJECT[lastId] && / (it|its|that|this) /.test(t) && (!best || bestScore < 2 || best.id === 'skills' || best.id === 'projects' || best.id === 'code')) return brief(BY[lastId], t);
     if (best) lastId = best.id;
     return best || FALLBACK;
+  }
+  // a short reply about the project just discussed: its tech, or its link (Daphne, 17 Dec 2026)
+  function brief(it, t) {
+    var name = (it.html.match(/<b>([^<]+)<\/b>/) || [])[1] || 'It', link = (it.html.match(/<a [^>]*>[^<]*<\/a>\.?/) || [''])[0];
+    var tech = (it.html.match(/Built with .*?\.(?=\s|<|$)/) || it.html.match(/with Next\.js.*?\.(?=\s|<|$)/) || [''])[0].replace(/^Built with /, '').replace(/^with /, '');
+    var wantsLink = / (link|url|site|visit|see it|open|page|case study|demo) /.test(t);
+    var html = wantsLink && link ? 'Here you go: ' + link : tech ? name + ' is built with ' + tech + ' ' + link : it.html;
+    return { id: it.id, html: html, next: it.next };
   }
   function match1(q) { var t = norm(q), words = t.trim().split(' '), b = null, s = 0; KB.forEach(function (it) { var sc = score(it, t, words); if (sc > s) { s = sc; b = it; } }); return b; }
 
@@ -309,11 +317,12 @@
       chips = root.querySelector('.chat-chips'), form = root.querySelector('.chat-form'), input = root.querySelector('#chat-q'),
       history = [], started = false, busy = false;
 
-  function add(role, html) {
+  function add(role, html, after) {
     var m = document.createElement('div');
     m.className = 'chat-msg ' + (role === 'user' ? 'is-user' : 'is-bot');
     if (role === 'user') m.textContent = html; else m.innerHTML = html;
-    log.appendChild(m); log.scrollTop = log.scrollHeight;
+    if (after && after.parentNode === log && after.nextSibling) log.insertBefore(m, after.nextSibling); else log.appendChild(m);
+    log.scrollTop = log.scrollHeight;
     return m;
   }
   function setChips(list) {
@@ -323,6 +332,7 @@
       b.addEventListener('click', function () { ask(q); });
       chips.appendChild(b);
     });
+    log.scrollTop = log.scrollHeight; // the chips take room from the log, so keep the newest answer in view
   }
   function textOf(html) { var d = document.createElement('div'); d.innerHTML = html; return d.textContent; }
 
@@ -330,8 +340,8 @@
   // all of it at once. Under reduced motion answers appear right away.
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var ava = root.querySelector('.chat-ava .syd');
-  function thinking() {
-    var m = add('bot', '<span class="chat-dots" aria-label="Syd is typing"><i></i><i></i><i></i></span>');
+  function thinking(after) {
+    var m = add('bot', '<span class="chat-dots" aria-label="Syd is typing"><i></i><i></i><i></i></span>', after);
     m.classList.add('is-thinking'); if (ava) { ava.classList.add('is-thinking'); showFace(ava, 'think'); }
     return m;
   }
@@ -364,15 +374,22 @@
   }
   function think(textLen) { return still.matches ? 0 : 550 + Math.min(900, textLen * 3); }
 
+  // questions sent while Syd is still typing wait their turn instead of being lost (Daphne, 17 Dec 2026)
+  var queue = [];
+  function idle() { busy = false; if (queue.length) setTimeout(function () { var x = queue.shift(); answer(x.q, x.el); }, 250); }
   function ask(q) {
-    q = q.trim(); if (!q || busy) return;
-    add('user', q); history.push({ role: 'user', content: q }); input.value = '';
+    q = q.trim(); if (!q) return;
+    var el = add('user', q); history.push({ role: 'user', content: q }); input.value = '';
+    if (busy) { queue.push({ q: q, el: el }); return; }
+    answer(q, el);
+  }
+  function answer(q, el) {
     busy = true; setChips([]);
-    var local = match(q), wait = thinking(), started = Date.now();
+    var local = match(q), wait = thinking(el), started = Date.now();
     function say(html, next) {
       var delay = Math.max(0, think(textOf(html).length) - (Date.now() - started));
       setTimeout(function () {
-        typeOut(wait, html, function () { history.push({ role: 'assistant', content: textOf(html) }); setChips(next); busy = false; });
+        typeOut(wait, html, function () { history.push({ role: 'assistant', content: textOf(html) }); setChips(next); idle(); });
       }, delay);
     }
     if (!ENDPOINT) { say(local.html, local.next); return; }
@@ -385,7 +402,7 @@
     busy = true; setChips([]);
     var wait = thinking();
     setTimeout(function () {
-      typeOut(wait, html, function () { history.push({ role: 'assistant', content: textOf(html) }); setChips(next); busy = false; });
+      typeOut(wait, html, function () { history.push({ role: 'assistant', content: textOf(html) }); setChips(next); idle(); });
     }, still.matches ? 0 : 650);
   }
 
