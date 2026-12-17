@@ -554,7 +554,8 @@ a.pj-shot.mock:hover .mock-win { --sc: 1.04; box-shadow: 0 1px 0 rgba(255,255,25
 .skill-icon { position: absolute; display: flex; flex-direction: column; align-items: center; pointer-events: all; cursor: pointer; transform: translate(-50%, -50%); }
 /* icons are monochrome in the theme ink at rest, and show their own brand colour on hover */
 .skill-icon .icon-badge { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; color: #fff; opacity: .38; transition: color .22s, opacity .22s, filter .22s; }
-html:not(.dark) .skill-icon .icon-badge { color: var(--ink); opacity: .55; }
+/* light mode (Daphne, 17 Dec 2026): the icons glow here too, royal blue with a soft sky-blue halo */
+html:not(.dark) .skill-icon .icon-badge { color: #2255dd; opacity: .85; filter: drop-shadow(0 0 3px rgba(77, 159, 255, .85)) drop-shadow(0 0 10px rgba(77, 159, 255, .45)); }
 .skill-icon .icon-badge svg { width: 32px; height: 32px; transition: transform .22s; }
 .skill-icon.hot .icon-badge { color: var(--brand, var(--accent)); opacity: 1; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--brand, #4d9fff) 55%, transparent)); }
 html:not(.dark) .skill-icon.hot .icon-badge { color: var(--ink); } /* light brand colours (e.g. JS yellow) vanish on white — keep ink, glow in brand colour */
