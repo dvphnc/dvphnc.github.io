@@ -60,7 +60,7 @@
   /* ── Contact form (Daphne, 17 Dec 2026): sends through Web3Forms (web3forms.com), which emails the message to
      Daphne's inbox; the page says "sent" without leaving. The access key is public by design (it only lets this form
      deliver to her inbox). Without a key, or if sending fails, it falls back to opening the visitor's email app. ── */
-  var WEB3FORMS_KEY = ''; // paste the access key from web3forms.com here
+  var WEB3FORMS_KEY = '9d4daff8-a276-4163-9bcc-3a1cf1586841'; // "Portfolio contact" form on web3forms.com → dvphnc@gmail.com
   var talk = document.getElementById('talk-form');
   if (talk) talk.addEventListener('submit', function (e) {
     e.preventDefault();
