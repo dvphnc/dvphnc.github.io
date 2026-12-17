@@ -13,109 +13,116 @@
   var MAIL = 'dvphnc@gmail.com';
   function a(href, text, ext) { return '<a class="tl" href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + text + (ext ? ' ↗' : '') + '</a>'; }
 
-  // Each answer: keywords (lower case; longer phrases count more) → html + follow-up suggestions.
+  // Syd's voice (Daphne, 17 Dec 2026): short, plain and friendly, like a person who knows her, not a press release.
+  // Every fact still comes from this site. Projects also carry name + tech for the short follow-up replies.
   var KB = [
     { id: 'hello', k: ['hi', 'hello', 'hey', 'good morning', 'good afternoon', 'good evening', 'kumusta', 'yo'],
-      html: 'Hi! I can tell you about Daphne’s projects, events, certifications, skills and how to reach her. What would you like to know?',
+      html: 'Hey! Ask me anything about Daphne: her projects, events, skills, or how to reach her.',
       next: ['Who is Daphne?', 'Is she open to internships?', 'Show her projects'] },
     { id: 'syd', k: ['syd', 'you', 'bot', 'chatbot', 'are you', 'your name', 'who are you', 'what are you'], w: 0.6,
-      html: 'I’m <b>Syd</b>, a small guide to Daphne’s portfolio. I answer from what’s written on this site, so I won’t make things up; for anything else, email Daphne at ' + a('mailto:' + MAIL, MAIL) + '.',
+      html: 'I’m Syd, Daphne’s little helper on this site. I only know what’s on here, so for anything else, just email her at ' + a('mailto:' + MAIL, MAIL) + '.',
       next: ['Who is Daphne?', 'Show her projects'] },
     { id: 'about', w: 0.5, k: ['who', 'about', 'joana', 'daphne', 'yourself', 'introduce', 'background', 'dvphnc', 'what does she do', 'does she do', 'occupation', 'profession'],
-      html: 'Joana Daphne Sy (she goes by Daphne) is an AI &amp; data science trainee at U-Tokyo GCI World and a senior BS Information Technology student at New Era University. She cleans, explores and models data in Python, builds on Laravel and the cloud, keeps a security notebook on the side, and leads teams that ship on time.',
+      html: 'Daphne (Joana Daphne Sy) is a senior IT student at New Era University and an AI &amp; data science trainee at U-Tokyo’s GCI World. She works with data in Python, builds web apps with Laravel, and usually ends up leading the team.',
       next: ['What did she win?', 'Show her projects', 'What is GCI World?'] },
     { id: 'hire', k: ['intern', 'internship', 'ojt', 'hire', 'hiring', 'available', 'availability', 'open to', 'job', 'work with', 'recruit', 'opportunity', 'freelance'],
-      html: 'Yes, Daphne is open to internships. She’s also happy to help with AI, automation or web app projects, and to attend or speak at AI conferences and student summits. The fastest way to reach her is email: ' + a('mailto:' + MAIL, MAIL) + ', or the form in the ' + a('/index.html#contact', 'contact section') + '.',
+      html: 'Yep, she’s open to internships! She’s also up for AI, automation or web app projects, and AI events or student summits. Best way to reach her: ' + a('mailto:' + MAIL, MAIL) + ', or the ' + a('/index.html#contact', 'contact form') + '.',
       next: ['Can I see her resume?', 'What are her skills?', 'Where is she based?'] },
     { id: 'contact', k: ['contact', 'email', 'reach', 'message', 'talk', 'get in touch', 'linkedin', 'mail', 'connect'],
-      html: 'Email ' + a('mailto:' + MAIL, MAIL) + ' or use the form in the ' + a('/index.html#contact', 'contact section') + '. She’s also on ' + a('https://linkedin.com/in/dvphnc', 'LinkedIn', true) + ' and ' + a('https://github.com/dvphnc', 'GitHub', true) + '.',
+      html: 'Email her at ' + a('mailto:' + MAIL, MAIL) + ' or use the ' + a('/index.html#contact', 'contact form') + '. She’s on ' + a('https://linkedin.com/in/dvphnc', 'LinkedIn', true) + ' too.',
       next: ['Can I see her resume?', 'Where is she based?'] },
     { id: 'resume', k: ['resume', 'cv', 'curriculum vitae'],
-      html: 'Here’s her resume (PDF): ' + a('/assets/Joana-Daphne-Sy-Resume.pdf?v=4', 'open the resume', true) + '.',
+      html: 'Sure, here it is: ' + a('/assets/Joana-Daphne-Sy-Resume.pdf?v=4', 'her resume (PDF)', true) + '.',
       next: ['How do I contact her?', 'Show her projects'] },
     { id: 'where', k: ['where', 'based', 'location', 'located', 'live', 'city', 'timezone', 'time zone', 'gmt', 'philippines', 'quezon'],
-      html: 'She’s based in Quezon City, Philippines (GMT+8).',
+      html: 'Quezon City, Philippines. That’s GMT+8.',
       next: ['Is she open to internships?', 'How do I contact her?'] },
 
     { id: 'projects', k: ['project', 'projects', 'portfolio', 'built', 'build', 'made', 'work', 'apps', 'app', 'systems'],
-      html: 'Her top projects:<ul><li><b>Barangay Management System</b>: scrum master and full-stack; she led the team across 2,500+ commits.</li><li><b>SmartCare+</b>: project manager on a clinic patient system.</li><li><b>HIRELY</b>: scrum master and UI/UX on a hiring platform.</li><li><b>MailDrop</b>: a solo-built email tool.</li><li><b>Travia Journal</b>: a travel blog she built and runs.</li></ul>There are 7 in all, including SyberVault and the NEU Information System: ' + a('/projects.html', 'all projects') + '.',
+      html: 'She’s done 7 so far. The big ones:<ul><li>Barangay Management System, where she led the team</li><li>SmartCare+, a clinic system she project-managed</li><li>HIRELY, a hiring platform</li><li>MailDrop and Travia Journal, both solo builds</li></ul>Want details on one? Or see ' + a('/projects.html', 'all of them') + '.',
       next: ['Tell me about the Barangay system', 'Tell me about SmartCare+', 'What is SyberVault?'] },
     { id: 'barangay', k: ['barangay', 'bms', 'blotter', 'permits', 'new era barangay'], w: 3,
-      html: '<b>Barangay Management System</b> (2026): resident records, blotter cases, document requests and business permits for Barangay New Era in one system, with a portal for residents. Daphne was scrum master and a full-stack developer, and led the team across 2,500+ commits. Built with Laravel 12, PHP 8.2 and MySQL. ' + a('/projects/barangay-management-system.html', 'Case study') + '.',
+      name: 'The Barangay Management System', tech: 'Laravel 12, PHP 8.2 and MySQL', link: a('/projects/barangay-management-system.html', 'case study'),
+      html: 'It’s a system for Barangay New Era: resident records, blotter cases, document requests and business permits, plus a portal for residents. Daphne was the scrum master and a full-stack dev, and led the team through 2,500+ commits. Here’s the ' + a('/projects/barangay-management-system.html', 'case study') + '.',
       next: ['Tell me about SmartCare+', 'Show her projects'] },
     { id: 'smartcare', k: ['smartcare', 'smart care', 'clinic', 'patient'], w: 3,
-      html: '<b>SmartCare+</b> (2025): a clinic patient system. Daphne was project manager: she kept the team’s sprints on track and bridged developers and stakeholders. Built with React, TypeScript and Supabase. ' + a('/projects/smartcare.html', 'Case study') + '.',
+      name: 'SmartCare+', tech: 'React, TypeScript and Supabase', link: a('/projects/smartcare.html', 'case study'),
+      html: 'SmartCare+ is a clinic patient system. Daphne was the project manager, so she kept the sprints on track and was the go-between for the devs and the people they were building for. Here’s the ' + a('/projects/smartcare.html', 'case study') + '.',
       next: ['Tell me about HIRELY', 'Show her projects'] },
     { id: 'hirely', k: ['hirely', 'hiring platform', 'recruiters', 'applicants'], w: 3,
-      html: '<b>HIRELY</b> (2025): a hiring platform that simplifies how applicants and recruiters move through the process. Daphne was scrum master and UI/UX designer. Built with Laravel, PHP and MySQL. ' + a('/projects/hirely.html', 'Case study') + '.',
+      name: 'HIRELY', tech: 'Laravel, PHP and MySQL', link: a('/projects/hirely.html', 'case study'),
+      html: 'HIRELY is a hiring platform that makes it easier for applicants and recruiters to get through the process. She was the scrum master and did the UI/UX. Here’s the ' + a('/projects/hirely.html', 'case study') + '.',
       next: ['Tell me about MailDrop', 'Show her projects'] },
     { id: 'maildrop', k: ['maildrop', 'mail drop', 'email tool'], w: 3,
-      html: '<b>MailDrop</b> (2026): an email tool that handles sending and routing end to end, which Daphne built solo from scratch. Built with Laravel 11, Vue 3 and Inertia.js, with PayPal and Resend. ' + a('/projects/maildrop.html', 'Case study') + '.',
+      name: 'MailDrop', tech: 'Laravel 11, Vue 3 and Inertia.js, with PayPal and Resend', link: a('/projects/maildrop.html', 'case study'),
+      html: 'MailDrop is an email tool that handles sending and routing from start to finish. She built the whole thing herself. Here’s the ' + a('/projects/maildrop.html', 'case study') + '.',
       next: ['Tell me about Travia Journal', 'Show her projects'] },
     { id: 'travia', k: ['travia', 'travel', 'blog', 'journal'], w: 3,
-      html: '<b>Travia Journal</b> (2026): a travel blog Daphne built and runs, from content model to deployment, with Next.js on Vercel. ' + a('/projects/travia-journal.html', 'Case study') + '.',
+      name: 'Travia Journal', tech: 'Next.js, hosted on Vercel', link: a('/projects/travia-journal.html', 'case study'),
+      html: 'Travia Journal is her travel blog. She built it and runs it, from how the posts are set up to putting it online. Here’s the ' + a('/projects/travia-journal.html', 'case study') + '.',
       next: ['What is SyberVault?', 'Show her projects'] },
     { id: 'sybervault', k: ['sybervault', 'syber vault', 'security notes', 'notes', 'cybersecurity notes'], w: 3,
-      html: '<b>SyberVault</b> (2026): a standalone site of the 12 security notes Daphne wrote while studying cybersecurity, from injection flaws to encryption. ' + a('https://dvphnc.github.io/sybervault/', 'Visit SyberVault', true) + '.',
+      name: 'SyberVault', link: a('https://dvphnc.github.io/sybervault/', 'SyberVault', true),
+      html: 'SyberVault is a little site with the 12 security notes she wrote while studying cybersecurity, from injection attacks to encryption. You can read them on ' + a('https://dvphnc.github.io/sybervault/', 'SyberVault', true) + '.',
       next: ['What certifications does she have?', 'Show her projects'] },
     { id: 'neu', k: ['neu information', 'information system', 'student records', 'employee records'], w: 3,
-      html: '<b>NEU Information System</b> (2026): a school information system for employee and student records, with a dashboard for admins. A solo build in Laravel. ' + a('/projects/neu-information-system.html', 'Case study') + '.',
+      name: 'The NEU Information System', tech: 'Laravel', link: a('/projects/neu-information-system.html', 'case study'),
+      html: 'It’s a school system for student and employee records, with a dashboard for admins. She built it solo. Here’s the ' + a('/projects/neu-information-system.html', 'case study') + '.',
       next: ['Show her projects', 'What are her skills?'] },
 
     { id: 'skills', k: ['skill', 'skills', 'stack', 'tech', 'technologies', 'languages', 'tools', 'know', 'python', 'laravel', 'react', 'php', 'javascript', 'framework', 'frameworks', 'programming'],
-      html: '<ul><li><b>Frontend:</b> HTML, CSS, JavaScript, TypeScript, Vue, React, Next.js</li><li><b>Backend &amp; data:</b> Python, Laravel, PHP, Node.js, MySQL, SQLite, Supabase</li><li><b>Cloud &amp; deploy:</b> Oracle Cloud, Docker, Vercel</li><li><b>Tools:</b> Git, GitHub, VS Code, Canva</li><li><b>Learning:</b> NumPy, Pandas, Matplotlib (GCI World)</li></ul>',
+      html: 'Mostly Python for data and Laravel/PHP for web apps. She also uses JavaScript, TypeScript, React, Vue and Next.js on the front end, MySQL and Supabase for databases, and Docker, Vercel and Oracle Cloud to put things online. Right now she’s getting into NumPy, Pandas and Matplotlib at GCI World.',
       next: ['What is GCI World?', 'Show her projects'] },
     { id: 'ai', w: 1.2, k: ['ai', 'data science', 'machine learning', 'ml', 'gci', 'tokyo', 'u-tokyo', 'utokyo', 'matsuo', 'trainee', 'data', 'numpy', 'pandas'],
-      html: 'Since September 2026 Daphne has been an AI &amp; Data Science Trainee in <b>GCI World 2026</b>, a 3-month program by the Matsuo-Iwasawa Laboratory at The University of Tokyo. She builds end-to-end data workflows in Python (NumPy, Pandas, Matplotlib), trains and evaluates supervised and unsupervised models, and is working on a final business data project. ' + a('/experience.html', 'Full experience') + '.',
+      html: 'GCI World is a 3-month AI and data science program from the Matsuo-Iwasawa Lab at the University of Tokyo. Daphne got in for the September 2026 batch. She’s cleaning and analyzing data in Python, training machine learning models, and working on a final business data project.',
       next: ['What did she win?', 'What certifications does she have?'] },
     { id: 'award', k: ['win', 'won', 'winner', 'award', 'awards', 'challenge', 'vision', 'aivf', 'achievement', 'achievements', 'prize'], w: 2,
-      html: 'Daphne won the <b>AI Vision Challenge</b> at AI Vision Forum Manila 2026 (October 2026, Shangri-La The Fort, BGC), a forum of AI builders and cloud leaders. ' + a('/events/aivf-manila-2026.html', 'Read the story') + '.',
+      html: 'She won the AI Vision Challenge at AI Vision Forum Manila 2026, back in October at Shangri-La The Fort in BGC. ' + a('/events/aivf-manila-2026.html', 'Here’s the story') + '.',
       next: ['What events has she attended?', 'What is GCI World?'] },
     { id: 'events', k: ['event', 'events', 'conference', 'conferences', 'summit', 'summits', 'forum', 'seminar', 'seminars', 'workshop', 'attended', 'talks'],
-      html: '8 events and summits so far. The latest:<ul><li><b>IGNITE X 2026</b>: TechShake’s innovation conference at Philippine Startup Week (Nov 2026)</li><li><b>AI Vision Forum Manila 2026</b>: she won the AI Vision Challenge (Oct 2026)</li><li><b>ASEAN Campus Connect &amp; Youth Leadership Summit</b>: 300 student leaders from 53 schools, hosted by CHED NCR (Sep 2026)</li></ul>' + a('/events.html', 'All events') + '.',
+      html: 'She’s been to 8 so far. Most recent: IGNITE X at Philippine Startup Week in November, AI Vision Forum Manila in October (where she won the challenge), and the ASEAN Campus Connect youth summit in September. ' + a('/events.html', 'See them all') + '.',
       next: ['What did she win?', 'Tell me about IGNITE X'] },
     { id: 'ignite', k: ['ignite', 'techshake', 'startup week', 'phsw', 'startup'], w: 3,
-      html: '<b>IGNITE X 2026</b> (November 2026): TechShake’s 10th innovation conference at Philippine Startup Week, at the Quezon City MICE Center, with founder pitches and local startups. ' + a('/events/ignite-x-2026.html', 'Read the story') + '.',
+      html: 'IGNITE X was TechShake’s 10th innovation conference, part of Philippine Startup Week, held at the Quezon City MICE Center in November 2026. Lots of founder pitches and local startups. ' + a('/events/ignite-x-2026.html', 'Here’s the story') + '.',
       next: ['What events has she attended?', 'What did she win?'] },
     { id: 'asean', k: ['asean', 'ched', 'campus connect', 'youth leadership'], w: 3,
-      html: '<b>ASEAN Campus Connect &amp; Youth Leadership Summit</b> (September 2026, U.P. Town Center): 300 student leaders from 53 schools on listening-first leadership, hosted by CHED NCR. ' + a('/events/asean-youth-summit-2026.html', 'Read the story') + '.',
+      html: 'That was the ASEAN Campus Connect &amp; Youth Leadership Summit in September 2026 at U.P. Town Center: 300 student leaders from 53 schools, hosted by CHED NCR. ' + a('/events/asean-youth-summit-2026.html', 'Here’s the story') + '.',
       next: ['What events has she attended?', 'Tell me about her leadership'] },
     { id: 'certs', k: ['certification', 'certifications', 'certified', 'certificate', 'certificates', 'cert', 'certs', 'oracle', 'oci', 'isc2', 'gemini', 'credential', 'credentials', 'training', 'trainings', 'cybersecurity', 'course', 'courses'],
-      html: '<b>4 certifications:</b> OCI AI Foundations Associate, OCI Foundations Associate and OCI Data Foundations Associate (Oracle, valid to Dec 2026), and Gemini Certified University Student (Google for Education).<br><b>5 trainings:</b> ISC2 Certified in Cybersecurity (CC) Official Training, Adobe’s Generative AI for Creatives, IBM’s SQL and Relational Databases 101, Vjal Institute’s AI Empowerment for Communities, and DICT’s AI Prompts 101. ' + a('/certifications.html', 'Verify them') + '.',
+      html: 'She has 4 certifications: three Oracle Cloud ones (AI, Foundations and Data) and Google’s Gemini Certified University Student. Plus 5 trainings, including ISC2’s cybersecurity course, Adobe’s generative AI course and IBM’s SQL course. ' + a('/certifications.html', 'You can verify them here') + '.',
       next: ['What are her skills?', 'What is GCI World?'] },
     { id: 'education', k: ['school', 'study', 'studies', 'student', 'university', 'college', 'education', 'degree', 'course she takes', 'new era', 'bsit', 'information technology', 'deans', 'lister'],
-      html: 'Daphne is a senior in BS Information Technology at New Era University and a President’s Lister. She is also an AI &amp; data science trainee at U-Tokyo GCI World.',
+      html: 'She’s in her last year of BS Information Technology at New Era University, and she’s a President’s Lister.',
       next: ['Tell me about her leadership', 'Show her projects'] },
     { id: 'lead', k: ['lead', 'leader', 'leadership', 'president', 'youth forum', 'organization', 'secretary', 'scrum', 'manager', 'team'],
-      html: 'She led the <b>Youth Forum Organization</b> at New Era University: Executive Secretary (2021-22), then President (2022-23), running operations for 10 academic organizations, campus events and youth summits. On team projects she has been scrum master (Barangay Management System, HIRELY) and project manager (SmartCare+). ' + a('/experience.html', 'Full experience') + '.',
+      html: 'She was president of the Youth Forum Organization at New Era University (after a year as executive secretary), running things for 10 student orgs, plus campus events and summits. On team projects she’s usually the scrum master or project manager.',
       next: ['Show her projects', 'What events has she attended?'] },
-    // more answers (Daphne, 17 Dec 2026)
     { id: 'experience', k: ['experience', 'experiences', 'worked', 'work experience', 'roles', 'role', 'positions', 'career', 'history', 'jobs'], w: 1.3,
-      html: 'Her experience so far:<ul><li><b>AI &amp; Data Science Trainee</b>, GCI World 2026 at U-Tokyo’s Matsuo-Iwasawa Lab (Sep 2026 to now)</li><li><b>President</b> of the Youth Forum Organization at New Era University (2022-23), after a year as <b>Executive Secretary</b> (2021-22), across 10 academic organizations</li><li>On team projects: <b>project manager</b> on SmartCare+ and <b>scrum master</b> on HIRELY and the Barangay Management System</li></ul>' + a('/experience.html', 'Full experience') + '.',
+      html: 'Right now she’s an AI &amp; data science trainee at U-Tokyo’s GCI World. Before that she spent two years in the Youth Forum Organization at her university, the last one as president, and on team projects she’s been the scrum master or project manager. ' + a('/experience.html', 'More on her experience') + '.',
       next: ['What is GCI World?', 'Tell me about her leadership', 'Show her projects'] },
     { id: 'why', k: ['why hire', 'why should', 'why her', 'strength', 'strengths', 'good at', 'best at', 'stand out', 'what makes her', 'special', 'qualities', 'value'], w: 2,
-      html: 'From what’s on this site: she <b>won the AI Vision Challenge</b> (AI Vision Forum Manila 2026), is in U-Tokyo’s <b>GCI World</b> AI &amp; data science program, has <b>4 certifications and 5 trainings</b>, has shipped <b>7 projects</b> (leading teams as scrum master or project manager on three), and ran operations for <b>10 student organizations</b> as Youth Forum president. For anything more, ask her: ' + a('mailto:' + MAIL, MAIL) + '.',
+      html: 'Short version: she won the AI Vision Challenge, got into U-Tokyo’s GCI World, has shipped 7 projects (leading the team on three), and ran 10 student orgs as Youth Forum president. And she ships on time. Ask her yourself: ' + a('mailto:' + MAIL, MAIL) + '.',
       next: ['Is she open to internships?', 'Can I see her resume?', 'Show her projects'] },
     { id: 'favorite', k: ['favorite', 'favourite', 'proudest', 'proud', 'like most', 'best project', 'fav', 'enjoy', 'love most'], w: 1.5,
-      html: 'I can’t speak for her tastes, but two highlights on this site are winning the <b>AI Vision Challenge</b> and leading the <b>Barangay Management System</b> team across 2,500+ commits. Ask Daphne which she likes best: ' + a('mailto:' + MAIL, MAIL) + '.',
+      html: 'Ha, you’d have to ask her! My guess? Winning the AI Vision Challenge, or leading the Barangay system team. ' + a('mailto:' + MAIL, MAIL),
       next: ['What did she win?', 'Tell me about the Barangay system'] },
     { id: 'personal', k: ['age', 'old', 'birthday', 'born', 'married', 'single', 'boyfriend', 'girlfriend', 'religion', 'phone', 'number', 'address', 'home address', 'family', 'height'], w: 1.5,
-      html: 'I keep personal details private, so I can’t share that. For anything work-related, Daphne’s email is ' + a('mailto:' + MAIL, MAIL) + '.',
+      html: 'Sorry, I keep personal stuff private. For work things, her email’s ' + a('mailto:' + MAIL, MAIL) + '.',
       next: ['Who is Daphne?', 'Is she open to internships?'] },
     { id: 'rate', k: ['salary', 'rate', 'rates', 'price', 'pricing', 'cost', 'charge', 'fee', 'fees', 'pay', 'budget', 'paid', 'allowance'], w: 1.5,
-      html: 'That depends on the role or project, so it’s best to ask Daphne directly: ' + a('mailto:' + MAIL, MAIL) + ' or the form in the ' + a('/index.html#contact', 'contact section') + '. Include what you need and a rough timeline.',
+      html: 'That depends on what you need, so best to ask her directly at ' + a('mailto:' + MAIL, MAIL) + ' or through the ' + a('/index.html#contact', 'contact form') + '. Tell her what it’s for and your timeline.',
       next: ['Is she open to internships?', 'What are her skills?'] },
     { id: 'code', k: ['github', 'repo', 'repos', 'repository', 'source code', 'code', 'open source'], w: 1.2,
-      html: 'Her code is on ' + a('https://github.com/dvphnc', 'GitHub', true) + '. Most project pages also link to their repository: ' + a('/projects.html', 'all projects') + '.',
+      html: 'Her code’s on ' + a('https://github.com/dvphnc', 'GitHub', true) + ', and most of the ' + a('/projects.html', 'project pages') + ' link to their repos.',
       next: ['Show her projects', 'What are her skills?'] },
     { id: 'site', k: ['this site', 'this website', 'this portfolio', 'website built', 'site built', 'made this', 'built this', 'how was this'], w: 2,
-      html: 'This portfolio is plain HTML, CSS and JavaScript on GitHub Pages, with no framework. The globe uses three.js, and I’m drawn in pixels right in the page.',
+      html: 'Just plain HTML, CSS and JavaScript on GitHub Pages, no framework. The globe’s three.js, and I’m hand-drawn in pixels.',
       next: ['What are her skills?', 'Who are you?'] },
     { id: 'thanks', k: ['thanks', 'thank you', 'ty', 'salamat', 'great', 'cool', 'nice', 'awesome', 'bye'],
-      html: 'You’re welcome! If you’d like to reach Daphne, email ' + a('mailto:' + MAIL, MAIL) + '.',
+      html: 'Anytime! If you want to talk to Daphne, she’s at ' + a('mailto:' + MAIL, MAIL) + '.',
       next: ['Is she open to internships?', 'Show her projects'] }
   ];
-  var FALLBACK = { html: 'I can only answer from what’s on this site, and I don’t have that one. Try a topic below, or ask Daphne directly at ' + a('mailto:' + MAIL, MAIL) + '.',
+  var FALLBACK = { html: 'Hmm, I don’t know that one. I only know what’s on this site. Try one of these, or ask Daphne at ' + a('mailto:' + MAIL, MAIL) + '.',
     next: ['Who is Daphne?', 'Show her projects', 'Is she open to internships?', 'How do I contact her?'] };
 
   function norm(s) { return ' ' + s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9+\- ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
@@ -161,10 +168,8 @@
   }
   // a short reply about the project just discussed: its tech, or its link (Daphne, 17 Dec 2026)
   function brief(it, t) {
-    var name = (it.html.match(/<b>([^<]+)<\/b>/) || [])[1] || 'It', link = (it.html.match(/<a [^>]*>[^<]*<\/a>\.?/) || [''])[0];
-    var tech = (it.html.match(/Built with .*?\.(?=\s|<|$)/) || it.html.match(/with Next\.js.*?\.(?=\s|<|$)/) || [''])[0].replace(/^Built with /, '').replace(/^with /, '');
     var wantsLink = / (link|url|site|visit|see it|open|page|case study|demo) /.test(t);
-    var html = wantsLink && link ? 'Here you go: ' + link : tech ? name + ' is built with ' + tech + ' ' + link : it.html;
+    var html = wantsLink && it.link ? 'Here you go: ' + it.link + '.' : it.tech ? it.name + ' is built with ' + it.tech + '. Here’s the ' + it.link + ' if you want more.' : it.html;
     return { id: it.id, html: html, next: it.next };
   }
   function match1(q) { var t = norm(q), words = t.trim().split(' '), b = null, s = 0; KB.forEach(function (it) { var sc = score(it, t, words); if (sc > s) { s = sc; b = it; } }); return b; }
@@ -408,7 +413,7 @@
 
   function open() {
     panel.hidden = false; fab.setAttribute('aria-expanded', 'true'); root.classList.add('is-open');
-    if (!started) { started = true; reply('Hi, I’m <b>Syd</b>, Daphne’s little portfolio guide. Ask about her projects, events, certifications or skills, or pick a question below.', ['Who is Daphne?', 'Show her projects', 'What did she win?', 'Is she open to internships?']); }
+    if (!started) { started = true; reply('Hi! I’m <b>Syd</b>. Ask me anything about Daphne, or tap a question below.', ['Who is Daphne?', 'Show her projects', 'What did she win?', 'Is she open to internships?']); }
     setTimeout(function () { input.focus({ preventScroll: true }); }, 30);
   }
   function close() { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); root.classList.remove('is-open'); fab.focus({ preventScroll: true }); mood('sad', 1400); } // a little sad to see you go
