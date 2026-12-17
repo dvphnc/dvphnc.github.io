@@ -595,14 +595,17 @@ a.cert:hover .cert-verify { color: var(--accent); }
   .cert-verify { grid-area: verify; margin-top: 0; padding-top: 0; }
 }
 /* certifications.html stack view: keep the tall centred square card on phones too (after the compact rule above) */
-#view-stack .cert { aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1.2rem 1rem; }
-#view-stack .cert-logo { height: 30px; justify-content: center; }
+/* even cards (Daphne, 17 Dec 2026): every card in the grid is the same height (the tallest one's), the logo and
+   text sit in the middle and "verify" lines up along the bottom */
+#view-stack .cert-grid { grid-auto-rows: 1fr; align-items: stretch; }
+#view-stack .cert { aspect-ratio: auto; min-height: 15rem; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; padding: 1.2rem 1rem; }
+#view-stack .cert-logo { height: 30px; justify-content: center; margin-top: auto; }
 #view-stack .cert-logo .logo-svg { height: 18px; }
 #view-stack .cert-name { margin-top: .9rem; }
-#view-stack .cert-verify { margin-top: 0; padding-top: .9rem; }
+#view-stack .cert-verify { margin-top: auto; padding-top: .9rem; }
 @media (max-width: 639px) {
   #view-stack .cert-grid { gap: .6rem; }
-  #view-stack .cert { padding: .8rem .6rem; }
+  #view-stack .cert { padding: .8rem .6rem; min-height: 11rem; }
   #view-stack .cert-logo { height: 22px; }
   #view-stack .cert-logo img { height: 22px; }
   #view-stack .cert-logo.wide img, #view-stack .cert-logo .logo-svg { height: 14px; }
