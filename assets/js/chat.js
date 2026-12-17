@@ -395,7 +395,7 @@
     if (side) { var b = side.getBoundingClientRect(); if (b.width && b.right < window.innerWidth / 2) left = b.right; }
     return -Math.max(0, window.innerWidth - left - 20 - fab.offsetWidth - 40);
   }
-  function home() { return window.innerWidth - 20 - fab.offsetWidth; } // Syd's screen left at sx = 0
+  function home() { return root.getBoundingClientRect().right - fab.offsetWidth; } // Syd's screen left at sx = 0 (measured, so the scrollbar's width doesn't throw it off)
   function setX(x) { sx = x; fab.style.setProperty('--sx', x + 'px'); }
   function setY(y) { sy = y; fab.style.setProperty('--sy', y + 'px'); }
   function hop() { fab.classList.remove('is-step'); fab.classList.toggle('leg-b'); void fab.offsetWidth; fab.classList.add('is-step'); }
@@ -699,9 +699,13 @@
     var a = pick(links);
     var rg = document.createRange(); rg.selectNodeContents(a);
     var textRight = rg.getBoundingClientRect().right, sr = side.getBoundingClientRect(), w = fab.offsetWidth;
-    var left = Math.min(Math.max(textRight + 8, sr.right - w - 12), sr.right - 6); // beside the link's text, inside the sidebar where it fits
+    // just past the link's last letter (it may stand over the sidebar's edge for long names like "certifications";
+    // never on the words), or at the sidebar's right side when the name is short
+    var arrow = (a.closest('.side-nav') && !a.classList.contains('active')) ? 12 : 0; // the "→" .syd-here adds pushes the words right
+    var left = Math.max(textRight + arrow + 12, sr.right - w - 12);
     mode = 'menu'; stopWalk();
-    teleport(Math.round(left - home()), Math.round(feetOn(a) + 4), function () {
+    var shift = left - fab.getBoundingClientRect().left; // from where Syd really is now
+    teleport(Math.round(sx + shift), Math.round(feetOn(a) + 4), function () {
       fab.classList.add('face-left'); a.classList.add('syd-here'); menuLink = a;
       var name = linkName(a), nav = !!a.closest('.side-nav');
       if (a.classList.contains('side-back')) sayHint(pick(['Back to the <b>portfolio</b>?', 'The <b>homepage</b> is this way!']), 'happy');
