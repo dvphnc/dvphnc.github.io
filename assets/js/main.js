@@ -45,6 +45,18 @@
     });
   });
 
+  /* ── Email links (Daphne, 17 Dec 2026): a mailto: link does nothing on a computer with no mail app (most people
+     use Gmail in the browser), so clicking one also copies the address and says so; a mail app still opens if
+     there is one. ── */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    var addr = a.getAttribute('href').slice(7).split('?')[0];
+    var say = function () { toast('Email copied: ' + addr); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(say, function () { toast(addr); });
+    else toast(addr);
+  });
+
   /* ── Contact form (Daphne, 17 Dec 2026): sends through Web3Forms (web3forms.com), which emails the message to
      Daphne's inbox; the page says "sent" without leaving. The access key is public by design (it only lets this form
      deliver to her inbox). Without a key, or if sending fails, it falls back to opening the visitor's email app. ── */
