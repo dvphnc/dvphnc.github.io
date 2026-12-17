@@ -21,7 +21,7 @@
     { id: 'syd', k: ['syd', 'you', 'bot', 'chatbot', 'are you', 'your name', 'who are you', 'what are you'], w: 0.6,
       html: 'I’m <b>Syd</b>, a small guide to Daphne’s portfolio. I answer from what’s written on this site, so I won’t make things up; for anything else, email Daphne at ' + a('mailto:' + MAIL, MAIL) + '.',
       next: ['Who is Daphne?', 'Show her projects'] },
-    { id: 'about', w: 0.5, k: ['who', 'about', 'joana', 'daphne', 'yourself', 'introduce', 'background', 'dvphnc'],
+    { id: 'about', w: 0.5, k: ['who', 'about', 'joana', 'daphne', 'yourself', 'introduce', 'background', 'dvphnc', 'what does she do', 'does she do', 'occupation', 'profession'],
       html: 'Joana Daphne Sy (she goes by Daphne) is an AI &amp; data science trainee at U-Tokyo GCI World and a senior BS Information Technology student at New Era University. She cleans, explores and models data in Python, builds on Laravel and the cloud, keeps a security notebook on the side, and leads teams that ship on time.',
       next: ['What did she win?', 'Show her projects', 'What is GCI World?'] },
     { id: 'hire', k: ['intern', 'internship', 'ojt', 'hire', 'hiring', 'available', 'availability', 'open to', 'job', 'work with', 'recruit', 'opportunity', 'freelance'],
@@ -31,7 +31,7 @@
       html: 'Email ' + a('mailto:' + MAIL, MAIL) + ' or use the form in the ' + a('/index.html#contact', 'contact section') + '. She’s also on ' + a('https://linkedin.com/in/dvphnc', 'LinkedIn', true) + ' and ' + a('https://github.com/dvphnc', 'GitHub', true) + '.',
       next: ['Can I see her resume?', 'Where is she based?'] },
     { id: 'resume', k: ['resume', 'cv', 'curriculum vitae'],
-      html: 'Here’s her resume (PDF): ' + a('/assets/Daphne-Daphne-Sy-Resume.pdf', 'open the resume', true) + '.',
+      html: 'Here’s her resume (PDF): ' + a('/assets/Joana-Daphne-Sy-Resume.pdf?v=4', 'open the resume', true) + '.',
       next: ['How do I contact her?', 'Show her projects'] },
     { id: 'where', k: ['where', 'based', 'location', 'located', 'live', 'city', 'timezone', 'time zone', 'gmt', 'philippines', 'quezon'],
       html: 'She’s based in Quezon City, Philippines (GMT+8).',
@@ -89,6 +89,28 @@
     { id: 'lead', k: ['lead', 'leader', 'leadership', 'president', 'youth forum', 'organization', 'secretary', 'scrum', 'manager', 'team'],
       html: 'She led the <b>Youth Forum Organization</b> at New Era University: Executive Secretary (2021-22), then President (2022-23), running operations for 10 academic organizations, campus events and youth summits. On team projects she has been scrum master (Barangay Management System, HIRELY) and project manager (SmartCare+). ' + a('/experience.html', 'Full experience') + '.',
       next: ['Show her projects', 'What events has she attended?'] },
+    // more answers (Daphne, 17 Dec 2026)
+    { id: 'experience', k: ['experience', 'experiences', 'worked', 'work experience', 'roles', 'role', 'positions', 'career', 'history', 'jobs'], w: 1.3,
+      html: 'Her experience so far:<ul><li><b>AI &amp; Data Science Trainee</b>, GCI World 2026 at U-Tokyo’s Matsuo-Iwasawa Lab (Sep 2026 to now)</li><li><b>President</b> of the Youth Forum Organization at New Era University (2022-23), after a year as <b>Executive Secretary</b> (2021-22), across 10 academic organizations</li><li>On team projects: <b>project manager</b> on SmartCare+ and <b>scrum master</b> on HIRELY and the Barangay Management System</li></ul>' + a('/experience.html', 'Full experience') + '.',
+      next: ['What is GCI World?', 'Tell me about her leadership', 'Show her projects'] },
+    { id: 'why', k: ['why hire', 'why should', 'why her', 'strength', 'strengths', 'good at', 'best at', 'stand out', 'what makes her', 'special', 'qualities', 'value'], w: 2,
+      html: 'From what’s on this site: she <b>won the AI Vision Challenge</b> (AI Vision Forum Manila 2026), is in U-Tokyo’s <b>GCI World</b> AI &amp; data science program, has <b>4 certifications and 5 trainings</b>, has shipped <b>7 projects</b> (leading teams as scrum master or project manager on three), and ran operations for <b>10 student organizations</b> as Youth Forum president. For anything more, ask her: ' + a('mailto:' + MAIL, MAIL) + '.',
+      next: ['Is she open to internships?', 'Can I see her resume?', 'Show her projects'] },
+    { id: 'favorite', k: ['favorite', 'favourite', 'proudest', 'proud', 'like most', 'best project', 'fav', 'enjoy', 'love most'], w: 1.5,
+      html: 'I can’t speak for her tastes, but two highlights on this site are winning the <b>AI Vision Challenge</b> and leading the <b>Barangay Management System</b> team across 2,500+ commits. Ask Daphne which she likes best: ' + a('mailto:' + MAIL, MAIL) + '.',
+      next: ['What did she win?', 'Tell me about the Barangay system'] },
+    { id: 'personal', k: ['age', 'old', 'birthday', 'born', 'married', 'single', 'boyfriend', 'girlfriend', 'religion', 'phone', 'number', 'address', 'home address', 'family', 'height'], w: 1.5,
+      html: 'I keep personal details private, so I can’t share that. For anything work-related, Daphne’s email is ' + a('mailto:' + MAIL, MAIL) + '.',
+      next: ['Who is Daphne?', 'Is she open to internships?'] },
+    { id: 'rate', k: ['salary', 'rate', 'rates', 'price', 'pricing', 'cost', 'charge', 'fee', 'fees', 'pay', 'budget', 'paid', 'allowance'], w: 1.5,
+      html: 'That depends on the role or project, so it’s best to ask Daphne directly: ' + a('mailto:' + MAIL, MAIL) + ' or the form in the ' + a('/index.html#contact', 'contact section') + '. Include what you need and a rough timeline.',
+      next: ['Is she open to internships?', 'What are her skills?'] },
+    { id: 'code', k: ['github', 'repo', 'repos', 'repository', 'source code', 'code', 'open source'], w: 1.2,
+      html: 'Her code is on ' + a('https://github.com/dvphnc', 'GitHub', true) + '. Most project pages also link to their repository: ' + a('/projects.html', 'all projects') + '.',
+      next: ['Show her projects', 'What are her skills?'] },
+    { id: 'site', k: ['this site', 'this website', 'this portfolio', 'website built', 'site built', 'made this', 'built this', 'how was this'], w: 2,
+      html: 'This portfolio is plain HTML, CSS and JavaScript on GitHub Pages, with no framework. The globe uses three.js, and I’m drawn in pixels right in the page.',
+      next: ['What are her skills?', 'Who are you?'] },
     { id: 'thanks', k: ['thanks', 'thank you', 'ty', 'salamat', 'great', 'cool', 'nice', 'awesome', 'bye'],
       html: 'You’re welcome! If you’d like to reach Daphne, email ' + a('mailto:' + MAIL, MAIL) + '.',
       next: ['Is she open to internships?', 'Show her projects'] }
@@ -97,15 +119,47 @@
     next: ['Who is Daphne?', 'Show her projects', 'Is she open to internships?', 'How do I contact her?'] };
 
   function norm(s) { return ' ' + s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9+\- ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
-  function match(q) {
-    var t = norm(q), best = null, bestScore = 0;
-    KB.forEach(function (it) {
-      var sc = 0;
-      it.k.forEach(function (k) { if (t.indexOf(' ' + k + ' ') !== -1 || (k.length > 4 && t.indexOf(k) !== -1)) sc += (k.split(' ').length > 1 ? 2 : 1) * (it.w || 1); });
-      if (sc > bestScore) { bestScore = sc; best = it; }
+  // typos (Daphne, 17 Dec 2026): a word one letter off (two for long words) still counts, a little less
+  function near(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 99;
+    var p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var c = [i];
+      for (j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      p = c;
+    }
+    return p[b.length];
+  }
+  function score(it, t, words) {
+    var sc = 0;
+    it.k.forEach(function (k) {
+      var multi = k.indexOf(' ') !== -1;
+      if (t.indexOf(' ' + k + ' ') !== -1 || (k.length > 4 && t.indexOf(k) !== -1)) { sc += (multi ? 2 : 1) * (it.w || 1); return; }
+      if (multi || k.length < 4) return;
+      var lim = k.length >= 7 ? 2 : 1;
+      for (var i = 0; i < words.length; i++) if (words[i].length >= 4 && near(words[i], k) <= lim) { sc += 0.7 * (it.w || 1); return; }
     });
+    return sc;
+  }
+  var BY = {}; KB.forEach(function (it) { BY[it.id] = it; });
+  var PROJECT = { barangay: 1, smartcare: 1, hirely: 1, maildrop: 1, travia: 1, sybervault: 1, neu: 1 };
+  // "tell me more": what to show after each topic (otherwise the topic's first suggestion)
+  var MORE = { about: 'experience', hire: 'why', projects: 'sybervault', events: 'asean', award: 'events', ai: 'skills', skills: 'code', certs: 'skills', education: 'lead', lead: 'experience', experience: 'why', why: 'projects', contact: 'resume' };
+  var lastId = null;
+  function match(q) {
+    var t = norm(q), words = t.trim().split(' '), best = null, bestScore = 0;
+    // follow-ups: "tell me more", "what else", "go on"…
+    if (lastId && /^ (more|tell me more|more please|what else|anything else|go on|continue|and|and then|elaborate|explain more|more details|details|ok and|then) $/.test(t.replace(/ about (it|that|this|her) /, ' '))) {
+      var nx = BY[MORE[lastId]] || (BY[lastId] && BY[lastId].next && match1(BY[lastId].next[0]));
+      if (nx) { lastId = nx.id; return nx; }
+    }
+    KB.forEach(function (it) { var sc = score(it, t, words); if (sc > bestScore) { bestScore = sc; best = it; } });
+    // "what's it built with?" / "link to that?" right after a project: answer about that project
+    if (lastId && PROJECT[lastId] && / (it|its|that|this) /.test(t) && (!best || best.id === 'skills' || best.id === 'projects' || best.id === 'code')) best = BY[lastId];
+    if (best) lastId = best.id;
     return best || FALLBACK;
   }
+  function match1(q) { var t = norm(q), words = t.trim().split(' '), b = null, s = 0; KB.forEach(function (it) { var sc = score(it, t, words); if (sc > s) { s = sc; b = it; } }); return b; }
 
   // ── Syd, the mascot: a seed with a sprout, drawn as a flat pixel critter. On first show the blocks drop in row
   // by row from the bottom up like Tetris pieces stacking, with the boot screen's white landing flash; then Syd
@@ -154,8 +208,16 @@
     SYD_MAP.forEach(function (row, r) {
       for (var c = 0; c < row.length; c++) {
         var k = row[c]; if (k === '.') continue;
+        // depth (Daphne, 17 Dec 2026): body blocks on the top and left edges catch the light (lit), those on the
+        // right and bottom edges sit in shade (shade); the first leaf block gets a shine
+        var tone = '';
+        if (k === 'B') {
+          var up = r > 0 && SYD_MAP[r - 1][c] === 'B', down = r < SYD_N - 1 && SYD_MAP[r + 1][c] === 'B';
+          var lft = row[c - 1] === 'B' || row[c - 1] === 'A', rgt = row[c + 1] === 'B' || row[c + 1] === 'A';
+          if (!rgt || !down) tone = ' syd-shade'; else if (!up || !lft) tone = ' syd-lit';
+        } else if (k === 'G' && r === 0 && row.indexOf('G') === c) tone = ' syd-shine';
         // blocks overlap a hair so the flat body has no seams
-        out += '<rect class="syd-c syd-' + k + '" style="--r:' + r + ';--c:' + c + ';--rb:' + (SYD_N - 1 - r) + '" x="' + (c * SYD_U) + '" y="' + (r * SYD_U) +
+        out += '<rect class="syd-c syd-' + k + tone + '" style="--r:' + r + ';--c:' + c + ';--rb:' + (SYD_N - 1 - r) + '" x="' + (c * SYD_U) + '" y="' + (r * SYD_U) +
           '" width="' + (SYD_U + .4) + '" height="' + (SYD_U + .4) + '" fill="' + SYD_FILL[k] + '"/>';
       }
     });

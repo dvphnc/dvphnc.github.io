@@ -1047,6 +1047,10 @@ html.dark .syd-shadow { fill: #000; }
 .syd-A, .syd-K, .syd-J, .syd-S { fill: #2255dd; }
 .syd-G { fill: #4d9fff; }
 .syd-px { fill: #001a5e; transition: fill .5s ease; }
+/* a little depth: lit top-left edge, shaded bottom-right edge, a shine on the first leaf */
+.syd-B.syd-lit { fill: #b3dbff; }
+.syd-B.syd-shade { fill: #5a9ff0; }
+.syd-G.syd-shine { fill: #a9d6ff; }
 /* Peekaboo (chat.js peek): a big tilted Syd with a white sticker outline slides in from a screen edge, mostly
    hidden, says hi, then slides away */
 .syd-peek { position: fixed; z-index: 2; width: 92px; height: 106px; pointer-events: none; visibility: hidden;
