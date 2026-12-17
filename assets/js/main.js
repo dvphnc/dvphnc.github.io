@@ -45,7 +45,10 @@
     });
   });
 
-  /* ── Contact form: no server, so it opens the visitor's email app with the message filled in ── */
+  /* ── Contact form (Daphne, 17 Dec 2026): sends through Web3Forms (web3forms.com), which emails the message to
+     Daphne's inbox; the page says "sent" without leaving. The access key is public by design (it only lets this form
+     deliver to her inbox). Without a key, or if sending fails, it falls back to opening the visitor's email app. ── */
+  var WEB3FORMS_KEY = ''; // paste the access key from web3forms.com here
   var talk = document.getElementById('talk-form');
   if (talk) talk.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -61,8 +64,37 @@
     if (bad) { note.textContent = 'Please fill in every field (with a valid email).'; bad.focus(); return; }
     var subject = f.need.value + ' · from ' + f.name.value.trim();
     var body = f.message.value.trim() + '\n\n' + f.name.value.trim() + '\n' + f.email.value.trim();
-    window.location.href = 'mailto:dvphnc@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    note.textContent = 'Your email app should open with the message ready to send.';
+    var viaMail = function () {
+      window.location.href = 'mailto:dvphnc@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      note.classList.remove('is-bad');
+      note.textContent = 'Your email app should open with the message ready to send.';
+    };
+    if (!WEB3FORMS_KEY || !window.fetch) return viaMail();
+    if (f.botcheck && f.botcheck.checked) return; // a bot filled the hidden box
+    var btn = talk.querySelector('.talk-btn');
+    btn.disabled = true; note.classList.remove('is-bad', 'is-ok'); note.textContent = 'Sending…';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: 'Portfolio: ' + subject,
+        from_name: 'dvphnc.github.io',
+        name: f.name.value.trim(),
+        email: f.email.value.trim(),
+        need: f.need.value,
+        message: f.message.value.trim(),
+        botcheck: false
+      })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.success) throw new Error((d && d.message) || 'failed');
+      talk.reset();
+      note.classList.add('is-ok');
+      note.textContent = 'Thanks! Your message was sent to Daphne.';
+    }).catch(function () {
+      note.classList.add('is-bad');
+      note.innerHTML = 'Sorry, it didn’t send. Please email <a class="tl" href="mailto:dvphnc@gmail.com">dvphnc@gmail.com</a> instead.';
+    }).then(function () { btn.disabled = false; });
   });
   // a field stops showing red as soon as it's filled in
   if (talk) talk.addEventListener('input', function (e) {

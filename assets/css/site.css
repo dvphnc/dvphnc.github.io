@@ -749,6 +749,9 @@ html.dark .talk-field select { color-scheme: dark; }
 .talk-note { font-size: 13px; color: var(--g500); }
 .talk-note:empty { display: none; } /* only shows for the "fill in every field" and "email app should open" messages */
 .talk-note.is-bad { color: var(--red); }
+.talk-note.is-ok { color: var(--ok); font-weight: 500; }
+.talk-bot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; } /* spam trap: people never see it, bots tick it */
+.talk-btn:disabled { opacity: .6; cursor: wait; }
 /* phones: 16px fields so iOS Safari does not zoom the page when one is tapped; full-width send button */
 @media (max-width: 519px) { .talk-btn { width: 100%; justify-content: center; } .talk-field input, .talk-field select, .talk-field textarea { font-size: 16px; } .talk-note { text-align: center; width: 100%; } }
 
