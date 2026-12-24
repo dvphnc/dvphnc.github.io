@@ -32,7 +32,7 @@
       html: 'Email her at ' + a('mailto:' + MAIL, MAIL) + ' or use the ' + a('/index.html#contact', 'contact form') + '. She’s on ' + a('https://linkedin.com/in/dvphnc', 'LinkedIn', true) + ' too.',
       next: ['Can I see her resume?', 'Where is she based?'] },
     { id: 'resume', k: ['resume', 'cv', 'curriculum vitae'],
-      html: 'Sure, here it is: ' + a('/assets/Joana-Daphne-Sy-Resume.pdf?v=4', 'her resume (PDF)', true) + '.',
+      html: 'Sure, here it is: ' + a('/assets/Joana-Daphne-Sy-Resume.pdf?v=5', 'her resume (PDF)', true) + '.',
       next: ['How do I contact her?', 'Show her projects'] },
     { id: 'where', k: ['where', 'based', 'location', 'located', 'live', 'city', 'timezone', 'time zone', 'gmt', 'philippines', 'quezon'],
       html: 'Quezon City, Philippines. That’s GMT+8.',
