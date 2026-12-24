@@ -62,6 +62,8 @@
      deliver to her inbox). Without a key, or if sending fails, it falls back to opening the visitor's email app. ── */
   var WEB3FORMS_KEY = '9d4daff8-a276-4163-9bcc-3a1cf1586841'; // "Portfolio contact" form on web3forms.com → dvphnc@gmail.com
   var talk = document.getElementById('talk-form');
+  // services.html buttons link here as index.html?need=<option>#contact, so the right "What do you need?" is picked
+  if (talk) { var want = new URLSearchParams(location.search).get('need'); if (want) Array.prototype.forEach.call(talk.elements.need.options, function (o) { if (o.text === want) talk.elements.need.value = o.text; }); }
   if (talk) talk.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = talk.elements, bad = null;

@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"/>
-  <link rel="stylesheet" href="assets/css/site.css?v=202612212"/>
+  <link rel="stylesheet" href="assets/css/site.css?v=202612213"/>
 </head>
 <body>
 
@@ -57,9 +57,10 @@
         <li><a href="#events"><span class="num">02</span>events</a></li>
         <li><a href="#experience"><span class="num">03</span>experience</a></li>
         <li><a href="#projects"><span class="num">04</span>projects</a></li>
-        <li><a href="#stack"><span class="num">05</span>stack</a></li>
-        <li><a href="#certifications"><span class="num">06</span>certifications</a></li>
-        <li><a href="#contact"><span class="num">07</span>contact</a></li>
+        <li><a href="#services"><span class="num">05</span>services</a></li>
+        <li><a href="#stack"><span class="num">06</span>stack</a></li>
+        <li><a href="#certifications"><span class="num">07</span>certifications</a></li>
+        <li><a href="#contact"><span class="num">08</span>contact</a></li>
       </ul>
     </nav>
 
@@ -96,9 +97,10 @@
         <li><a href="#events"><span class="num">02</span>events</a></li>
         <li><a href="#experience"><span class="num">03</span>experience</a></li>
         <li><a href="#projects"><span class="num">04</span>projects</a></li>
-        <li><a href="#stack"><span class="num">05</span>stack</a></li>
-        <li><a href="#certifications"><span class="num">06</span>certifications</a></li>
-        <li><a href="#contact"><span class="num">07</span>contact</a></li>
+        <li><a href="#services"><span class="num">05</span>services</a></li>
+        <li><a href="#stack"><span class="num">06</span>stack</a></li>
+        <li><a href="#certifications"><span class="num">07</span>certifications</a></li>
+        <li><a href="#contact"><span class="num">08</span>contact</a></li>
       </ul>
     </nav>
     <div class="overlay-foot"><span class="micro">theme</span>
@@ -121,8 +123,8 @@
           <div class="portrait enter" style="--d:50ms">
             <!-- Blue duotone: one copy per theme, cross-faded by .dark (filters defined below) -->
             <!-- fine-grain dithered portrait with a transparent backdrop (one file for both themes, identical dots): 1-bit dither made at 2x the display size, scaled smoothly so the grain stays fine -->
-            <picture><source media="(min-width: 720px)" srcset="assets/img/headshot-cutout-480.png?v=202612212"/><img class="duo duo-light" src="assets/img/headshot-cutout-576.png?v=202612212" alt="Portrait of Joana Daphne Sy" width="240" height="240" fetchpriority="high"/></picture>
-            <picture><source media="(min-width: 720px)" srcset="assets/img/headshot-cutout-480.png?v=202612212"/><img class="duo duo-dark" src="assets/img/headshot-cutout-576.png?v=202612212" alt="" aria-hidden="true" width="240" height="240"/></picture>
+            <picture><source media="(min-width: 720px)" srcset="assets/img/headshot-cutout-480.png?v=202612213"/><img class="duo duo-light" src="assets/img/headshot-cutout-576.png?v=202612213" alt="Portrait of Joana Daphne Sy" width="240" height="240" fetchpriority="high"/></picture>
+            <picture><source media="(min-width: 720px)" srcset="assets/img/headshot-cutout-480.png?v=202612213"/><img class="duo duo-dark" src="assets/img/headshot-cutout-576.png?v=202612213" alt="" aria-hidden="true" width="240" height="240"/></picture>
             <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
               <!-- light theme: shadows #002a78 → highlights #e8f1ff -->
               <filter id="duo-light" color-interpolation-filters="sRGB">
@@ -365,9 +367,30 @@
         </ol>
       </section>
 
-      <!-- ═══ 05 · stack (globe retained) ═══ -->
+      <!-- ═══ 05 · services: a short teaser; the full page (what I build, where I've done it, how it works) is
+           services.html, after fabwaseem.com/services. Claims come from her projects and roles only. ═══ -->
+      <section class="sec" id="services" aria-labelledby="h-services">
+        <div class="sec-head"><h2 class="sec-num" id="h-services">05 · services</h2><a class="sec-more" href="services.html">how I work →</a></div>
+        <p class="svc-intro">Work I take on, for small projects or inside your team as an intern.</p>
+        <div class="grid-2 svc-grid">
+          <a class="card hoverable svc-card" href="services.html#svc-ai">
+            <span class="svc-tag">AI</span>
+            <h3 class="svc-title">AI automation &amp; workflows</h3>
+            <p class="svc-text">Automating repetitive admin and data work with Claude, Gemini and Python, with a person still checking what matters.</p>
+            <span class="svc-more">details →</span>
+          </a>
+          <a class="card hoverable svc-card" href="services.html#svc-web">
+            <span class="svc-tag">WEB</span>
+            <h3 class="svc-title">Full-stack web apps</h3>
+            <p class="svc-text">Laravel, Vue and React systems built end to end: database, backend, admin pages and the screens people use.</p>
+            <span class="svc-more">details →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ═══ 06 · stack (globe retained) ═══ -->
       <section class="sec" id="stack" aria-labelledby="h-stack">
-        <div class="sec-head"><h2 class="sec-num" id="h-stack">05 · stack</h2><span class="micro">drag the globe</span></div>
+        <div class="sec-head"><h2 class="sec-num" id="h-stack">06 · stack</h2><span class="micro">drag the globe</span></div>
         <div id="globe-section">
           <div id="globe-container" aria-hidden="true">
             <canvas id="globe-canvas"></canvas>
@@ -384,9 +407,9 @@
         </div>
       </section>
 
-      <!-- ═══ 06 · certifications & training ═══ -->
+      <!-- ═══ 07 · certifications & training ═══ -->
       <section class="sec" id="certifications" aria-labelledby="h-certs">
-        <div class="sec-head"><h2 class="sec-num" id="h-certs">06 · certifications &amp; training</h2><a class="sec-more" href="certifications.html">all certifications →</a></div>
+        <div class="sec-head"><h2 class="sec-num" id="h-certs">07 · certifications &amp; training</h2><a class="sec-more" href="certifications.html">all certifications →</a></div>
 
         <!-- all certifications and training in one fanned deck (after bryllim.com's projects): the front card on top, three
              pairs fanned out behind it (left/right, wider left/right, peeking over the top). Clicking or focusing a back card
@@ -458,9 +481,9 @@
         </div>
       </section>
 
-      <!-- ═══ 07 · contact ═══ -->
+      <!-- ═══ 08 · contact ═══ -->
       <section class="sec" id="contact" aria-labelledby="h-contact">
-        <div class="sec-head"><h2 class="sec-num" id="h-contact">07 · contact</h2></div>
+        <div class="sec-head"><h2 class="sec-num" id="h-contact">08 · contact</h2></div>
         <!-- let's talk (Joana, 15 Dec 2026, after fabwaseem.com/contact): the pitch and details on the left, a short
              form on the right that sends through Web3Forms to Daphne's inbox (main.js), falling back to the visitor's
              email app if it can't. -->
@@ -516,17 +539,17 @@
     <p class="lb-count micro"></p>
   </div>
 
-  <script src="assets/js/boot.js?v=202612212"></script>
-  <script src="assets/js/theme.js?v=202612212"></script>
-  <script src="assets/js/covers.js?v=202612212"></script>
-  <script src="assets/js/main.js?v=202612212"></script>
-  <script src="assets/js/deck.js?v=202612212"></script>
-  <script src="assets/js/mock.js?v=202612212"></script>
+  <script src="assets/js/boot.js?v=202612213"></script>
+  <script src="assets/js/theme.js?v=202612213"></script>
+  <script src="assets/js/covers.js?v=202612213"></script>
+  <script src="assets/js/main.js?v=202612213"></script>
+  <script src="assets/js/deck.js?v=202612213"></script>
+  <script src="assets/js/mock.js?v=202612213"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="assets/js/globe.js?v=202612212"></script>
-  <script src="assets/js/gallery.js?v=202612212"></script>
-  <script src="assets/js/chat.js?v=202612212"></script>
-  <script src="assets/js/firebase-config.js?v=202612212"></script>
-  <script src="assets/js/viewers.js?v=202612212"></script>
+  <script src="assets/js/globe.js?v=202612213"></script>
+  <script src="assets/js/gallery.js?v=202612213"></script>
+  <script src="assets/js/chat.js?v=202612213"></script>
+  <script src="assets/js/firebase-config.js?v=202612213"></script>
+  <script src="assets/js/viewers.js?v=202612213"></script>
 </body>
 </html>

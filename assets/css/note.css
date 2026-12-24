@@ -203,6 +203,18 @@ html:not(.js) .xp::after { display: none; }
 .xp-desc li::marker { color: var(--g400); }
 .xp-skills { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: .9rem; }
 .xp-skills li { padding: 3px 10px; border: 1px solid var(--g200); border-radius: 6px; background: var(--bg); font-family: var(--mono); font-size: 11px; color: var(--g500); }
+/* services.html (Daphne, 25 Dec 2026): reuses the experience rail; these are only the extras. */
+.svc-cta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+.svc-go { margin-top: 1.1rem; font-size: 14px; }
+.svc-how, .svc-end { margin-top: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--g200); }
+.svc-end { margin-bottom: 1rem; }
+.svc-h { margin-top: .5rem; font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.svc-steps { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 1.25rem; border: 1px solid var(--g200); border-radius: 16px; overflow: hidden; background: var(--g200); }
+.svc-steps li { padding: 1.1rem 1.2rem 1.25rem; background: var(--bg); }
+.svc-n { font-family: var(--pixel); font-size: 13px; color: var(--g400); }
+.svc-steps h3 { margin-top: .45rem; font-size: 15px; font-weight: 600; }
+.svc-steps p { margin-top: .35rem; font-size: 13.5px; line-height: 1.65; color: var(--g500); }
+@media (max-width: 520px) { .svc-steps { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .xp { --rail: 20px; } .xp-org { grid-template-columns: 40px 1fr; gap: 0 .9rem; } .xp-badge { width: 40px; height: 40px; border-radius: 10px; font-size: 11px; } }
 
 /* quick review (flashcards) */

@@ -1122,3 +1122,12 @@ html.dark .syd-shadow { fill: #000; }
 .chat-fab.is-wobble .syd.is-built .syd-body { animation: syd-wobble .32s ease-in-out infinite; transform-origin: 50% 100%; }
 @keyframes syd-balance { 0%, 100% { transform: rotate(-6deg) translateX(-2px); } 50% { transform: rotate(6deg) translateX(2px); } }
 @keyframes syd-wobble { 0%, 100% { transform: rotate(-16deg) translateX(-5px); } 50% { transform: rotate(16deg) translateX(5px); } }
+/* Homepage services teaser (Daphne, 25 Dec 2026): two cards linking into services.html. */
+.svc-intro { margin-top: .9rem; font-size: 15px; line-height: 1.7; color: var(--g500); }
+.svc-grid { margin-top: 1.25rem; }
+.svc-card { display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem 1.3rem; text-decoration: none; color: inherit; }
+.svc-tag { align-self: flex-start; padding: 4px 9px; border: 1px solid var(--ink); border-radius: 8px; font-family: var(--pixel); font-size: 11px; color: var(--ink); }
+.svc-title { margin-top: .35rem; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.svc-text { font-size: 14px; line-height: 1.65; color: var(--g500); }
+.svc-more { margin-top: auto; padding-top: .35rem; font-family: var(--mono); font-size: 11px; color: var(--g400); transition: color .3s var(--ease); }
+.svc-card:hover .svc-more { color: var(--ink); }
