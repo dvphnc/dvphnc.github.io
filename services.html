@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap"/>
-  <link rel="stylesheet" href="assets/css/site.css?v=202612213"/>
-  <link rel="stylesheet" href="assets/css/note.css?v=202612213"/>
+  <link rel="stylesheet" href="assets/css/site.css?v=202612215"/>
+  <link rel="stylesheet" href="assets/css/note.css?v=202612215"/>
 </head>
 <body>
 
@@ -26,8 +26,8 @@
     <nav class="side-group" aria-label="On this page">
       <p class="micro" style="margin-bottom:.6rem">on this page</p>
       <ul class="side-nav toc">
-        <li><a href="#svc-ai">AI automation</a></li>
-        <li><a href="#svc-web">Full-stack web apps</a></li>
+        <li><a href="services/ai-automation.html">AI automation</a></li>
+        <li><a href="services/web-apps.html">Full-stack web apps</a></li>
         <li><a href="#svc-how">How I work</a></li>
       </ul>
     </nav>
@@ -62,63 +62,26 @@
         <a class="btn" href="index.html?need=Internship%20or%20OJT#contact">hiring an intern?</a>
       </div>
 
-      <!-- Same rail-and-badge layout as experience.html. Every claim below comes from Daphne's projects, roles and
-           training already on this site (LinkedIn, resume, case studies). Don't add services or results she hasn't done. -->
-      <ol class="xp enter" style="--d:210ms">
-
-        <li class="xp-org" id="svc-ai">
-          <div class="xp-rail"><span class="xp-badge" aria-hidden="true">AI</span></div>
-          <div class="xp-body">
-            <h2 class="xp-name">AI automation &amp; workflows</h2>
-            <p class="xp-meta">Claude · Gemini · Python</p>
-            <p class="xp-text">I automate the repetitive parts of your work with AI tools and small scripts, so people spend less time on copy-paste and admin, with a person still checking what matters.</p>
-            <div class="xp-role">
-              <h3 class="xp-title">What I can build</h3>
-              <ul class="xp-desc">
-                <li>Registration, attendee tracking and admin flows for events and organizations. I automated these for 10 student organizations as Youth Forum executive secretary and president.</li>
-                <li>AI-assisted workflows with Claude and Gemini: summarizing meetings, preparing agendas, drafting documents and reviewing work.</li>
-                <li>Python scripts that clean, analyse and chart your data (NumPy, Pandas, Matplotlib), from my AI &amp; data science training at GCI World, U-Tokyo.</li>
-              </ul>
-            </div>
-            <div class="xp-role">
-              <h3 class="xp-title">Where I've done it</h3>
-              <ul class="xp-desc">
-                <li>Led a team through 2,500+ commits on the <a class="tl" href="projects/barangay-management-system.html">Barangay New Era Management System</a> with a custom AI-assisted code review pipeline.</li>
-                <li>AI Vision Challenge winner at <a class="tl" href="events/aivf-manila-2026.html">AI Vision Forum Manila 2026</a>.</li>
-              </ul>
-              <ul class="xp-skills" aria-label="Tools"><li>Claude Code</li><li>Gemini</li><li>ChatGPT</li><li>Python</li><li>Pandas</li></ul>
-            </div>
-            <p class="svc-go"><a class="tl" href="index.html?need=AI%20or%20automation%20project#contact">ask about an automation <span class="arr">→</span></a></p>
-          </div>
+      <!-- Overview cards, after fabwaseem.com/services: each opens its detail page in services/ (built by
+           tools/build-services.mjs). Every claim comes from Daphne's own projects, roles and training. -->
+      <ul class="svc-list enter" style="--d:210ms">
+        <li id="svc-ai">
+          <a class="card hoverable svc-card" href="services/ai-automation.html">
+            <span class="svc-tag">AI</span>
+            <h2 class="svc-title">AI automation &amp; workflows</h2>
+            <p class="svc-text">Automations that take repetitive admin and data work off your plate: registrations and tracking, AI-assisted summaries and drafts with Claude and Gemini, and Python data cleanup, with a person checking what matters.</p>
+            <span class="svc-more">details →</span>
+          </a>
         </li>
-
-        <li class="xp-org" id="svc-web">
-          <div class="xp-rail"><span class="xp-badge" aria-hidden="true">WEB</span></div>
-          <div class="xp-body">
-            <h2 class="xp-name">Full-stack web apps</h2>
-            <p class="xp-meta">Laravel · Vue · React · MySQL</p>
-            <p class="xp-text">Web systems built end to end: the database, the backend, the admin pages and the screens people use, deployed and ready to run.</p>
-            <div class="xp-role">
-              <h3 class="xp-title">What I can build</h3>
-              <ul class="xp-desc">
-                <li>Management systems with records, real-time tracking and PDF reports on a solid database, like the 20-table Barangay New Era Management System.</li>
-                <li>Apps with payments and email: <a class="tl" href="projects/maildrop.html">MailDrop</a> runs PayPal payments and Resend emails in a Docker deployment.</li>
-                <li>Public sites with smooth animation on your own domain, like <a class="tl" href="projects/travia-journal.html">Travia Journal</a>.</li>
-              </ul>
-            </div>
-            <div class="xp-role">
-              <h3 class="xp-title">Where I've done it</h3>
-              <ul class="xp-desc">
-                <li>Project manager on <a class="tl" href="projects/smartcare.html">SmartCare+</a>, a clinic patient system, and scrum master on <a class="tl" href="projects/hirely.html">HIRELY</a>, a hiring platform.</li>
-                <li>Solo builds shipped live: MailDrop and Travia Journal. See <a class="tl" href="projects.html">all projects</a>.</li>
-              </ul>
-              <ul class="xp-skills" aria-label="Tools"><li>Laravel</li><li>PHP</li><li>Vue 3</li><li>React</li><li>Inertia.js</li><li>MySQL</li><li>Tailwind CSS</li><li>Docker</li></ul>
-            </div>
-            <p class="svc-go"><a class="tl" href="index.html?need=Web%20app%20or%20website#contact">ask about a web app <span class="arr">→</span></a></p>
-          </div>
+        <li id="svc-web">
+          <a class="card hoverable svc-card" href="services/web-apps.html">
+            <span class="svc-tag">WEB</span>
+            <h2 class="svc-title">Full-stack web apps</h2>
+            <p class="svc-text">Laravel, Vue and React apps built end to end: management systems with PDF reports, apps with payments and email, and fast public sites, deployed and ready to run.</p>
+            <span class="svc-more">details →</span>
+          </a>
         </li>
-
-      </ol>
+      </ul>
 
       <section class="svc-how" id="svc-how" aria-labelledby="h-how">
         <p class="micro">how it works</p>
@@ -146,10 +109,10 @@
     </article>
   </main>
 
-  <script src="assets/js/theme.js?v=202612213"></script>
-  <script src="assets/js/note.js?v=202612213"></script>
-  <script src="assets/js/chat.js?v=202612213"></script>
-  <script src="assets/js/firebase-config.js?v=202612213"></script>
-  <script src="assets/js/viewers.js?v=202612213"></script>
+  <script src="assets/js/theme.js?v=202612215"></script>
+  <script src="assets/js/note.js?v=202612215"></script>
+  <script src="assets/js/chat.js?v=202612215"></script>
+  <script src="assets/js/firebase-config.js?v=202612215"></script>
+  <script src="assets/js/viewers.js?v=202612215"></script>
 </body>
 </html>
