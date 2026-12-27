@@ -64,6 +64,20 @@
   var talk = document.getElementById('talk-form');
   // services.html buttons link here as index.html?need=<option>#contact, so the right "What do you need?" is picked
   if (talk) { var want = new URLSearchParams(location.search).get('need'); if (want) Array.prototype.forEach.call(talk.elements.need.options, function (o) { if (o.text === want) talk.elements.need.value = o.text; }); }
+  // the message hint follows the chosen need; anything without its own hint keeps the one written in the HTML
+  if (talk) {
+    var HINTS = {
+      'Internship or OJT': 'The role, the team, start date, and whether it’s onsite or remote.',
+      'AI or automation project': 'What you do by hand now, how often, and which tools you use.',
+      'Web app or website': 'What it should do, who will use it, and your deadline.',
+      'Event, talk or summit': 'The event, the date, and how I can help.'
+    };
+    var msg = talk.elements.message, baseHint = msg.placeholder;
+    var hint = function () { msg.placeholder = HINTS[talk.elements.need.value] || baseHint; };
+    talk.elements.need.addEventListener('change', hint);
+    talk.addEventListener('reset', function () { setTimeout(hint, 0); }); // after the select has cleared
+    hint();
+  }
   if (talk) talk.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = talk.elements, bad = null;
